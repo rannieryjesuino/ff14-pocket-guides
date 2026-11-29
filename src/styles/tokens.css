@@ -1,0 +1,147 @@
+/* ==========================================================================
+   FF14 Pocket Guides — Design Tokens
+   Dark default, Light alternative, Comfortable & Compact density modes
+   ========================================================================== */
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Spacing & Density (Comfortable Default) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --header-height: 54px;
+  --card-pad: 16px;
+  --section-gap: 24px;
+  --grid-gap: 14px;
+  --action-font-size: 0.98rem;
+
+  /* Semantic Role Colors */
+  --role-tank: #3b82f6;
+  --role-tank-soft: rgba(59, 130, 246, 0.16);
+  --role-healer: #22c55e;
+  --role-healer-soft: rgba(34, 197, 94, 0.16);
+  --role-dps: #ef4444;
+  --role-dps-soft: rgba(239, 68, 68, 0.16);
+  --role-all: #94a3b8;
+
+  /* SVG Arena defaults (always crisp blueprint dark for AAA marker legibility) */
+  --diag-arena-bg: #111827;
+  --diag-arena-border: #475569;
+  --diag-grid-line: rgba(148, 163, 184, 0.22);
+}
+
+/* Dark Theme (Default) */
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-canvas: #0b0f17;
+  --bg-elevated: #121826;
+  --bg-surface: #182032;
+  --bg-surface-hover: #1f2a40;
+  --bg-input: #0e1420;
+  --bg-glass: rgba(11, 15, 23, 0.86);
+
+  --border-subtle: rgba(148, 163, 184, 0.15);
+  --border-strong: rgba(148, 163, 184, 0.3);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  --accent: #38bdf8;
+  --accent-strong: #0ea5e9;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --accent-text: #7dd3fc;
+
+  --gold: #d4a853;
+  --gold-soft: rgba(212, 168, 83, 0.15);
+  --gold-text: #fde68a;
+
+  --danger: #fb7185;
+  --danger-soft: rgba(244, 63, 94, 0.14);
+  --danger-border: rgba(251, 113, 133, 0.42);
+
+  --warning: #fbbf24;
+  --warning-soft: rgba(245, 158, 11, 0.14);
+  --warning-border: rgba(251, 191, 36, 0.42);
+
+  --safe: #34d399;
+  --safe-soft: rgba(16, 185, 129, 0.14);
+  --safe-border: rgba(52, 211, 153, 0.38);
+
+  --violet: #c084fc;
+  --violet-soft: rgba(168, 85, 247, 0.15);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Light Theme */
+[data-theme='light'] {
+  color-scheme: light;
+  --bg-canvas: #f4f6fa;
+  --bg-elevated: #ffffff;
+  --bg-surface: #eef2f7;
+  --bg-surface-hover: #e2e8f0;
+  --bg-input: #ffffff;
+  --bg-glass: rgba(244, 246, 250, 0.9);
+
+  --border-subtle: rgba(15, 23, 42, 0.11);
+  --border-strong: rgba(15, 23, 42, 0.24);
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --accent: #0284c7;
+  --accent-strong: #0369a1;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+  --accent-text: #0369a1;
+
+  --gold: #b45309;
+  --gold-soft: rgba(217, 119, 6, 0.12);
+  --gold-text: #92400e;
+
+  --danger: #e11d48;
+  --danger-soft: rgba(225, 29, 72, 0.09);
+  --danger-border: rgba(225, 29, 72, 0.35);
+
+  --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.11);
+  --warning-border: rgba(217, 119, 6, 0.36);
+
+  --safe: #059669;
+  --safe-soft: rgba(5, 150, 105, 0.11);
+  --safe-border: rgba(5, 150, 105, 0.34);
+
+  --violet: #7c3aed;
+  --violet-soft: rgba(124, 58, 237, 0.1);
+
+  --diag-arena-bg: #172033;
+  --diag-arena-border: #64748b;
+  --diag-grid-line: rgba(203, 213, 225, 0.2);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.07);
+  --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+}
+
+/* Compact Density Mode — tightens spacing & removes decorative bulk without hiding actions */
+[data-density='compact'] {
+  --header-height: 46px;
+  --card-pad: 11px;
+  --section-gap: 14px;
+  --grid-gap: 8px;
+  --action-font-size: 0.91rem;
+}
