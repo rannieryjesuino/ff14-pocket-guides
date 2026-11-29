@@ -44,10 +44,10 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           name: 'Modern PF Standard (LPDU / NA PF)',
           isDefault: true,
           isConvention: true,
-          summary: 'Healers/ranged take early Thermal Low cleanses in Spiny bubble; OT & designated DPS intercept Mesohigh tethers for stacks 3 and 4.',
+          summary: 'Healers/ranged take early Thermal Low cleanses in Spiny bubble; T2 & designated DPS intercept Mesohigh tethers for stacks 3 and 4.',
           assignments: [
             'Cleanse 1 (2 stacks) & Cleanse 2 (1 stack) happen via Spiny Plume bubble.',
-            'Stacks 3 and 4 cleansed via Mesohigh tethers (typically OT + D1/D2/Healer per PF macro).',
+            'Stacks 3 and 4 cleansed via Mesohigh tethers (T2 + D3/H2 per PF macro).',
             'Kill Woken Garuda, then Caster grabs Beyond Limits light puddle.',
           ],
         },
@@ -73,11 +73,11 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           sequenceOrder: 2,
           orderType: 'fixed',
           essentialAction: 'Keep Spiny Plume alive until 2 stacks, kill it for the safe bubble, and have assigned players with Thermal Low intercept the Mesohigh tethers to Awaken Garuda.',
-          consequence: 'Killing Spiny too early or failing to cleanse 4 stacks prevents Awakening (wipes in Lahabrea intermission); cleansing without mitigation/wrong count wipes the raid.',
+          consequence: 'Killing Spiny too early or failing to cleanse 4 stacks prevents Awakening (wipes in Lahabrea intermission); cleansing without mitigation wipes the raid.',
           roleCues: [
-            { role: 'tank', short: 'OT provokes Spiny Plume at 2 stacks; intercepts assigned Mesohigh tether away from party', critical: true },
+            { role: 'tank', short: 'T2 provokes Spiny Plume at 2 stacks; intercepts assigned Mesohigh tether away from party', critical: true },
             { role: 'healer', short: 'Mitigate & heal each Thermal Low cleanse blast (Super Cyclone); keep party topped' },
-            { role: 'dps', short: 'Hold DPS on Spiny until 2 stacks; assigned tether taker intercepts Mesohigh cleanly', critical: true },
+            { role: 'dps', short: 'Hold DPS on Spiny until 2 stacks; assigned tether taker (D3) intercepts Mesohigh cleanly', critical: true },
           ],
           details: {
             execution: [
@@ -89,37 +89,41 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
             mode: 'scene',
             arena: { shape: 'circle', showCardinals: true, deathWall: true },
             animated: true,
-            altText: 'Animated diagram of Garuda Mesohigh tether interception while party stays safely stacked away from tether AoEs.',
+            altText: 'Animated diagram of Garuda Mesohigh tether interception by T2 and D3 while party stays safely stacked.',
             legend: ['Green tether: Mesohigh cleanse (intercept with 1 Thermal Low)', 'Keep tether AoEs separated from raid'],
             steps: [
               {
-                label: 'Sisters spawn Mesohigh tethers — assigned players intercept away from party',
+                label: 'Sisters spawn Mesohigh tethers — T2 & D3 intercept away from party',
                 durationMs: 2300,
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Garuda', x: 50, y: 42, facingDeg: 0 },
                   { id: 'sis1', kind: 'add', label: 'Sis', x: 20, y: 34 },
                   { id: 'sis2', kind: 'add', label: 'Sis', x: 80, y: 34 },
-                  { id: 'ot', kind: 'tank', label: 'OT', x: 26, y: 50, highlight: 'tether', badge: '1x TL' },
-                  { id: 'd3', kind: 'dps', label: 'R1', x: 74, y: 50, highlight: 'tether', badge: '1x TL' },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 50, y: 72, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 20 },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 26, y: 52, highlight: 'tether', badge: '1x TL' },
+                  { id: 'd3', kind: 'dps', label: 'D3', x: 74, y: 52, highlight: 'tether', badge: '1x TL' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 44, y: 74, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 56, y: 74, highlight: 'safe' },
                 ],
                 arrows: [
-                  { id: 'm1', fromX: 20, fromY: 34, toX: 26, toY: 50, style: 'tether-safe', label: 'CLEANSE' },
-                  { id: 'm2', fromX: 80, fromY: 34, toX: 74, toY: 50, style: 'tether-safe', label: 'CLEANSE' },
+                  { id: 'm1', fromX: 20, fromY: 34, toX: 26, toY: 52, style: 'tether-safe', label: 'CLEANSE' },
+                  { id: 'm2', fromX: 80, fromY: 34, toX: 74, toY: 52, style: 'tether-safe', label: 'CLEANSE' },
                 ],
               },
               {
                 label: 'Tethers resolve — 4th stack triggers Woken Garuda (golden aura)',
                 durationMs: 2100,
                 zones: [
-                  { id: 'c1', type: 'circle', cx: 26, cy: 50, r: 12, style: 'spread' },
-                  { id: 'c2', type: 'circle', cx: 74, cy: 50, r: 12, style: 'spread' },
+                  { id: 'c1', type: 'circle', cx: 26, cy: 52, r: 12, style: 'spread' },
+                  { id: 'c2', type: 'circle', cx: 74, cy: 52, r: 12, style: 'spread' },
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Garuda', x: 50, y: 42, facingDeg: 0, highlight: 'stack', badge: 'WOKEN' },
-                  { id: 'ot', kind: 'tank', label: 'OT', x: 26, y: 50, highlight: 'safe' },
-                  { id: 'd3', kind: 'dps', label: 'R1', x: 74, y: 50, highlight: 'safe' },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 50, y: 72, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 20 },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 26, y: 52, highlight: 'safe' },
+                  { id: 'd3', kind: 'dps', label: 'D3', x: 74, y: 52, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 44, y: 74, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 56, y: 74, highlight: 'safe' },
                 ],
               },
             ],
@@ -135,15 +139,57 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           phase: 'Opening & Plumes',
           sequenceOrder: 1,
           orderType: 'repeating',
-          essentialAction: 'MT dodges Slipstream behind Garuda; step OUT for Wicked Wheel (then immediately IN if Garuda is Woken); move immediately on Garuda’s screech to dodge Feather Rain.',
+          essentialAction: 'T1 dodges Slipstream behind Garuda; step OUT for Wicked Wheel (then immediately IN if Garuda is Woken); move immediately on Garuda’s screech to dodge Feather Rain.',
           consequence: 'Slipstream stuns/kills; Woken Wicked Wheel hits OUT then IN; Feather Rain applies lethal bleed.',
           roleCues: [
-            { role: 'tank', short: 'MT sidesteps Slipstream cast and mitigates Wicked Wheel / Downburst', critical: true },
+            { role: 'tank', short: 'T1 sidesteps Slipstream cast and mitigates Wicked Wheel / Downburst', critical: true },
             { role: 'all', short: 'Move as soon as Garuda screeches (Feather Rain snapshots your position!)', critical: true },
           ],
           details: {
             execution: [
               'Once Garuda is Woken, Wicked Wheel immediately chains into Wicked Tornado (donut AoE) — dodge OUT then immediately step IN.',
+            ],
+          },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: true, deathWall: true },
+            animated: true,
+            altText: 'Animated diagram of Woken Wicked Wheel (OUT) chaining immediately into Wicked Tornado (IN).',
+            legend: ['Step 1: Move OUT for Wicked Wheel', 'Step 2 (Woken): Step immediately IN for Wicked Tornado'],
+            steps: [
+              {
+                label: 'Wicked Wheel: Move OUT of melee circle',
+                durationMs: 2100,
+                zones: [
+                  { id: 'ww', type: 'circle', cx: 50, cy: 50, r: 26, style: 'danger', label: 'WHEEL' },
+                  { id: 'sf1', type: 'ring-safe', cx: 50, cy: 50, innerR: 28, outerR: 42 },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Garuda', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 18, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 24, y: 70, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 76, y: 70, highlight: 'safe' },
+                ],
+                arrows: [
+                  { id: 'a1', fromX: 50, fromY: 18, toX: 50, toY: 36, style: 'move' },
+                  { id: 'a2', fromX: 24, fromY: 70, toX: 40, toY: 58, style: 'move' },
+                  { id: 'a3', fromX: 76, fromY: 70, toX: 60, toY: 58, style: 'move' },
+                ],
+              },
+              {
+                label: 'Woken Follow-up: Step immediately IN for Wicked Tornado donut',
+                durationMs: 2100,
+                zones: [
+                  { id: 'wt', type: 'donut', cx: 50, cy: 50, innerR: 18, outerR: 44, style: 'danger' },
+                  { id: 'sf2', type: 'circle', cx: 50, cy: 50, r: 17, style: 'safe', label: 'IN' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Garuda', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 36, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 40, y: 58, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 60, y: 58, highlight: 'safe' },
+                ],
+              },
             ],
           },
         },
@@ -173,13 +219,44 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           consequence: 'Popping nails too fast wipes the raid; failing to charge nails with Eruptions leaves Ifrit un-Woken.',
           roleCues: [
             { role: 'dps', short: 'Bait Eruptions onto nails per PF order, then kill nails staggered in Z-pattern', critical: true },
-            { role: 'healer', short: 'Healers handle Searing Wind away from group and AoE-heal every nail explosion', critical: true },
+            { role: 'healer', short: 'Searing Wind healer isolates away from group; AoE-heal every nail explosion', critical: true },
             { role: 'tank', short: 'Hold Ifrit facing safe edge; mitigate Incinerate' },
           ],
           details: {
             execution: [
               'Each nail hit by Eruptions grows larger and feeds Ifrit’s Awakening.',
               'Kill nails in a deliberate Z-order leaving ~2 seconds between deaths so healers can top up.',
+            ],
+          },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: true, deathWall: true },
+            animated: false,
+            altText: 'Static diagram of Infernal Nails Z-pattern kill order while Searing Wind healer isolates away from party.',
+            legend: ['Nails #1 → #2 → #3 → #4: Stagger kills in Z-order', 'H2 isolates Searing Wind away from raid'],
+            steps: [
+              {
+                label: 'Charge nails with Eruptions, then burn staggered in Z-order (#1 → #4)',
+                zones: [
+                  { id: 'sw', type: 'circle', cx: 80, cy: 70, r: 12, style: 'fire', label: 'SEAR' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ifrit', x: 50, y: 20, facingDeg: 0 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 10 },
+                  { id: 'n1', kind: 'add', label: '#1', x: 32, y: 38, highlight: 'danger' },
+                  { id: 'n2', kind: 'add', label: '#2', x: 68, y: 38 },
+                  { id: 'n3', kind: 'add', label: '#3', x: 30, y: 66 },
+                  { id: 'n4', kind: 'add', label: '#4', x: 60, y: 74 },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 44, y: 46, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 46, y: 62 },
+                  { id: 'h2', kind: 'healer', label: 'H2', x: 80, y: 70, badge: 'SW' },
+                ],
+                arrows: [
+                  { id: 'z1', fromX: 32, fromY: 38, toX: 68, toY: 38, style: 'move' },
+                  { id: 'z2', fromX: 68, fromY: 38, toX: 30, toY: 66, style: 'move', dashed: true },
+                  { id: 'z3', fromX: 30, fromY: 66, toX: 60, toY: 74, style: 'move', dashed: true },
+                ],
+              },
             ],
           },
         },
@@ -215,9 +292,11 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
                 entities: [
                   { id: 'i1', kind: 'boss', label: 'Ifr1', x: 50, y: 14, facingDeg: 180 },
                   { id: 'i2', kind: 'add', label: 'Ifr2', x: 16, y: 50, facingDeg: 90 },
-                  { id: 'p', kind: 'party', label: '8P', x: 80, y: 36, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 76, y: 32, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 84, y: 38, highlight: 'safe' },
+                  { id: 'd1p', kind: 'dps', label: 'D1', x: 76, y: 42, highlight: 'safe' },
                 ],
-                arrows: [{ id: 'mv', fromX: 80, fromY: 36, toX: 64, toY: 18, style: 'move' }],
+                arrows: [{ id: 'mv', fromX: 80, fromY: 34, toX: 64, toY: 18, style: 'move' }],
               },
               {
                 label: 'Step into cleared lane as horizontal dash fires across center',
@@ -229,7 +308,9 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
                 entities: [
                   { id: 'i1', kind: 'boss', label: 'Ifr1', x: 50, y: 86, facingDeg: 180, opacity: 0.45 },
                   { id: 'i2', kind: 'add', label: 'Ifr2', x: 16, y: 50, facingDeg: 90 },
-                  { id: 'p', kind: 'party', label: '8P', x: 64, y: 18, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 60, y: 16, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 68, y: 18, highlight: 'safe' },
+                  { id: 'd1p', kind: 'dps', label: 'D1', x: 62, y: 24, highlight: 'safe' },
                 ],
               },
             ],
@@ -245,12 +326,18 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           phase: 'Opening & Incinerate',
           sequenceOrder: 1,
           orderType: 'repeating',
-          essentialAction: 'MT invulns or heavy-mitigates all 3 hits of Incinerate pointed away from the raid.',
+          essentialAction: 'T1 invulns or heavy-mitigates all 3 hits of Incinerate pointed North away from the raid.',
           consequence: 'Kills an unmitigated tank or cleaves the party.',
           roleCues: [
-            { role: 'tank', short: 'MT uses invuln on first Incinerate; heavy mit / tank swap later', critical: true },
+            { role: 'tank', short: 'T1 uses invuln on first Incinerate; heavy mit / tank swap later', critical: true },
             { role: 'healer', short: 'Heal tank cleanly between hits if not invulned' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'tankbuster-cone',
+            altText: 'Static diagram of Incinerate 3-hit frontal cone tankbuster directed North by T1.',
+            params: { arenaShape: 'circle', deathWall: true, bossLabel: 'Ifrit', dangerLabel: '3x HIT', partySize: 8 },
+          },
         },
       ],
     },
@@ -296,19 +383,17 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
               {
                 label: '3 marked players move into an evenly spaced line from Boulder to Titan',
                 durationMs: 2400,
-                markers: [
-                  { id: 'b', type: 'flare', x: 50, y: 16, label: 'BOULDER' },
-                ],
+                markers: [{ id: 'b', type: 'flare', x: 50, y: 16, label: 'BOULDER' }],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titan', x: 50, y: 78, facingDeg: 0 },
-                  { id: 'g1', kind: 'tank', label: 'G1', x: 32, y: 34 },
-                  { id: 'g2', kind: 'dps', label: 'G2', x: 68, y: 46 },
-                  { id: 'g3', kind: 'healer', label: 'G3', x: 34, y: 60 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 32, y: 34, badge: '#1' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 68, y: 48, badge: '#2' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 34, y: 62, badge: '#3' },
                 ],
                 arrows: [
                   { id: 'a1', fromX: 32, fromY: 34, toX: 50, toY: 32, style: 'move' },
-                  { id: 'a2', fromX: 68, fromY: 46, toX: 50, toY: 48, style: 'move' },
-                  { id: 'a3', fromX: 34, fromY: 60, toX: 50, toY: 64, style: 'move' },
+                  { id: 'a2', fromX: 68, fromY: 48, toX: 50, toY: 48, style: 'move' },
+                  { id: 'a3', fromX: 34, fromY: 62, toX: 50, toY: 64, style: 'move' },
                 ],
               },
               {
@@ -322,9 +407,9 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titan', x: 50, y: 78, facingDeg: 0, highlight: 'stack', badge: 'WOKEN' },
-                  { id: 'g1', kind: 'tank', label: 'G1', x: 50, y: 32, highlight: 'safe' },
-                  { id: 'g2', kind: 'dps', label: 'G2', x: 50, y: 48, highlight: 'safe' },
-                  { id: 'g3', kind: 'healer', label: 'G3', x: 50, y: 64, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 32, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 50, y: 48, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 50, y: 64, highlight: 'safe' },
                 ],
               },
             ],
@@ -351,6 +436,43 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
               'Once Titan is Woken, every Landslide immediately fires an untelegraphed second wave in the gaps between the first lines.',
             ],
           },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: true, deathWall: true },
+            animated: true,
+            altText: 'Animated Mario Kart diagram showing the stacked party moving clockwise around the edge to bait Weight of the Land puddles.',
+            legend: ['Orange circles: Baited Weight puddles', 'Sprint clockwise together as one stack'],
+            steps: [
+              {
+                label: 'Bait Weight #1 stacked on edge, then sprint clockwise together',
+                durationMs: 2100,
+                zones: [
+                  { id: 'w1', type: 'circle', cx: 24, cy: 64, r: 12, style: 'fire', label: 'W1' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Titan', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 24, y: 46, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 20, y: 54, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 28, y: 54, highlight: 'safe' },
+                ],
+                arrows: [{ id: 'mk1', fromX: 24, fromY: 46, toX: 44, toY: 20, style: 'move', label: 'CW' }],
+              },
+              {
+                label: 'Keep rotating clockwise as Weight #2 drops behind the group',
+                durationMs: 2100,
+                zones: [
+                  { id: 'w2', type: 'circle', cx: 26, cy: 36, r: 12, style: 'fire', label: 'W2' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Titan', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 18, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 42, y: 22, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 58, y: 22, highlight: 'safe' },
+                ],
+                arrows: [{ id: 'mk2', fromX: 54, fromY: 20, toX: 76, toY: 36, style: 'move', label: 'CW' }],
+              },
+            ],
+          },
         },
         {
           id: 'lahabrea-intermission-note',
@@ -365,10 +487,22 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           essentialAction: 'Use Caster LB3 → Healer LB3 → Melee LB3 → Tank LB3 in sequence using the Woken primal light puddles to survive Ultima.',
           consequence: 'Missing Tank LB3 on Ultima’s cast is a guaranteed wipe.',
           roleCues: [
-            { role: 'tank', short: 'Tank LB3 immediately when Ultima Weapon casts Ultima!', critical: true },
+            { role: 'tank', short: 'T1/T2 pops Tank LB3 immediately when Ultima Weapon casts Ultima!', critical: true },
             { role: 'healer', short: 'Healer LB3 to recover party after Blight' },
             { role: 'dps', short: 'Caster LB3 on Magitek Bits, Melee LB3 on Lahabrea' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'raidwide-mitigate',
+            altText: 'Static diagram of Lahabrea intermission showing party stacked center for sequential LB3 chain and mandatory Tank LB3.',
+            params: {
+              arenaShape: 'circle',
+              deathWall: true,
+              bossLabel: 'Ultima',
+              partySize: 8,
+              actionLabel: 'LB3 Chain: Caster → Healer → Melee → TANK LB3!',
+            },
+          },
         },
       ],
     },
@@ -413,24 +547,24 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
         {
           id: 'viscous-aetherplasm-homing',
           name: 'Viscous Aetherplasm & Homing Lasers',
-          tell: 'Tankbuster bomb debuff on MT / heavy tether laser on second aggro',
+          tell: 'Tankbuster bomb debuff on T1 / heavy tether laser on second aggro',
           categories: ['tankbuster', 'stack', 'tether'],
           priority: 'lethal',
           depth: 'summary',
           phase: 'Ultimate Predation',
           sequenceOrder: 2,
           orderType: 'repeating',
-          essentialAction: 'Swap aggro cleanly and share or invuln Viscous Aetherplasm; OT takes Homing Lasers away from the raid with heavy mitigation.',
-          consequence: 'Unmitigated Aetherplasm or unshared explosion kills MT; Homing Lasers cleaves nearby teammates.',
+          essentialAction: 'Swap aggro cleanly and share or invuln Viscous Aetherplasm; T2 takes Homing Lasers away from the raid with heavy mitigation.',
+          consequence: 'Unmitigated Aetherplasm or unshared explosion kills T1; Homing Lasers cleaves nearby teammates.',
           roleCues: [
-            { role: 'tank', short: 'Coordinate tank invulns/swaps for Viscous Aetherplasm and bait Homing Lasers away', critical: true },
+            { role: 'tank', short: 'Coordinate T1/T2 invulns & swaps for Viscous Aetherplasm; bait Homing Lasers away', critical: true },
             { role: 'healer', short: 'Heavy tank healing during Aetherplasm & Diffractive Laser windows' },
           ],
           diagram: {
             mode: 'template',
             templateId: 'tank-swap-buster',
             altText: 'Animated tank-swap diagram for Viscous Aetherplasm and Homing Lasers.',
-            params: { arenaShape: 'circle', deathWall: true, bossLabel: 'Ultima' },
+            params: { arenaShape: 'circle', deathWall: true, bossLabel: 'Ultima', partySize: 8 },
           },
         },
         {
@@ -443,13 +577,57 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           phase: 'Ultimate Annihilation',
           sequenceOrder: 3,
           orderType: 'fixed',
-          essentialAction: 'Searing Wind healer isolates away from party; DPS/MT soak tracking Aetheric orbs in assigned order while dodging Landslides and cleansing the final Mesohigh tether.',
+          essentialAction: 'Searing Wind healer isolates away from party; DPS/T1 soak tracking Aetheric orbs in assigned order while dodging Landslides and cleansing the final Mesohigh tether.',
           consequence: 'Missed orb or Searing Wind on the party wipes the raid.',
           roleCues: [
-            { role: 'healer', short: 'Searing Wind healer stays strictly isolated on the opposite side of the arena', critical: true },
-            { role: 'tank', short: 'MT/OT soak assigned Aetheric orbs with mitigation; avoid clipping Landslides' },
-            { role: 'dps', short: 'Assigned DPS take orb #1 / Mesohigh tether cleanse cleanly' },
+            { role: 'healer', short: 'Searing Wind healer (H2) stays strictly isolated on opposite arena side', critical: true },
+            { role: 'tank', short: 'T1/T2 soak assigned Aetheric orbs with mitigation; avoid clipping Landslides' },
+            { role: 'dps', short: 'Assigned DPS (D1/D3) take orb #1 and Mesohigh tether cleanse cleanly' },
           ],
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: true, deathWall: true },
+            animated: true,
+            altText: 'Animated overview diagram of Ultimate Annihilation showing H2 isolating Searing Wind while T1 and D1 soak orbs and dodge Landslide.',
+            legend: ['H2 isolates Searing Wind East', 'T1 & D1 soak tracking orbs cleanly'],
+            steps: [
+              {
+                label: 'H2 isolates Searing Wind away while party baits Weight & orbs',
+                durationMs: 2200,
+                zones: [
+                  { id: 'sw', type: 'circle', cx: 80, cy: 50, r: 14, style: 'fire', label: 'SEAR' },
+                  { id: 'ls', type: 'cone', cx: 50, cy: 14, r: 62, startAngleDeg: 155, endAngleDeg: 205, style: 'danger', label: 'LANDSLIDE' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ultima', x: 50, y: 50 },
+                  { id: 'h2', kind: 'healer', label: 'H2', x: 80, y: 50, highlight: 'danger', badge: 'ISOLATE' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 30, y: 34, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 28, y: 66, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 38, y: 76 },
+                ],
+                arrows: [
+                  { id: 'orb1', fromX: 30, fromY: 34, toX: 38, toY: 22, style: 'move', label: 'ORB' },
+                ],
+              },
+              {
+                label: 'Dodge Landslide, soak remaining orb & cleanse Mesohigh tether',
+                durationMs: 2200,
+                zones: [
+                  { id: 'sw', type: 'circle', cx: 80, cy: 50, r: 14, style: 'fire' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ultima', x: 50, y: 50 },
+                  { id: 'h2', kind: 'healer', label: 'H2', x: 80, y: 50, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 38, y: 22, highlight: 'safe', badge: 'SOAK' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 24, y: 54, highlight: 'tether', badge: 'CLEANSE' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 38, y: 76, highlight: 'safe' },
+                ],
+                arrows: [
+                  { id: 'mh', fromX: 50, fromY: 50, toX: 24, toY: 54, style: 'tether-safe' },
+                ],
+              },
+            ],
+          },
         },
         {
           id: 'ultimate-suppression',
@@ -465,10 +643,53 @@ export const weaponsRefrainUltimateGuide: DutyGuide = {
           consequence: 'Missing the single Gaol or dropping Light Pillars on the party wipes the final phase.',
           roleCues: [
             { role: 'all', short: 'Free the Granite Gaol immediately; pair up for Aetheric Boom knockback orbs afterward', critical: true },
+            { role: 'tank', short: 'Take Mesohigh tether cleanly and mitigate Aetheric Boom orb pairs' },
           ],
           details: {
             notes: [
               'Detailed step-by-step diagrams for Suppression and Primal Roulette are planned for a follow-up Detailed pass after maintainer review.',
+            ],
+          },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: true, deathWall: true },
+            animated: true,
+            altText: 'Animated schematic diagram of Ultimate Suppression showing immediate Granite Gaol rescue followed by Aetheric Boom paired orb soaks.',
+            legend: ['Step 1: Free single Granite Gaol immediately', 'Step 2: Pair up to soak Aetheric Boom orbs'],
+            steps: [
+              {
+                label: 'Suppression: Free trapped player in Granite Gaol while dodging Pillars',
+                durationMs: 2200,
+                markers: [{ id: 'sg', type: 'gaol', x: 32, y: 36, label: 'KILL GAOL' }],
+                zones: [
+                  { id: 'er1', type: 'circle', cx: 74, cy: 70, r: 12, style: 'fire', label: 'ERUPT' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ultima', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 24, y: 66, highlight: 'tether', badge: 'TETHER' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 32, y: 36 },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 46, y: 32, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 64, y: 66 },
+                ],
+                arrows: [
+                  { id: 'f1', fromX: 46, fromY: 32, toX: 36, toY: 35, style: 'move' },
+                ],
+              },
+              {
+                label: 'Aetheric Boom: Pair up around edge to soak linked orbs after knockback',
+                durationMs: 2200,
+                zones: [
+                  { id: 'o1', type: 'circle', cx: 28, cy: 28, r: 12, style: 'stack', label: 'PAIR' },
+                  { id: 'o2', type: 'circle', cx: 72, cy: 72, r: 12, style: 'stack', label: 'PAIR' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ultima', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 24, y: 28, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 33, y: 28, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 68, y: 72, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 77, y: 72, highlight: 'safe' },
+                ],
+              },
             ],
           },
         },

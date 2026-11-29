@@ -48,7 +48,7 @@ export const theAurumValeNormalGuide: DutyGuide = {
           consequence: '3+ stacks deal heavy ticking damage that overwhelms level-synced healers.',
           roleCues: [
             { role: 'all', short: 'Click Morbol Fruit at 2 stacks (3 max if comfortable)', critical: true },
-            { role: 'tank', short: 'Tank boss near an outer fruit so you barely turn the boss to eat' },
+            { role: 'tank', short: 'Tank Locksmith near an outer fruit so you barely turn the boss to eat' },
             { role: 'healer', short: 'Gold Lung cannot be Esuna’d; heal anyone who lets stacks reach 3+' },
           ],
           details: {
@@ -65,8 +65,8 @@ export const theAurumValeNormalGuide: DutyGuide = {
             mode: 'scene',
             arena: { shape: 'circle', showCardinals: false },
             animated: false,
-            altText: 'Static diagram of Locksmith arena with Morbol Fruits around the perimeter and players stepping to eat at 2 Gold Lung stacks.',
-            legend: ['Green orbs: Morbol Fruits (cleanse at 2 stacks)', 'Yellow pools: Do not stand in goldbile'],
+            altText: 'Static diagram of Locksmith arena with Morbol Fruits around the perimeter and 4-player party stepping to eat at 2 Gold Lung stacks.',
+            legend: ['Green orbs: Morbol Fruits (cleanse at 2 stacks)', 'Yellow pools: Stay out of goldbile'],
             steps: [
               {
                 label: 'Stay out of gold puddles; eat a perimeter fruit at 2 Gold Lung stacks',
@@ -82,8 +82,8 @@ export const theAurumValeNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Lock', x: 50, y: 44, facingDeg: 0 },
-                  { id: 't', kind: 'tank', label: 'T', x: 50, y: 26, badge: '2x' },
-                  { id: 'h', kind: 'healer', label: 'H', x: 34, y: 64 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 26, badge: '2x' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 34, y: 64 },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 52, y: 70, badge: '2x' },
                   { id: 'd2', kind: 'dps', label: 'D2', x: 68, y: 50 },
                 ],
@@ -105,13 +105,19 @@ export const theAurumValeNormalGuide: DutyGuide = {
           phase: 'Main Phase',
           sequenceOrder: 2,
           orderType: 'variable',
-          essentialAction: 'Step out of the circular AoE marker before it detonates.',
+          essentialAction: 'Step out of the circular AoE marker onto dry ground before it detonates.',
           consequence: 'Moderate burst damage plus extra strain alongside Gold Lung.',
           roleCues: [
             { role: 'all', short: 'Move out of the orange circle without stepping into gold pools' },
           ],
           details: {
             execution: ['Targeted under random party members throughout the fight.'],
+          },
+          diagram: {
+            mode: 'template',
+            templateId: 'puddle-dodge',
+            altText: 'Static diagram showing 4-player party stepping out of Gold Dust ground AoE circles.',
+            params: { bossLabel: 'Lock', partySize: 4, animated: false },
           },
         },
       ],
@@ -153,8 +159,8 @@ export const theAurumValeNormalGuide: DutyGuide = {
           diagram: {
             mode: 'template',
             templateId: 'point-blank-out',
-            altText: 'Animated diagram showing players running outside Coincounter 360-degree 100-Tonze Swing circle.',
-            params: { bossLabel: 'Coin', dangerLabel: 'SWING', safeLabel: 'OUT', animated: true },
+            altText: 'Animated diagram showing 4-player party running outside Coincounter 360-degree 100-Tonze Swing circle.',
+            params: { bossLabel: 'Coin', dangerLabel: 'SWING', safeLabel: 'OUT', partySize: 4, animated: true },
           },
         },
         {
@@ -184,7 +190,7 @@ export const theAurumValeNormalGuide: DutyGuide = {
             mode: 'template',
             templateId: 'frontal-cleave',
             altText: 'Static diagram showing Coincounter frontal cleave cone facing North while party stands safely behind.',
-            params: { bossLabel: 'Coin', animated: false },
+            params: { bossLabel: 'Coin', partySize: 4, animated: false },
           },
         },
         {
@@ -213,7 +219,7 @@ export const theAurumValeNormalGuide: DutyGuide = {
             mode: 'scene',
             arena: { shape: 'circle', showCardinals: false },
             animated: true,
-            altText: 'Animated diagram of Coincounter turning to cast Eye of the Beholder while players move behind him.',
+            altText: 'Animated diagram of Coincounter turning to cast Eye of the Beholder while 4-player party moves behind him.',
             legend: ['Red frontal arc: Eye of the Beholder', 'Green rear arc: Safe behind boss'],
             steps: [
               {
@@ -225,13 +231,14 @@ export const theAurumValeNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Coin', x: 50, y: 50, facingDeg: 180 },
-                  { id: 't', kind: 'tank', label: 'T', x: 50, y: 26, highlight: 'safe' },
-                  { id: 'h', kind: 'healer', label: 'H', x: 40, y: 74 },
-                  { id: 'd1', kind: 'dps', label: 'D1', x: 60, y: 74 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 26, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 38, y: 74 },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 52, y: 78 },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 64, y: 72 },
                 ],
                 arrows: [
-                  { id: 'a1', fromX: 40, fromY: 74, toX: 30, toY: 38, style: 'move' },
-                  { id: 'a2', fromX: 60, fromY: 74, toX: 70, toY: 38, style: 'move' },
+                  { id: 'a1', fromX: 38, fromY: 74, toX: 28, toY: 38, style: 'move' },
+                  { id: 'a2', fromX: 64, fromY: 72, toX: 72, toY: 38, style: 'move' },
                 ],
               },
               {
@@ -243,9 +250,10 @@ export const theAurumValeNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Coin', x: 50, y: 50, facingDeg: 180 },
-                  { id: 't', kind: 'tank', label: 'T', x: 50, y: 26, highlight: 'safe' },
-                  { id: 'h', kind: 'healer', label: 'H', x: 30, y: 38, highlight: 'safe' },
-                  { id: 'd1', kind: 'dps', label: 'D1', x: 70, y: 38, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 26, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 28, y: 38, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 36, y: 26, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 72, y: 38, highlight: 'safe' },
                 ],
               },
             ],
@@ -269,6 +277,12 @@ export const theAurumValeNormalGuide: DutyGuide = {
           ],
           details: {
             execution: ['Coincounter turns toward a non-tank and fires a straight laser.'],
+          },
+          diagram: {
+            mode: 'template',
+            templateId: 'line-aoe',
+            altText: 'Static diagram showing targeted player sidestepping Coincounter Glower line laser.',
+            params: { bossLabel: 'Coin', dangerLabel: 'GLOWER', partySize: 4, animated: false },
           },
         },
       ],
@@ -315,7 +329,7 @@ export const theAurumValeNormalGuide: DutyGuide = {
             legend: ['Green orbs: Eat at 3 Burrs stacks', 'Red cone: Bad Breath aimed away from party'],
             steps: [
               {
-                label: 'Tank points Bad Breath North; eat perimeter fruits at 3 stacks',
+                label: 'T1 points Bad Breath North; eat perimeter fruits at 3 stacks',
                 zones: [
                   { id: 'bb', type: 'cone', cx: 50, cy: 48, r: 34, startAngleDeg: -45, endAngleDeg: 45, style: 'danger', label: 'BREATH' },
                 ],
@@ -327,8 +341,8 @@ export const theAurumValeNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Miser', x: 50, y: 48, facingDeg: 0 },
-                  { id: 't', kind: 'tank', label: 'T', x: 50, y: 28 },
-                  { id: 'h', kind: 'healer', label: 'H', x: 38, y: 72, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 28 },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 38, y: 72, highlight: 'safe' },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 50, y: 76, highlight: 'safe' },
                   { id: 'd2', kind: 'dps', label: 'D2', x: 62, y: 72, highlight: 'safe' },
                 ],
@@ -356,6 +370,17 @@ export const theAurumValeNormalGuide: DutyGuide = {
           details: {
             execution: ['Pods have low HP and die quickly to AoE bursts or a ranged/caster Limit Break.'],
           },
+          diagram: {
+            mode: 'template',
+            templateId: 'adds-priority',
+            altText: 'Static diagram showing DPS burning spawned Morbol Fruit pods immediately before they hatch.',
+            params: {
+              bossLabel: 'Miser',
+              partySize: 4,
+              addLabels: ['Pod', 'Pod', 'Pod'],
+              actionLabel: 'AoE spawned pods before they hatch into Seedlings',
+            },
+          },
         },
         {
           id: 'bad-breath',
@@ -375,6 +400,12 @@ export const theAurumValeNormalGuide: DutyGuide = {
           ],
           details: {
             execution: ['Classic Morbol frontal cone — easily avoided by stepping to the side.'],
+          },
+          diagram: {
+            mode: 'template',
+            templateId: 'frontal-cleave',
+            altText: 'Static diagram of Bad Breath frontal cone directed North away from the party.',
+            params: { bossLabel: 'Miser', dangerLabel: 'BREATH', partySize: 4, animated: false },
           },
         },
       ],

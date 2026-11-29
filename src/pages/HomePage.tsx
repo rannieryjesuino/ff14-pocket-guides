@@ -21,6 +21,7 @@ import {
 } from '../domain/search';
 import { usePersonalState } from '../state/PersonalStateContext';
 import { getMessages } from '../i18n';
+import { ContentTypeIcon, RouletteIcon } from '../components/icons/ContentTypeIcon';
 import type {
   ContentType,
   CoverageStatus,
@@ -56,7 +57,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
   const [showMoreFilters, setShowMoreFilters] = useState(false);
   const searchRef = useRef<HTMLInputElement | null>(null);
 
-  // Keyboard shortcut: press "/" anywhere (outside inputs) to jump to search
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -127,38 +127,46 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
 
   return (
     <div className="home-stack">
-      {/* Search Hero */}
-      <section className="hero-search-panel" aria-label="Search duties">
-        <div className="hero-top">
-          <h1 className="hero-title">{t.home.heroTitle}</h1>
-          <p className="hero-subtitle">{t.home.heroSubtitle}</p>
-        </div>
+      {/* Themed Atmospheric Search Hero */}
+      <section
+        className="hero-search-panel hero-search-panel--themed"
+        style={{
+          ['--hero-art-url' as string]: 'url("./art/hero-aetheryte.jpg")',
+        }}
+        aria-label="Search duties"
+      >
+        <div className="hero-search-panel__content">
+          <div className="hero-top">
+            <h1 className="hero-title">{t.home.heroTitle}</h1>
+            <p className="hero-subtitle">{t.home.heroSubtitle}</p>
+          </div>
 
-        <div className="search-box">
-          <Search size={17} className="search-box__icon" aria-hidden="true" />
-          <input
-            ref={searchRef}
-            type="search"
-            value={filters.query}
-            onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
-            placeholder={t.nav.searchPlaceholder}
-            aria-label="Search duties, bosses, or mechanics"
-            className="search-box__input"
-          />
-          {filters.query ? (
-            <button
-              type="button"
-              className="search-box__clear"
-              onClick={() => setFilters((f) => ({ ...f, query: '' }))}
-              aria-label="Clear search"
-            >
-              <X size={14} />
-            </button>
-          ) : (
-            <span className="search-box__kbd hide-narrow" aria-hidden="true">
-              /
-            </span>
-          )}
+          <div className="search-box">
+            <Search size={17} className="search-box__icon" aria-hidden="true" />
+            <input
+              ref={searchRef}
+              type="search"
+              value={filters.query}
+              onChange={(e) => setFilters((f) => ({ ...f, query: e.target.value }))}
+              placeholder={t.nav.searchPlaceholder}
+              aria-label="Search duties, bosses, or mechanics"
+              className="search-box__input"
+            />
+            {filters.query ? (
+              <button
+                type="button"
+                className="search-box__clear"
+                onClick={() => setFilters((f) => ({ ...f, query: '' }))}
+                aria-label="Clear search"
+              >
+                <X size={14} />
+              </button>
+            ) : (
+              <span className="search-box__kbd hide-narrow" aria-hidden="true">
+                /
+              </span>
+            )}
+          </div>
         </div>
       </section>
 
@@ -181,7 +189,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
                   className="resume-card"
                 >
                   <div className="resume-card__top">
-                    <span className="resume-card__title">{variant.officialName}</span>
+                    <span className="resume-card__title">
+                      <ContentTypeIcon type={duty.contentType} size={14} />
+                      <span>{variant.officialName}</span>
+                    </span>
                     <ArrowRight size={14} aria-hidden="true" />
                   </div>
                   <div className="resume-card__meta">
@@ -216,7 +227,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
                   className="resume-card"
                 >
                   <div className="resume-card__top">
-                    <span className="resume-card__title">{duty.officialName}</span>
+                    <span className="resume-card__title">
+                      <ContentTypeIcon type={duty.contentType} size={14} />
+                      <span>{duty.officialName}</span>
+                    </span>
                     <Star size={14} fill="currentColor" style={{ color: 'var(--gold)' }} />
                   </div>
                   <div className="resume-card__meta">
@@ -278,7 +292,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
                 aria-pressed={isActive}
               >
                 <span className="roulette-card__name">
-                  <span>{roulette.shortName}</span>
+                  <span className="roulette-card__label">
+                    <span className="roulette-icon-chip">
+                      <RouletteIcon rouletteId={roulette.id} size={14} />
+                    </span>
+                    <span>{roulette.shortName}</span>
+                  </span>
                   <span className="badge badge--neutral">{matchingDuties.length}</span>
                 </span>
                 <span className="roulette-card__meta">
@@ -344,7 +363,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
           </div>
         </div>
 
-        {/* Expandable Filter Dropdown Strip */}
         {showMoreFilters && (
           <div className="filter-bar">
             <div className="filter-select-row">
@@ -443,7 +461,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
           </div>
         )}
 
-        {/* Results */}
         {searchResults.length === 0 ? (
           <div className="empty-state">
             <h3>{t.home.noMatchesTitle}</h3>
@@ -472,9 +489,36 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
               return (
                 <article
                   key={duty.id}
-                  className={`duty-card ${coverage === 'unavailable' ? 'duty-card--unavailable' : ''}`}
+                  className={`duty-card ${duty.artPath ? 'duty-card--illustrated' : ''} ${
+                    coverage === 'unavailable' ? 'duty-card--unavailable' : ''
+                  }`}
                 >
-                  <div>
+                  {/* Thematic Artwork Header for Featured Duties */}
+                  {duty.artPath && (
+                    <Link
+                      to={`/duty/${duty.id}/${primaryVariant.id}`}
+                      className="duty-card__art"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <img
+                        src={duty.artPath}
+                        alt=""
+                        loading="lazy"
+                        className="duty-card__art-img"
+                      />
+                      <div className="duty-card__art-scrim" />
+                      <span className="duty-card__type-float">
+                        <ContentTypeIcon type={duty.contentType} size={13} />
+                        <span>{t.contentTypes[duty.contentType]}</span>
+                      </span>
+                      <span className="duty-card__exp-float">
+                        {t.expansionShort[duty.expansion]} · Lv. {primaryVariant.level}
+                      </span>
+                    </Link>
+                  )}
+
+                  <div className="duty-card__inner">
                     <div className="duty-card__header">
                       <div className="duty-card__title-group">
                         <h3 className="duty-card__title">
@@ -518,15 +562,20 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
                     </div>
 
                     <div className="duty-card__meta" style={{ marginTop: 8 }}>
-                      <span className="badge badge--neutral">
-                        {t.expansionShort[duty.expansion]}
-                      </span>
-                      <span className="badge badge--neutral">
-                        {t.contentTypes[duty.contentType]}
-                      </span>
-                      <span className="badge badge--neutral">
-                        Lv. {primaryVariant.level}
-                      </span>
+                      {!duty.artPath && (
+                        <>
+                          <span className="badge badge--neutral">
+                            <ContentTypeIcon type={duty.contentType} size={11} />
+                            <span>{t.contentTypes[duty.contentType]}</span>
+                          </span>
+                          <span className="badge badge--neutral">
+                            {t.expansionShort[duty.expansion]}
+                          </span>
+                          <span className="badge badge--neutral">
+                            Lv. {primaryVariant.level}
+                          </span>
+                        </>
+                      )}
                       <span className="badge badge--neutral">
                         {primaryVariant.partySize}p
                       </span>
@@ -544,42 +593,42 @@ export const HomePage: React.FC<HomePageProps> = ({ onOpenUnlocks }) => {
                         )}
                       </div>
                     )}
-                  </div>
 
-                  <div className="duty-card__footer">
-                    <div className="variant-links">
-                      {duty.variants.map((variant) => {
-                        const vCov = getVariantCoverage(variant, GUIDES_BY_ID);
-                        const isAdvanced = variant.difficulty !== 'normal';
-                        const linkCls =
-                          vCov.overall === 'unavailable'
-                            ? 'variant-pill-link variant-pill-link--muted'
-                            : isAdvanced
-                              ? 'variant-pill-link variant-pill-link--advanced'
-                              : 'variant-pill-link';
-                        return (
-                          <Link
-                            key={variant.id}
-                            to={`/duty/${duty.id}/${variant.id}`}
-                            className={linkCls}
-                          >
-                            <span>
-                              {duty.variants.length > 1
-                                ? t.difficulties[variant.difficulty]
-                                : vCov.overall === 'unavailable'
-                                  ? 'View catalog info'
-                                  : 'Open guide'}
-                            </span>
-                            <ArrowRight size={13} />
-                          </Link>
-                        );
-                      })}
+                    <div className="duty-card__footer">
+                      <div className="variant-links">
+                        {duty.variants.map((variant) => {
+                          const vCov = getVariantCoverage(variant, GUIDES_BY_ID);
+                          const isAdvanced = variant.difficulty !== 'normal';
+                          const linkCls =
+                            vCov.overall === 'unavailable'
+                              ? 'variant-pill-link variant-pill-link--muted'
+                              : isAdvanced
+                                ? 'variant-pill-link variant-pill-link--advanced'
+                                : 'variant-pill-link';
+                          return (
+                            <Link
+                              key={variant.id}
+                              to={`/duty/${duty.id}/${variant.id}`}
+                              className={linkCls}
+                            >
+                              <span>
+                                {duty.variants.length > 1
+                                  ? t.difficulties[variant.difficulty]
+                                  : vCov.overall === 'unavailable'
+                                    ? 'View catalog info'
+                                    : 'Open guide'}
+                              </span>
+                              <ArrowRight size={13} />
+                            </Link>
+                          );
+                        })}
+                      </div>
+
+                      <span style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
+                        {primaryVariant.bossNames.length}{' '}
+                        {primaryVariant.bossNames.length === 1 ? 'boss' : 'bosses'}
+                      </span>
                     </div>
-
-                    <span style={{ fontSize: '0.73rem', color: 'var(--text-muted)' }}>
-                      {primaryVariant.bossNames.length}{' '}
-                      {primaryVariant.bossNames.length === 1 ? 'boss' : 'bosses'}
-                    </span>
                   </div>
                 </article>
               );

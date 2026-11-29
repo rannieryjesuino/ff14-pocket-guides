@@ -34,6 +34,48 @@ describe('Content & Schema Validation', () => {
     }
   });
 
+  it('ensures 100% of documented mechanics include a valid functional diagram', () => {
+    let mechanicCount = 0;
+    for (const guide of ALL_GUIDES) {
+      for (const encounter of guide.encounters) {
+        for (const mechanic of encounter.mechanics) {
+          mechanicCount += 1;
+          expect(mechanic.diagram).toBeDefined();
+          expect(['template', 'scene', 'custom']).toContain(mechanic.diagram.mode);
+        }
+      }
+    }
+    expect(mechanicCount).toBeGreaterThanOrEqual(40);
+  });
+
+  it('rejects a mechanic missing a functional diagram in validator', () => {
+    const sampleGuide = ALL_GUIDES[0];
+    const brokenGuide = {
+      ...sampleGuide,
+      encounters: [
+        {
+          ...sampleGuide.encounters[0],
+          mechanics: [
+            {
+              ...sampleGuide.encounters[0].mechanics[0],
+              diagram: undefined as never,
+            },
+          ],
+        },
+      ],
+    };
+
+    const issues = validateContentDataset(CATALOG_DUTIES, ROULETTES, {
+      ...GUIDES_BY_ID,
+      [sampleGuide.id]: brokenGuide,
+    });
+    expect(
+      issues.some(
+        (i) => i.level === 'error' && i.message.includes('functional diagram'),
+      ),
+    ).toBe(true);
+  });
+
   it('rejects invalid advanced roulette assignments in validator', () => {
     const badDuty: CatalogDuty = {
       id: 'bad-savage',

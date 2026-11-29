@@ -5,6 +5,7 @@ import type {
   DiagramMarker,
   DiagramStep,
   DiagramZone,
+  RoleFilter,
   SceneDiagramDefinition,
   ZoneStyle,
 } from '../../types/domain';
@@ -14,9 +15,9 @@ interface ArenaSceneSvgProps {
   step: DiagramStep;
   altText: string;
   reducedMotion?: boolean;
+  roleFocus?: RoleFilter;
 }
 
-// Coordinate space: logical 0..100 maps inside (30..210) x (12..172) on a 240x184 viewBox
 const VB_W = 240;
 const VB_H = 184;
 const PAD_X = 36;
@@ -263,7 +264,6 @@ function renderZone(zone: DiagramZone, prefix: string) {
     );
   }
 
-  // rect
   const x = sx(zone.x);
   const y = sy(zone.y);
   const w = (zone.width / 100) * MAP_W;
@@ -342,7 +342,7 @@ function renderArrow(arrow: DiagramArrow, prefix: string) {
       />
       {arrow.label && (
         <g transform={`translate(${mx}, ${my - 6})`}>
-          <rect x={-20} y={-7} width={40} height={12} rx={3} fill="rgba(15, 23, 42, 0.88)" />
+          <rect x={-22} y={-7} width={44} height={12} rx={3} fill="rgba(15, 23, 42, 0.9)" />
           <text x={0} y={2} textAnchor="middle" className="diag-micro-label" fill={stroke}>
             {arrow.label}
           </text>
@@ -474,7 +474,7 @@ function renderMarker(marker: DiagramMarker) {
     case 'doom':
       return (
         <g key={marker.id} transform={`translate(${x}, ${y - 14})`}>
-          <rect x={-16} y={-7} width={32} height={13} rx={3} fill="#7f1d1d" stroke="#fca5a5" strokeWidth={1} />
+          <rect x={-18} y={-7} width={36} height={13} rx={3} fill="#7f1d1d" stroke="#fca5a5" strokeWidth={1} />
           <text y={2.5} textAnchor="middle" className="diag-micro-label" fill="#fecaca">
             {marker.label ?? 'DOOM'}
           </text>
@@ -505,12 +505,26 @@ function renderMarker(marker: DiagramMarker) {
   }
 }
 
-function renderEntity(entity: DiagramEntity, reducedMotion: boolean) {
+function isPlayerRoleKind(kind: DiagramEntity['kind']): kind is 'tank' | 'healer' | 'dps' {
+  return kind === 'tank' || kind === 'healer' || kind === 'dps';
+}
+
+function getRoleFocusRingColor(role: 'tank' | 'healer' | 'dps'): string {
+  if (role === 'tank') return '#60a5fa';
+  if (role === 'healer') return '#4ade80';
+  return '#f87171';
+}
+
+function renderEntity(
+  entity: DiagramEntity,
+  reducedMotion: boolean,
+  roleFocus: RoleFilter,
+) {
   const x = sx(entity.x);
   const y = sy(entity.y);
   const transitionStyle: React.CSSProperties = reducedMotion
     ? {}
-    : { transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease' };
+    : { transition: 'transform 500ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease' };
 
   const highlightStroke =
     entity.highlight === 'safe'
@@ -557,62 +571,123 @@ function renderEntity(entity: DiagramEntity, reducedMotion: boolean) {
     );
   }
 
-  let fill = '#334155';
-  let stroke = '#cbd5e1';
+  // Standardized Player Role Selection Emphasis (docs/ux-guidelines.md)
+  const playerRole: 'tank' | 'healer' | 'dps' | null = isPlayerRoleKind(entity.kind)
+    ? entity.kind
+    : null;
+  const isRoleSelected = playerRole !== null && roleFocus !== 'all' && playerRole === roleFocus;
+  const isRoleAttenuated = playerRole !== null && roleFocus !== 'all' && playerRole !== roleFocus;
+
+  const baseOpacity = entity.opacity ?? 1;
+  const effectiveOpacity = isRoleAttenuated ? baseOpacity * 0.36 : baseOpacity;
+  const tokenScale = isRoleSelected ? 1.14 : 1;
+
   let shapeNode: React.ReactNode;
 
   if (entity.kind === 'tank') {
-    fill = '#1d4ed8';
-    stroke = '#93c5fd';
-    shapeNode = <rect x={-9} y={-9} width={18} height={18} rx={4} fill={fill} stroke={stroke} strokeWidth={1.6} />;
-  } else if (entity.kind === 'healer') {
-    fill = '#15803d';
-    stroke = '#86efac';
-    shapeNode = <circle r={9.5} fill={fill} stroke={stroke} strokeWidth={1.6} />;
-  } else if (entity.kind === 'dps') {
-    fill = '#b91c1c';
-    stroke = '#fca5a5';
+    // Required Standard: Tank = Blue Shield (T1, T2, ...)
     shapeNode = (
-      <polygon points="0,-10.5 10.5,0 0,10.5 -10.5,0" fill={fill} stroke={stroke} strokeWidth={1.5} />
+      <path
+        d="M0,-10.5 L9,-7 L8,2.2 C7.2,7.2 3.5,10 0,11.4 C-3.5,10 -7.2,7.2 -8,2.2 L-9,-7 Z"
+        fill="#1d4ed8"
+        stroke={isRoleSelected ? '#ffffff' : '#93c5fd'}
+        strokeWidth={isRoleSelected ? 1.9 : 1.5}
+        strokeLinejoin="round"
+      />
+    );
+  } else if (entity.kind === 'healer') {
+    // Required Standard: Healer = Green Circle (H1, H2, ...)
+    shapeNode = (
+      <circle
+        r={9.5}
+        fill="#15803d"
+        stroke={isRoleSelected ? '#ffffff' : '#86efac'}
+        strokeWidth={isRoleSelected ? 1.9 : 1.5}
+      />
+    );
+  } else if (entity.kind === 'dps') {
+    // Required Standard: DPS = Red Diamond (D1, D2, ...)
+    shapeNode = (
+      <polygon
+        points="0,-10.8 10.8,0 0,10.8 -10.8,0"
+        fill="#b91c1c"
+        stroke={isRoleSelected ? '#ffffff' : '#fca5a5'}
+        strokeWidth={isRoleSelected ? 1.9 : 1.5}
+        strokeLinejoin="round"
+      />
     );
   } else if (entity.kind === 'alliance') {
-    fill = '#0f766e';
-    stroke = '#5eead4';
     shapeNode = (
-      <polygon points="-9,-5 0,-10 9,-5 9,5 0,10 -9,5" fill={fill} stroke={stroke} strokeWidth={1.5} />
+      <polygon
+        points="-9,-5 0,-10 9,-5 9,5 0,10 -9,5"
+        fill="#0f766e"
+        stroke="#5eead4"
+        strokeWidth={1.5}
+      />
     );
   } else if (entity.kind === 'add') {
-    fill = '#7c2d12';
-    stroke = '#fdba74';
     shapeNode = (
-      <polygon points="0,-10 9,6 -9,6" fill={fill} stroke={stroke} strokeWidth={1.5} />
+      <polygon
+        points="0,-10 9,6 -9,6"
+        fill="#7c2d12"
+        stroke="#fdba74"
+        strokeWidth={1.5}
+      />
     );
   } else if (entity.kind === 'object') {
-    fill = '#1e3a5f';
-    stroke = '#7dd3fc';
-    shapeNode = <rect x={-11} y={-7} width={22} height={14} rx={5} fill={fill} stroke={stroke} strokeWidth={1.4} />;
+    shapeNode = (
+      <rect
+        x={-11}
+        y={-7}
+        width={22}
+        height={14}
+        rx={5}
+        fill="#1e3a5f"
+        stroke="#7dd3fc"
+        strokeWidth={1.4}
+      />
+    );
   } else {
-    fill = '#0e7490';
-    stroke = '#67e8f9';
-    shapeNode = <circle r={9.5} fill={fill} stroke={stroke} strokeWidth={1.6} />;
+    shapeNode = (
+      <circle r={9.5} fill="#0e7490" stroke="#67e8f9" strokeWidth={1.6} />
+    );
   }
 
   return (
     <g
       key={entity.id}
-      style={{ ...transitionStyle, transform: `translate(${x}px, ${y}px)` }}
-      opacity={entity.opacity ?? 1}
+      data-role-kind={entity.kind}
+      data-role-selected={isRoleSelected ? 'true' : 'false'}
+      data-role-attenuated={isRoleAttenuated ? 'true' : 'false'}
+      style={{
+        ...transitionStyle,
+        transform: `translate(${x}px, ${y}px) scale(${tokenScale})`,
+      }}
+      opacity={effectiveOpacity}
     >
-      {highlightStroke && (
-        <circle r={13} fill="none" stroke={highlightStroke} strokeWidth={1.8} />
+      {/* Selected role glow halo */}
+      {isRoleSelected && playerRole !== null && (
+        <circle
+          r={14.5}
+          fill={getRoleFocusRingColor(playerRole)}
+          fillOpacity={0.22}
+          stroke={getRoleFocusRingColor(playerRole)}
+          strokeWidth={1.8}
+        />
       )}
+
+      {/* Mechanic status ring */}
+      {highlightStroke && !isRoleAttenuated && (
+        <circle r={12.5} fill="none" stroke={highlightStroke} strokeWidth={1.6} />
+      )}
+
       {shapeNode}
       <text y={3} textAnchor="middle" className="diag-token-label" fill="#ffffff">
         {entity.label}
       </text>
       {entity.badge && (
-        <g transform="translate(0, -15)">
-          <rect x={-18} y={-6} width={36} height={10} rx={2.5} fill="#0f172a" stroke="#64748b" strokeWidth={0.8} />
+        <g transform="translate(0, -16)">
+          <rect x={-19} y={-6} width={38} height={10.5} rx={2.5} fill="#0f172a" stroke="#64748b" strokeWidth={0.8} />
           <text y={1.8} textAnchor="middle" className="diag-micro-label" fill="#f8fafc">
             {entity.badge}
           </text>
@@ -627,6 +702,7 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
   step,
   altText,
   reducedMotion = false,
+  roleFocus = 'all',
 }) => {
   const rawId = useId();
   const prefix = rawId.replace(/:/g, '');
@@ -683,6 +759,14 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
     );
   };
 
+  // Render attenuated player tokens underneath highlighted role tokens so selected role always stays on top
+  const sortedEntities = [...step.entities].sort((a, b) => {
+    if (roleFocus === 'all') return 0;
+    const aSel = a.kind === roleFocus ? 1 : 0;
+    const bSel = b.kind === roleFocus ? 1 : 0;
+    return aSel - bSel;
+  });
+
   return (
     <svg
       viewBox={`0 0 ${VB_W} ${VB_H}`}
@@ -716,10 +800,8 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
         </marker>
       </defs>
 
-      {/* Arena floor */}
       {renderArenaFloor()}
 
-      {/* Subtle reference crosshair */}
       <line
         x1={cx - radius * 0.85}
         y1={cy}
@@ -739,7 +821,6 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
         strokeDasharray="2 3"
       />
 
-      {/* Optional grid lines */}
       {arena.grid && (
         <g stroke="var(--diag-grid-line)" strokeWidth={1}>
           {Array.from({ length: arena.grid.cols - 1 }, (_, i) => {
@@ -753,7 +834,6 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
         </g>
       )}
 
-      {/* Cardinal labels */}
       {arena.showCardinals && (
         <g className="diag-cardinal-label">
           <text x={cx} y={10} textAnchor="middle">N</text>
@@ -763,14 +843,12 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
         </g>
       )}
 
-      {/* Death wall badge */}
       {arena.deathWall && (
         <text x={VB_W - 6} y={11} textAnchor="end" className="diag-micro-label" fill="#fb7185">
           EDGE LETHAL
         </text>
       )}
 
-      {/* Waymarks */}
       {arena.waymarks?.map((wm) => {
         const wx = sx(wm.x);
         const wy = sy(wm.y);
@@ -792,17 +870,10 @@ export const ArenaSceneSvg: React.FC<ArenaSceneSvgProps> = ({
         );
       })}
 
-      {/* Zones */}
       {step.zones?.map((z) => renderZone(z, prefix))}
-
-      {/* Arrows / Tethers */}
       {step.arrows?.map((a) => renderArrow(a, prefix))}
-
-      {/* Markers */}
       {step.markers?.map((m) => renderMarker(m))}
-
-      {/* Entities */}
-      {step.entities.map((e) => renderEntity(e, reducedMotion))}
+      {sortedEntities.map((e) => renderEntity(e, reducedMotion, roleFocus))}
     </svg>
   );
 };

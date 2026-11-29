@@ -6,16 +6,12 @@ import {
   ChevronLeft,
   ChevronRight,
   ExternalLink,
-  Heart,
   Info,
   Layers,
   Lock,
   Search,
-  Shield,
   Star,
-  Swords,
   Unlock,
-  Users,
 } from 'lucide-react';
 import { CATALOG_DUTIES, ROULETTES } from '../data/catalog';
 import { GUIDES_BY_ID } from '../data/guides';
@@ -27,6 +23,8 @@ import {
 import { usePersonalState } from '../state/PersonalStateContext';
 import { getMessages } from '../i18n';
 import { MechanicCard } from '../components/MechanicCard';
+import { ContentTypeIcon } from '../components/icons/ContentTypeIcon';
+import { RoleTokenIcon } from '../components/icons/RoleTokenIcon';
 import type { BossEncounter, GuideDepth, RoleFilter } from '../types/domain';
 
 export const EncounterPage: React.FC = () => {
@@ -86,13 +84,11 @@ export const EncounterPage: React.FC = () => {
   const activeBoss = guide?.encounters[activeBossIndex];
   const activeBossPillRef = useRef<HTMLButtonElement | null>(null);
 
-  // Record visit when opening a duty/variant
   useEffect(() => {
     if (!duty || !variant) return;
     recordVisit(duty.id, variant.id, activeBoss?.id);
   }, [duty, variant, activeBoss?.id, recordVisit]);
 
-  // Keep active boss pill centered inside the sticky horizontal strip
   useEffect(() => {
     if (activeBossPillRef.current && typeof activeBossPillRef.current.scrollIntoView === 'function') {
       activeBossPillRef.current.scrollIntoView({
@@ -145,10 +141,10 @@ export const EncounterPage: React.FC = () => {
   const renderBossSection = (encounter: BossEncounter) => {
     const strategies = encounter.strategies ?? [];
     const selectedStrategyId =
-      (strategies.length > 0
+      strategies.length > 0
         ? getStrategy(duty.id, variant.id, encounter.id) ??
           getDefaultStrategyId(encounter)
-        : undefined);
+        : undefined;
     const activeStrategy = strategies.find((s) => s.id === selectedStrategyId);
 
     const effectiveDepth: GuideDepth =
@@ -158,7 +154,6 @@ export const EncounterPage: React.FC = () => {
 
     const mechanics = getOrderedMechanics(encounter, effectiveDepth, selectedStrategyId);
 
-    // Group by phase in Detailed mode when phases exist
     const groupedByPhase: Array<{ phase: string | null; items: typeof mechanics }> = [];
     if (effectiveDepth === 'detailed' && encounter.phases && encounter.phases.length > 0) {
       const seen = new Map<string, typeof mechanics>();
@@ -274,15 +269,13 @@ export const EncounterPage: React.FC = () => {
           </div>
         )}
 
-        {/* Honest notice if Detailed requested but unavailable for this boss */}
         {state.depth === 'detailed' && encounter.detailedCoverage === 'unavailable' && (
           <div className="notice-bar notice-bar--warning" role="status">
-            <Info size={15} style={{ flexShrink: 0, marginTop: 2 }} />
+            <Info size={15} style={{ flexShrink: 0, marginTop: 1 }} />
             <span>{t.encounter.noDetailedYet}</span>
           </div>
         )}
 
-        {/* Unavailable boss fallback */}
         {mechanics.length === 0 ? (
           <div className="empty-state">
             <h3>{t.encounter.bossUnavailableTitle}</h3>
@@ -313,104 +306,109 @@ export const EncounterPage: React.FC = () => {
     );
   };
 
-  const roleButtons: Array<{ value: RoleFilter; label: string; icon: React.ReactNode }> = [
-    { value: 'all', label: t.encounter.allRoles, icon: <Users size={13} /> },
-    { value: 'tank', label: t.encounter.tank, icon: <Shield size={13} /> },
-    { value: 'healer', label: t.encounter.healer, icon: <Heart size={13} /> },
-    { value: 'dps', label: t.encounter.dps, icon: <Swords size={13} /> },
+  const roleButtons: Array<{ value: RoleFilter; label: string }> = [
+    { value: 'all', label: t.encounter.allRoles },
+    { value: 'tank', label: t.encounter.tank },
+    { value: 'healer', label: t.encounter.healer },
+    { value: 'dps', label: t.encounter.dps },
   ];
 
   return (
     <div className="encounter-page">
-      {/* Duty Header Banner */}
-      <section className="duty-banner">
-        <div className="duty-banner__top">
-          <div>
-            <h1 className="duty-banner__title">{variant.officialName}</h1>
-            <div className="duty-banner__meta">
-              <span className="badge badge--neutral">
-                {t.expansions[duty.expansion]}
-              </span>
-              <span className="badge badge--neutral">
-                {t.contentTypes[duty.contentType]}
-              </span>
-              <span className="badge badge--accent">Lv. {variant.level}</span>
-              {variant.itemLevel && (
-                <span className="badge badge--neutral">iLvl {variant.itemLevel}</span>
-              )}
-              <span className="badge badge--neutral">{variant.partySize} players</span>
-              {rouletteNames.map((name) => (
-                <span key={name} className="badge badge--neutral">
-                  Roulette: {name}
+      {/* Compact Combat Duty Banner with Subtle Atmospheric Tint */}
+      <section
+        className={`duty-banner ${duty.artPath ? 'duty-banner--themed' : ''}`}
+        style={
+          duty.artPath
+            ? { ['--duty-art-url' as string]: `url("${duty.artPath}")` }
+            : undefined
+        }
+      >
+        <div className="duty-banner__content">
+          <div className="duty-banner__top">
+            <div style={{ minWidth: 0 }}>
+              <h1 className="duty-banner__title">{variant.officialName}</h1>
+              <div className="duty-banner__meta">
+                <span className="badge badge--neutral">
+                  <ContentTypeIcon type={duty.contentType} size={11} />
+                  <span>{t.contentTypes[duty.contentType]}</span>
                 </span>
-              ))}
-              {coverage && (
-                <span
-                  className={`badge ${
-                    coverage.overall === 'complete'
-                      ? 'badge--safe'
-                      : coverage.overall === 'partial'
-                        ? 'badge--warning'
-                        : 'badge--neutral'
-                  }`}
-                >
-                  {coverage.label}
+                <span className="badge badge--neutral">
+                  {t.expansionShort[duty.expansion]}
                 </span>
-              )}
-              {guide && (
-                <span className="badge badge--gold">
-                  {guide.reviewStatus === 'approved'
-                    ? t.coverage.approved
-                    : guide.reviewStatus === 'pending_review'
-                      ? t.coverage.pendingReview
-                      : t.coverage.draft}
-                </span>
-              )}
+                <span className="badge badge--accent">Lv. {variant.level}</span>
+                <span className="badge badge--neutral">{variant.partySize}p</span>
+                {rouletteNames.map((name) => (
+                  <span key={name} className="badge badge--neutral hide-narrow">
+                    Roulette: {name}
+                  </span>
+                ))}
+                {coverage && (
+                  <span
+                    className={`badge ${
+                      coverage.overall === 'complete'
+                        ? 'badge--safe'
+                        : coverage.overall === 'partial'
+                          ? 'badge--warning'
+                          : 'badge--neutral'
+                    }`}
+                  >
+                    {coverage.label}
+                  </span>
+                )}
+                {guide && (
+                  <span className="badge badge--gold">
+                    {guide.reviewStatus === 'approved'
+                      ? t.coverage.approved
+                      : guide.reviewStatus === 'pending_review'
+                        ? t.coverage.pendingReview
+                        : t.coverage.draft}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="duty-card__actions">
+              <button
+                type="button"
+                className={`mini-icon-btn ${unlocked ? 'mini-icon-btn--safe' : ''}`}
+                onClick={() => toggleUnlocked(duty.id)}
+                title={unlocked ? 'Marked as unlocked' : 'Mark as unlocked'}
+                aria-label="Toggle personal unlock status"
+                aria-pressed={unlocked}
+              >
+                {unlocked ? <Unlock size={15} /> : <Lock size={15} />}
+              </button>
+              <button
+                type="button"
+                className={`mini-icon-btn ${fav ? 'mini-icon-btn--gold' : ''}`}
+                onClick={() => toggleFavorite(duty.id)}
+                title={fav ? 'Remove from favorites' : 'Pin to favorites'}
+                aria-label="Toggle favorite"
+                aria-pressed={fav}
+              >
+                <Star size={15} fill={fav ? 'currentColor' : 'none'} />
+              </button>
             </div>
           </div>
 
-          <div className="duty-card__actions">
-            <button
-              type="button"
-              className={`mini-icon-btn ${unlocked ? 'mini-icon-btn--safe' : ''}`}
-              onClick={() => toggleUnlocked(duty.id)}
-              title={unlocked ? 'Marked as unlocked' : 'Mark as unlocked'}
-              aria-label="Toggle personal unlock status"
-              aria-pressed={unlocked}
-            >
-              {unlocked ? <Unlock size={15} /> : <Lock size={15} />}
-            </button>
-            <button
-              type="button"
-              className={`mini-icon-btn ${fav ? 'mini-icon-btn--gold' : ''}`}
-              onClick={() => toggleFavorite(duty.id)}
-              title={fav ? 'Remove from favorites' : 'Pin to favorites'}
-              aria-label="Toggle favorite"
-              aria-pressed={fav}
-            >
-              <Star size={15} fill={fav ? 'currentColor' : 'none'} />
-            </button>
-          </div>
+          {coverage?.overall === 'unavailable' && (
+            <div className="notice-bar notice-bar--warning" role="status">
+              <AlertCircle size={15} style={{ flexShrink: 0, marginTop: 1 }} />
+              <span>{t.coverage.unavailableNotice}</span>
+            </div>
+          )}
+          {coverage?.overall === 'partial' && (
+            <div className="notice-bar notice-bar--info" role="status">
+              <Info size={14} style={{ flexShrink: 0, marginTop: 1 }} />
+              <span>{t.coverage.partialNotice}</span>
+            </div>
+          )}
         </div>
-
-        {/* Partial or Unavailable Coverage Notice */}
-        {coverage?.overall === 'unavailable' && (
-          <div className="notice-bar notice-bar--warning" role="status">
-            <AlertCircle size={16} style={{ flexShrink: 0, marginTop: 1 }} />
-            <span>{t.coverage.unavailableNotice}</span>
-          </div>
-        )}
-        {coverage?.overall === 'partial' && (
-          <div className="notice-bar notice-bar--info" role="status">
-            <Info size={15} style={{ flexShrink: 0, marginTop: 1 }} />
-            <span>{t.coverage.partialNotice}</span>
-          </div>
-        )}
       </section>
 
-      {/* Independent Controls Ribbon (Difficulty, Depth, Role Focus) */}
+      {/* Compact Independent Controls Ribbon (Difficulty, Depth, Role Focus) */}
       <section className="controls-ribbon" aria-label="Encounter display controls">
-        {/* Difficulty Selector — only rendered when variants exist */}
         {duty.variants.length > 1 && (
           <div className="control-group">
             <span className="control-group__label">{t.encounter.difficulty}</span>
@@ -430,7 +428,6 @@ export const EncounterPage: React.FC = () => {
           </div>
         )}
 
-        {/* Depth Selector: Summary vs Detailed */}
         {guide && (
           <div className="control-group">
             <span className="control-group__label">{t.encounter.depth}</span>
@@ -457,7 +454,6 @@ export const EncounterPage: React.FC = () => {
           </div>
         )}
 
-        {/* Role Focus Selector (never hides other roles) */}
         {guide && (
           <div className="control-group">
             <span className="control-group__label">{t.encounter.role}</span>
@@ -472,7 +468,7 @@ export const EncounterPage: React.FC = () => {
                   onClick={() => setRole(rb.value)}
                   aria-pressed={state.role === rb.value}
                 >
-                  {rb.icon}
+                  <RoleTokenIcon role={rb.value} size={14} />
                   <span>{rb.label}</span>
                 </button>
               ))}
@@ -481,7 +477,6 @@ export const EncounterPage: React.FC = () => {
         )}
       </section>
 
-      {/* Catalog-Only Duty View */}
       {!guide ? (
         <section className="duty-banner">
           <h2 className="boss-section__title">Encounter Roster</h2>
@@ -498,7 +493,6 @@ export const EncounterPage: React.FC = () => {
         </section>
       ) : (
         <>
-          {/* Sticky Boss Navigation Bar (accessible while scrolling!) */}
           {guide.encounters.length > 1 && (
             <nav className="boss-nav-sticky" aria-label="Boss navigation">
               <div className="boss-nav-track">
@@ -584,16 +578,6 @@ export const EncounterPage: React.FC = () => {
             </nav>
           )}
 
-          {/* Mode subtle hint (hidden in Compact density to maximize above-the-fold action space) */}
-          {state.density !== 'compact' && (
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-              {state.depth === 'summary'
-                ? t.encounter.summaryPriorityNote
-                : t.encounter.detailedOrderNote}
-            </div>
-          )}
-
-          {/* Encounter Mechanics: One Boss by Default OR Full-Duty Overview */}
           {state.viewMode === 'single-boss' && activeBoss ? (
             <>
               {renderBossSection(activeBoss)}
@@ -632,7 +616,6 @@ export const EncounterPage: React.FC = () => {
             guide.encounters.map((enc) => renderBossSection(enc))
           )}
 
-          {/* Sources & Validation Metadata Footer */}
           <details className="sources-panel">
             <summary>
               <span>{t.encounter.sourcesHeading}</span>

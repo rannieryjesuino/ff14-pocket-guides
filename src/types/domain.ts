@@ -219,7 +219,17 @@ export type DiagramTemplateId =
   | 'spread-clock'
   | 'knockback-wall'
   | 'tankbuster-cone'
-  | 'tank-swap-buster';
+  | 'tank-swap-buster'
+  | 'line-aoe'
+  | 'puddle-dodge'
+  | 'raidwide-mitigate'
+  | 'adds-priority'
+  | 'tower-soak'
+  | 'tether-stretch'
+  | 'freeze-stop'
+  | 'flank-cleave'
+  | 'cleanse-esuna'
+  | 'expanding-rings';
 
 export interface TemplateDiagramDefinition {
   mode: 'template';
@@ -233,6 +243,9 @@ export interface TemplateDiagramDefinition {
     safeLabel?: string;
     dangerLabel?: string;
     animated?: boolean;
+    partySize?: 4 | 8 | 24;
+    addLabels?: string[];
+    actionLabel?: string;
   };
 }
 
@@ -282,7 +295,8 @@ export interface Mechanic {
     notes?: string[];
   };
   strategyOverrides?: Record<string, MechanicStrategyOverride>;
-  diagram?: DiagramDefinition;
+  /** Required in V2: every documented mechanic must have a functional static or animated diagram */
+  diagram: DiagramDefinition;
 }
 
 export interface EncounterStrategy {
@@ -343,6 +357,10 @@ export interface CatalogDuty {
   contentType: ContentType;
   expansion: ExpansionId;
   summaryTagline: string;
+  /** Optional relative path to thematic banner illustration under public/art/ */
+  artPath?: string;
+  /** Thematic accent tint for exploration cards & subtle encounter banner */
+  artAccent?: string;
   variants: DutyVariant[];
 }
 

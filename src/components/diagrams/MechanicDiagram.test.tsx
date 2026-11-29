@@ -43,7 +43,33 @@ describe('MechanicDiagram playback & tiers', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toBeInTheDocument();
   });
 
-  it('renders custom escape-hatch diagrams cleanly', () => {
+  it('highlights selected role tokens and attenuates other roles without removing them', () => {
+    const dynamicDef: DiagramDefinition = {
+      mode: 'template',
+      templateId: 'point-blank-out',
+      altText: 'Move out of point blank AoE',
+    };
+
+    const { container } = render(
+      <PersonalStateProvider>
+        <MechanicDiagram diagram={dynamicDef} roleFocus="tank" />
+      </PersonalStateProvider>,
+    );
+
+    const tankTokens = container.querySelectorAll('[data-role-kind="tank"]');
+    const healerTokens = container.querySelectorAll('[data-role-kind="healer"]');
+    const dpsTokens = container.querySelectorAll('[data-role-kind="dps"]');
+
+    expect(tankTokens.length).toBeGreaterThan(0);
+    expect(healerTokens.length).toBeGreaterThan(0);
+    expect(dpsTokens.length).toBeGreaterThan(0);
+
+    expect(tankTokens[0]).toHaveAttribute('data-role-selected', 'true');
+    expect(healerTokens[0]).toHaveAttribute('data-role-attenuated', 'true');
+    expect(dpsTokens[0]).toHaveAttribute('data-role-attenuated', 'true');
+  });
+
+  it('renders custom escape-hatch diagrams cleanly with role highlighting', () => {
     const customDef: DiagramDefinition = {
       mode: 'custom',
       customId: 'p1s-intemperance',
@@ -51,9 +77,9 @@ describe('MechanicDiagram playback & tiers', () => {
       config: { strategy: 'tank-flex' },
     };
 
-    render(
+    const { container } = render(
       <PersonalStateProvider>
-        <MechanicDiagram diagram={customDef} />
+        <MechanicDiagram diagram={customDef} roleFocus="healer" />
       </PersonalStateProvider>,
     );
 
@@ -61,5 +87,7 @@ describe('MechanicDiagram playback & tiers', () => {
       screen.getByRole('img', { name: 'P1S Intemperance custom 3x3 diagram' }),
     ).toBeInTheDocument();
     expect(screen.getByText(/Step 1 of 3/i)).toBeInTheDocument();
+    const healerTokens = container.querySelectorAll('[data-role-kind="healer"][data-role-selected="true"]');
+    expect(healerTokens.length).toBe(2);
   });
 });

@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Pause, Play, RotateCcw, SkipBack, SkipForward } from 'lucide-react';
-import type { DiagramDefinition } from '../../types/domain';
+import type { DiagramDefinition, RoleFilter } from '../../types/domain';
 import { usePersonalState } from '../../state/PersonalStateContext';
 import { formatMessage, getMessages } from '../../i18n';
 import { ArenaSceneSvg } from './ArenaSceneSvg';
@@ -9,10 +9,15 @@ import { CUSTOM_DIAGRAM_REGISTRY } from './CustomDiagrams';
 
 interface MechanicDiagramProps {
   diagram: DiagramDefinition;
+  roleFocus?: RoleFilter;
   compact?: boolean;
 }
 
-export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compact = false }) => {
+export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({
+  diagram,
+  roleFocus = 'all',
+  compact = false,
+}) => {
   const { state, prefersReducedMotion } = usePersonalState();
   const t = getMessages(state.locale);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -41,13 +46,11 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
   const wantsPlaying = playOverride ?? defaultAutoPlay;
   const isPlaying = isDynamic && wantsPlaying && isVisible;
 
-  // Reset step when diagram definition or global playback preference changes
   useEffect(() => {
     setStepIndex(0);
     setPlayOverride(null);
   }, [diagram, state.animationPlayback, prefersReducedMotion]);
 
-  // Pause off-screen animations to avoid unnecessary load and distraction
   useEffect(() => {
     const el = containerRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -63,11 +66,9 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
     return () => observer.disconnect();
   }, []);
 
-  // Auto-loop timer
   useEffect(() => {
     if (!isPlaying || totalSteps <= 1) return;
-    const duration =
-      compiledScene?.steps[stepIndex]?.durationMs ?? 2300;
+    const duration = compiledScene?.steps[stepIndex]?.durationMs ?? 2300;
     const timer = window.setTimeout(() => {
       setStepIndex((prev) => (prev + 1) % totalSteps);
     }, duration);
@@ -110,6 +111,7 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
       ref={containerRef}
       className={`diagram-frame ${compact ? 'diagram-frame--compact' : ''}`}
       data-playing={isPlaying ? 'true' : 'false'}
+      data-role-focus={roleFocus}
     >
       <div
         className={`diagram-canvas ${isDynamic ? 'diagram-canvas--interactive' : ''}`}
@@ -144,15 +146,16 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
             step={compiledScene.steps[safeStepIndex]}
             altText={compiledScene.altText}
             reducedMotion={prefersReducedMotion}
+            roleFocus={roleFocus}
           />
         )}
-        {diagram.mode === 'custom' && customSpec && (
+        {diagram.mode === 'custom' && customSpec &&
           customSpec.render({
             stepIndex: safeStepIndex,
             config: diagram.config,
             altText: diagram.altText,
-          })
-        )}
+            roleFocus,
+          })}
 
         {isDynamic && (
           <span className="diagram-state-pill" aria-hidden="true">
@@ -161,7 +164,6 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
         )}
       </div>
 
-      {/* Step caption — always readable even when paused */}
       {currentStepLabel && (
         <div className="diagram-caption">
           {isDynamic && (
@@ -176,7 +178,6 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
         </div>
       )}
 
-      {/* Playback controls ONLY for dynamic multi-step diagrams */}
       {isDynamic && (
         <div className="diagram-controls" role="group" aria-label="Diagram playback controls">
           <div className="diagram-btn-group">
@@ -240,7 +241,6 @@ export const MechanicDiagram: React.FC<MechanicDiagramProps> = ({ diagram, compa
         </div>
       )}
 
-      {/* Compact legend chips */}
       {legendItems && legendItems.length > 0 && !compact && (
         <ul className="diagram-legend" aria-label="Diagram legend">
           {legendItems.map((item) => (

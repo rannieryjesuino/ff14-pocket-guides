@@ -1,9 +1,11 @@
 import React from 'react';
+import type { RoleFilter } from '../../types/domain';
 
 interface CustomDiagramRenderProps {
   stepIndex: number;
   config?: Record<string, string | number | boolean>;
   altText: string;
+  roleFocus: RoleFilter;
 }
 
 export interface CustomDiagramSpec {
@@ -12,10 +14,70 @@ export interface CustomDiagramSpec {
   render: (props: CustomDiagramRenderProps) => React.ReactNode;
 }
 
+function renderStandardToken(
+  role: 'tank' | 'healer' | 'dps',
+  label: string,
+  cx: number,
+  cy: number,
+  roleFocus: RoleFilter,
+  accentStroke?: string,
+) {
+  const isSelected = roleFocus !== 'all' && roleFocus === role;
+  const isAttenuated = roleFocus !== 'all' && roleFocus !== role;
+  const opacity = isAttenuated ? 0.36 : 1;
+  const scale = isSelected ? 1.15 : 1;
+  const haloColor =
+    role === 'tank' ? '#60a5fa' : role === 'healer' ? '#4ade80' : '#f87171';
+
+  return (
+    <g
+      key={`${role}-${label}`}
+      data-role-kind={role}
+      data-role-selected={isSelected ? 'true' : 'false'}
+      style={{
+        transition: 'transform 450ms ease, opacity 240ms ease',
+        transform: `translate(${cx}px, ${cy}px) scale(${scale})`,
+      }}
+      opacity={opacity}
+    >
+      {isSelected && (
+        <circle r={13.5} fill={haloColor} fillOpacity={0.22} stroke={haloColor} strokeWidth={1.8} />
+      )}
+      {role === 'tank' ? (
+        <path
+          d="M0,-9.5 L8,-6.2 L7.2,2 C6.4,6.5 3.2,9 0,10.2 C-3.2,9 -6.4,6.5 -7.2,2 L-8,-6.2 Z"
+          fill="#1d4ed8"
+          stroke={isSelected ? '#ffffff' : accentStroke ?? '#93c5fd'}
+          strokeWidth={isSelected ? 1.8 : 1.4}
+          strokeLinejoin="round"
+        />
+      ) : role === 'healer' ? (
+        <circle
+          r={8.5}
+          fill="#15803d"
+          stroke={isSelected ? '#ffffff' : '#86efac'}
+          strokeWidth={isSelected ? 1.8 : 1.4}
+        />
+      ) : (
+        <polygon
+          points="0,-9.5 9.5,0 0,9.5 -9.5,0"
+          fill="#b91c1c"
+          stroke={isSelected ? '#ffffff' : '#fca5a5'}
+          strokeWidth={isSelected ? 1.8 : 1.4}
+          strokeLinejoin="round"
+        />
+      )}
+      <text y={3} textAnchor="middle" className="diag-token-label" fill="#fff">
+        {label}
+      </text>
+    </g>
+  );
+}
+
 /**
  * Custom Escape Hatch #1: P1S Intemperance (3x3 Elemental Crystal Grid)
- * Demonstrates complex stateful grid choreography + strategy-aware flex visualization
- * (Tank/DPS Flex vs Braindead/Damage Down).
+ * Uses standardized Blue Shield (T1/T2), Green Circle (H1/H2), Red Diamond (D1/D2)
+ * tokens with role-selection highlighting and strategy-aware movement.
  */
 const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
   stepLabels: [
@@ -26,12 +88,10 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
   legend: [
     'Red cube: Hot (absorb with Cold debuff)',
     'Blue cube: Cold (absorb with Hot debuff)',
-    'Purple cube: Explodes on all tiles except center safe/flex',
+    'Purple cube: Explodes on outer tiles (dodge in center / flex)',
   ],
-  render: ({ stepIndex, config, altText }) => {
+  render: ({ stepIndex, config, altText, roleFocus }) => {
     const isBraindead = config?.strategy === 'braindead';
-    // 3x3 tiles: (col 0..2, row 0..2)
-    // Each cell has 3 stacked crystals [bottom, mid, top]: 'R' | 'B' | 'P'
     const gridCrystals: Array<Array<['R' | 'B' | 'P', 'R' | 'B' | 'P', 'R' | 'B' | 'P']>> = [
       [['R', 'P', 'B'], ['B', 'R', 'B'], ['R', 'P', 'B']],
       [['R', 'P', 'B'], ['B', 'B', 'R'], ['R', 'P', 'B']],
@@ -45,29 +105,38 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
     const crystalColor = (c: 'R' | 'B' | 'P') =>
       c === 'R' ? '#ef4444' : c === 'B' ? '#38bdf8' : '#a855f7';
 
-    // Positions of key roles across the 3 steps
-    const otPos =
+    const t1Pos =
+      stepIndex === 1
+        ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 1.5 }
+        : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 0.5 };
+
+    const t2Pos =
       stepIndex === 0
-        ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5, note: 'S tile' }
+        ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5 }
         : stepIndex === 1
           ? isBraindead
-            ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5, note: 'DD soak' }
-            : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 0.5, note: 'FLEX N' }
-          : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5, note: 'S tile' };
+            ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5 }
+            : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 0.5 }
+          : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5 };
+
+    const h1Pos =
+      stepIndex === 1
+        ? { cx: startX + tileSize * 1.28, cy: startY + tileSize * 1.5 }
+        : { cx: startX + tileSize * 0.5, cy: startY + tileSize * 1.5 };
+
+    const h2Pos =
+      stepIndex === 1
+        ? { cx: startX + tileSize * 1.72, cy: startY + tileSize * 1.5 }
+        : { cx: startX + tileSize * 2.5, cy: startY + tileSize * 1.5 };
 
     const d2Pos =
       stepIndex === 0
         ? { cx: startX + tileSize * 2.5, cy: startY + tileSize * 2.5 }
         : stepIndex === 1
           ? isBraindead
-            ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 1.5 }
+            ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 1.72 }
             : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 2.5 }
           : { cx: startX + tileSize * 2.5, cy: startY + tileSize * 2.5 };
-
-    const mtPos =
-      stepIndex === 1
-        ? { cx: startX + tileSize * 1.5, cy: startY + tileSize * 1.5 }
-        : { cx: startX + tileSize * 1.5, cy: startY + tileSize * 0.5 };
 
     return (
       <svg viewBox="0 0 240 184" className="arena-svg" role="img" aria-label={altText}>
@@ -77,7 +146,6 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
             : 'TANK / SE-DPS FLEX (0 DD)'}
         </text>
 
-        {/* 3x3 Grid */}
         {gridCrystals.map((row, rIdx) =>
           row.map((stack, cIdx) => {
             const x = startX + cIdx * tileSize;
@@ -104,7 +172,6 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
                   stroke={isCenter ? '#d4a853' : isActivePurple ? '#c084fc' : '#475569'}
                   strokeWidth={isCenter ? 1.6 : 1.1}
                 />
-                {/* 3-cube tower indicator (top to bottom visually: index 2, 1, 0) */}
                 {[2, 1, 0].map((cubeLevel, visualIdx) => {
                   const isCurrent = cubeLevel === stepIndex;
                   const c = stack[cubeLevel];
@@ -123,7 +190,6 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
                     />
                   );
                 })}
-                {/* Current wave badge */}
                 <text
                   x={x + tileSize - 8}
                   y={y + 13}
@@ -138,7 +204,6 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
           }),
         )}
 
-        {/* Flex trajectory arrows on Wave 2 */}
         {stepIndex === 1 && !isBraindead && (
           <g>
             <line
@@ -162,23 +227,13 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
           </g>
         )}
 
-        {/* Role tokens */}
-        <g style={{ transition: 'transform 450ms ease', transform: `translate(${mtPos.cx}px, ${mtPos.cy}px)` }}>
-          <rect x={-9} y={-8} width={18} height={16} rx={3} fill="#1d4ed8" stroke="#93c5fd" strokeWidth={1.4} />
-          <text y={3} textAnchor="middle" className="diag-token-label" fill="#fff">MT</text>
-        </g>
+        {/* Standardized Role Tokens (Shield T1/T2, Circle H1/H2, Diamond D2) */}
+        {renderStandardToken('healer', 'H1', h1Pos.cx, h1Pos.cy, roleFocus)}
+        {renderStandardToken('healer', 'H2', h2Pos.cx, h2Pos.cy, roleFocus)}
+        {renderStandardToken('tank', 'T1', t1Pos.cx, t1Pos.cy, roleFocus)}
+        {renderStandardToken('tank', 'T2', t2Pos.cx, t2Pos.cy, roleFocus, '#fde047')}
+        {renderStandardToken('dps', 'D2', d2Pos.cx, d2Pos.cy, roleFocus)}
 
-        <g style={{ transition: 'transform 450ms ease', transform: `translate(${otPos.cx}px, ${otPos.cy}px)` }}>
-          <rect x={-9} y={-8} width={18} height={16} rx={3} fill="#2563eb" stroke="#fde047" strokeWidth={1.6} />
-          <text y={3} textAnchor="middle" className="diag-token-label" fill="#fff">OT</text>
-        </g>
-
-        <g style={{ transition: 'transform 450ms ease', transform: `translate(${d2Pos.cx}px, ${d2Pos.cy}px)` }}>
-          <polygon points="0,-9 9,0 0,9 -9,0" fill="#b91c1c" stroke="#fca5a5" strokeWidth={1.4} />
-          <text y={3} textAnchor="middle" className="diag-token-label" fill="#fff">D2</text>
-        </g>
-
-        {/* Wave indicator bar on right */}
         <g transform="translate(198, 42)">
           <text x="14" y="-8" textAnchor="middle" className="diag-micro-label" fill="#cbd5e1">WAVE</text>
           {[2, 1, 0].map((lvl, idx) => (
@@ -210,8 +265,7 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
 
 /**
  * Custom Escape Hatch #2: UWU — Ultimate Predation Trio
- * Simultaneously depicts Ultima Weapon, Garuda (Woken Wicked Wheel + Mistral),
- * Ifrit (Crimson Cyclone dash lanes), and Titan (Landslide cones) with the 3-step safe dodge.
+ * Shows representative standardized role cluster (T1, H1, D1) dodging Garuda, Ifrit, Titan & Ultima.
  */
 const UWU_PREDATION_SPEC: CustomDiagramSpec = {
   stepLabels: [
@@ -225,28 +279,24 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
     'Amber cone: Titan Landslide',
     'Green zone: Safe intercardinal path',
   ],
-  render: ({ stepIndex, altText }) => {
+  render: ({ stepIndex, altText, roleFocus }) => {
     const cx = 120;
     const cy = 92;
     const r = 74;
 
-    // Example canonical orientation: Garuda NE (150, 62), Ifrit E/S lane, Titan NW, Ultima SW -> Safe NW/SE? Let's make SE safe!
-    // Garuda at NW (88, 62), Ultima at NE (152, 62), Ifrit at N-S West lane (92) & E-W North lane (64), Titan at W (52, 92) -> Safe corner = SE!
-    const partyPos =
+    const basePos =
       stepIndex === 0
         ? { x: cx, y: cy }
         : stepIndex === 1
-          ? { x: 162, y: 132 }
-          : { x: 138, y: 112 };
+          ? { x: 160, y: 130 }
+          : { x: 136, y: 112 };
 
     return (
       <svg viewBox="0 0 240 184" className="arena-svg" role="img" aria-label={altText}>
-        {/* Circular Arena with Death Wall */}
         <circle cx={cx} cy={cy} r={r} fill="var(--diag-arena-bg)" stroke="#f43f5e" strokeWidth={2.2} />
         <line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke="var(--diag-grid-line)" strokeDasharray="2 3" />
         <line x1={cx} y1={cy - r} x2={cx} y2={cy + r} stroke="var(--diag-grid-line)" strokeDasharray="2 3" />
 
-        {/* Cardinals */}
         <g className="diag-cardinal-label">
           <text x={cx} y={12} textAnchor="middle">N</text>
           <text x={cx} y={180} textAnchor="middle">S</text>
@@ -254,7 +304,6 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           <text x={205} y={cy + 3} textAnchor="middle">E</text>
         </g>
 
-        {/* Ifrit Dash Lane (North-to-South through West/Center-West) */}
         <rect
           x={74}
           y={22}
@@ -267,7 +316,6 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           opacity={stepIndex <= 1 ? 0.95 : 0.25}
         />
 
-        {/* Titan Landslide Fan from West toward E/NE */}
         <polygon
           points="56,92 178,48 188,82"
           fill="rgba(234, 179, 8, 0.2)"
@@ -276,7 +324,6 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           opacity={stepIndex <= 1 ? 0.95 : 0.25}
         />
 
-        {/* Garuda Woken Wicked Wheel (Step 0/1 inner danger; Step 2 outer donut!) */}
         {stepIndex <= 1 ? (
           <circle
             cx={94}
@@ -298,7 +345,6 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           />
         )}
 
-        {/* Ultima Weapon Cleave / Proximity at NE */}
         <circle
           cx={152}
           cy={58}
@@ -309,19 +355,18 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           opacity={stepIndex <= 1 ? 0.9 : 0.35}
         />
 
-        {/* Safe Zone Highlight */}
         <circle
-          cx={stepIndex === 2 ? 138 : 162}
-          cy={stepIndex === 2 ? 112 : 132}
-          r={17}
+          cx={stepIndex === 2 ? 136 : 160}
+          cy={stepIndex === 2 ? 112 : 130}
+          r={19}
           fill="rgba(16, 185, 129, 0.22)"
           stroke="#34d399"
           strokeWidth={1.6}
           strokeDasharray="4 2"
         />
         <text
-          x={stepIndex === 2 ? 138 : 162}
-          y={stepIndex === 2 ? 136 : 156}
+          x={stepIndex === 2 ? 136 : 160}
+          y={stepIndex === 2 ? 138 : 156}
           textAnchor="middle"
           className="diag-micro-label"
           fill="#6ee7b7"
@@ -329,7 +374,6 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           {stepIndex === 2 ? 'STEP IN + BAIT' : 'SAFE CORNER'}
         </text>
 
-        {/* Primal Phantoms */}
         <g transform="translate(94, 66)">
           <circle r={11} fill="#064e3b" stroke="#34d399" strokeWidth={1.6} />
           <text y={3} textAnchor="middle" className="diag-micro-label" fill="#fff">GAR</text>
@@ -347,40 +391,17 @@ const UWU_PREDATION_SPEC: CustomDiagramSpec = {
           <text y={3} textAnchor="middle" className="diag-micro-label" fill="#fff">ULT</text>
         </g>
 
-        {/* Party movement path */}
         {stepIndex === 0 && (
-          <line
-            x1={cx}
-            y1={cy}
-            x2={156}
-            y2={126}
-            stroke="#38bdf8"
-            strokeWidth={2}
-            strokeDasharray="4 2"
-          />
+          <line x1={cx} y1={cy} x2={154} y2={124} stroke="#38bdf8" strokeWidth={2} strokeDasharray="4 2" />
         )}
         {stepIndex === 1 && (
-          <line
-            x1={162}
-            y1={132}
-            x2={142}
-            y2={116}
-            stroke="#34d399"
-            strokeWidth={1.8}
-            strokeDasharray="3 2"
-          />
+          <line x1={160} y1={130} x2={140} y2={115} stroke="#34d399" strokeWidth={1.8} strokeDasharray="3 2" />
         )}
 
-        {/* Party Token */}
-        <g
-          style={{
-            transition: 'transform 480ms cubic-bezier(0.22, 1, 0.36, 1)',
-            transform: `translate(${partyPos.x}px, ${partyPos.y}px)`,
-          }}
-        >
-          <circle r={10} fill="#0e7490" stroke="#67e8f9" strokeWidth={1.8} />
-          <text y={3} textAnchor="middle" className="diag-token-label" fill="#fff">8P</text>
-        </g>
+        {/* Representative standardized role group moving together */}
+        {renderStandardToken('tank', 'T1', basePos.x - 9, basePos.y - 4, roleFocus)}
+        {renderStandardToken('healer', 'H1', basePos.x + 9, basePos.y - 4, roleFocus)}
+        {renderStandardToken('dps', 'D1', basePos.x, basePos.y + 8, roleFocus)}
       </svg>
     );
   },

@@ -65,6 +65,8 @@ export const CATALOG_DUTIES: CatalogDuty[] = [
     contentType: 'dungeon',
     expansion: 'arr',
     summaryTagline: 'Eat Morbol Fruits at 2–3 stacks and watch Coincounter telegraphs.',
+    artPath: './art/duty-aurum-vale.jpg',
+    artAccent: '#eab308',
     variants: [
       {
         id: 'normal',
@@ -89,6 +91,8 @@ export const CATALOG_DUTIES: CatalogDuty[] = [
     contentType: 'alliance-raid',
     expansion: 'hw',
     summaryTagline: '24-player Void Ark finale: ice knockbacks, Esuna Doom, shadows & gates.',
+    artPath: './art/duty-dun-scaith.jpg',
+    artAccent: '#a855f7',
     variants: [
       {
         id: 'normal',
@@ -115,6 +119,8 @@ export const CATALOG_DUTIES: CatalogDuty[] = [
     contentType: 'trial',
     expansion: 'shb',
     summaryTagline: 'Fae King Titania: water puddles, Phantom Rune in/out, brambles & tether swaps.',
+    artPath: './art/duty-dancing-plague.jpg',
+    artAccent: '#38bdf8',
     variants: [
       {
         id: 'normal',
@@ -152,6 +158,8 @@ export const CATALOG_DUTIES: CatalogDuty[] = [
     contentType: 'normal-raid',
     expansion: 'ew',
     summaryTagline: 'Erichthonios: flail safespots, element-swapping Intemperance & Shackles.',
+    artPath: './art/duty-asphodelos.jpg',
+    artAccent: '#f43f5e',
     variants: [
       {
         id: 'normal',
@@ -190,6 +198,8 @@ export const CATALOG_DUTIES: CatalogDuty[] = [
     contentType: 'ultimate-raid',
     expansion: 'sb',
     summaryTagline: 'Awaken Garuda, Ifrit, and Titan to survive the Ultima Weapon gauntlets.',
+    artPath: './art/duty-weapons-refrain.jpg',
+    artAccent: '#d4a853',
     variants: [
       {
         id: 'ultimate',

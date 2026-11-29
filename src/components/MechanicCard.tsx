@@ -4,34 +4,18 @@ import {
   ChevronDown,
   ChevronUp,
   Eye,
-  Heart,
-  Shield,
-  Swords,
-  Users,
 } from 'lucide-react';
-import type { GuideDepth, Mechanic, RoleCue, RoleFilter } from '../types/domain';
+import type { GuideDepth, Mechanic, RoleFilter } from '../types/domain';
 import { getMessages } from '../i18n';
 import { usePersonalState } from '../state/PersonalStateContext';
 import { MechanicDiagram } from './diagrams/MechanicDiagram';
+import { RoleTokenIcon } from './icons/RoleTokenIcon';
 
 interface MechanicCardProps {
   mechanic: Mechanic;
   roleFocus: RoleFilter;
   depth: GuideDepth;
   sequenceNumber?: number;
-}
-
-function getRoleIcon(role: RoleCue['role']) {
-  switch (role) {
-    case 'tank':
-      return <Shield size={11} />;
-    case 'healer':
-      return <Heart size={11} />;
-    case 'dps':
-      return <Swords size={11} />;
-    default:
-      return <Users size={11} />;
-  }
 }
 
 export const MechanicCard: React.FC<MechanicCardProps> = ({
@@ -51,7 +35,7 @@ export const MechanicCard: React.FC<MechanicCardProps> = ({
         (mechanic.details.notes && mechanic.details.notes.length > 0)),
   );
 
-  // Role emphasis: bring focused role cues to the top and highlight them, WITHOUT hiding other roles
+  // Role emphasis: promote focused role cues first and highlight without hiding other roles
   const orderedRoleCues = [...mechanic.roleCues].sort((a, b) => {
     if (roleFocus === 'all') return 0;
     const aMatch = a.role === roleFocus ? 0 : a.role === 'all' ? 1 : 2;
@@ -110,14 +94,9 @@ export const MechanicCard: React.FC<MechanicCardProps> = ({
         </div>
       </div>
 
-      {/* 2 & 3. Action + Role Cues alongside Diagram */}
-      <div
-        className={`mechanic-card__body ${
-          mechanic.diagram ? 'mechanic-card__body--with-diagram' : ''
-        }`}
-      >
+      {/* 2 & 3. Action + Role Cues alongside Functional Diagram (required for every mechanic) */}
+      <div className="mechanic-card__body mechanic-card__body--with-diagram">
         <div className="mechanic-card__main">
-          {/* Always-visible imperative essential action */}
           <div className="action-callout">
             <p className="action-callout__text">{mechanic.essentialAction}</p>
             {mechanic.consequence && (
@@ -128,7 +107,7 @@ export const MechanicCard: React.FC<MechanicCardProps> = ({
             )}
           </div>
 
-          {/* 4. At-a-glance Role Cues (emphasis without hiding other roles) */}
+          {/* 4. Contextual Role Cues with unified token shapes */}
           {orderedRoleCues.length > 0 && (
             <div className="role-cues" aria-label={t.encounter.roleGuidance}>
               {orderedRoleCues.map((cue, idx) => {
@@ -143,7 +122,7 @@ export const MechanicCard: React.FC<MechanicCardProps> = ({
                     } ${isDimmed ? 'role-cue--dimmed' : ''}`}
                   >
                     <span className={`role-tag role-tag--${cue.role}`}>
-                      {getRoleIcon(cue.role)}
+                      <RoleTokenIcon role={cue.role} size={13} />
                       <span>
                         {cue.role === 'all'
                           ? t.encounter.allRoles
@@ -212,10 +191,12 @@ export const MechanicCard: React.FC<MechanicCardProps> = ({
           )}
         </div>
 
-        {/* Diagram */}
-        {mechanic.diagram && (
-          <MechanicDiagram diagram={mechanic.diagram} compact={isCompact} />
-        )}
+        {/* Functional Schematic Diagram with Role Token Highlighting */}
+        <MechanicDiagram
+          diagram={mechanic.diagram}
+          roleFocus={roleFocus}
+          compact={isCompact}
+        />
       </div>
     </article>
   );

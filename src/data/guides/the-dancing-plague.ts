@@ -61,7 +61,7 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
             legend: ['Blue circles: Water puddles (grant Fire Resist)', 'Amber stack: Group inside a puddle'],
             steps: [
               {
-                label: 'Mist Rune: 1 player stands in each of the 4 water puddles',
+                label: 'Mist Rune: At least 1 player stands in each of the 4 water puddles',
                 durationMs: 2200,
                 markers: [
                   { id: 'w1', type: 'puddle', x: 26, y: 26 },
@@ -71,7 +71,7 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 50, facingDeg: 0 },
-                  { id: 't1', kind: 'tank', label: 'MT', x: 26, y: 26, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 26, y: 26, highlight: 'safe' },
                   { id: 'h1', kind: 'healer', label: 'H1', x: 74, y: 26, highlight: 'safe' },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 26, y: 74, highlight: 'safe' },
                   { id: 'd2', kind: 'dps', label: 'D2', x: 74, y: 74, highlight: 'safe' },
@@ -89,10 +89,10 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 50, facingDeg: 0 },
-                  { id: 't1', kind: 'tank', label: 'MT', x: 26, y: 66, highlight: 'safe' },
-                  { id: 'h1', kind: 'healer', label: 'H1', x: 32, y: 74, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 26, y: 64, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 34, y: 74, highlight: 'safe' },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 26, y: 74, highlight: 'stack' },
-                  { id: 'd2', kind: 'dps', label: 'D2', x: 20, y: 74, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 18, y: 74, highlight: 'safe' },
                 ],
               },
             ],
@@ -136,8 +136,8 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
           essentialAction: 'Defeat Mustardseed (East), Puck (South), and Peaseblossom (West) before the Aether gauge hits 100%, then defeat their giant forms.',
           consequence: 'Aether reaching 100% triggers a lethal Being Mortal raid-wipe.',
           roleCues: [
-            { role: 'tank', short: 'Tanks split and hold the adds apart (especially during giant phase)', critical: true },
-            { role: 'dps', short: 'Burn East (Mustardseed) first — avoid its tether/vine AoEs; dodge Puck’s center knockback' },
+            { role: 'tank', short: 'T1 & T2 split and hold the adds apart (especially during giant phase)', critical: true },
+            { role: 'dps', short: 'Burn East (Mustardseed) first; dodge Puck’s center knockback' },
             { role: 'healer', short: 'Heavy healing during giant add phase and Being Mortal transition' },
           ],
           details: {
@@ -145,6 +145,18 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
               'Standard kill order in Duty Finder: Mustardseed (East) → Puck (South) → Peaseblossom (West).',
               'Once defeated, Titania revives all three as giants. Dodge Puck’s massive center knockback (stand close to the center ring or use Arm’s Length / Surecast).',
             ],
+          },
+          diagram: {
+            mode: 'template',
+            templateId: 'adds-priority',
+            altText: 'Static diagram of Midsummer Night Dream showing kill order: Mustardseed East (#1), Puck South (#2), Peaseblossom West (#3).',
+            params: {
+              arenaShape: 'square',
+              deathWall: true,
+              partySize: 8,
+              addLabels: ['Must', 'Puck', 'Pease'],
+              actionLabel: 'Kill order: East (Mustardseed) → South (Puck) → West (Peaseblossom)',
+            },
           },
         },
         {
@@ -165,6 +177,12 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
           details: {
             execution: ['Classic Shiva-style 9-circle sequence: center goes off first, leaving center completely safe for the outer ring blasts.'],
           },
+          diagram: {
+            mode: 'template',
+            templateId: 'expanding-rings',
+            altText: 'Animated diagram of Frost Rune showing players waiting outer while center detonates, then stepping into center.',
+            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania', animated: true },
+          },
         },
         {
           id: 'divination-rune-normal',
@@ -179,14 +197,14 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
           essentialAction: 'Main tank points Divination Rune North away from party; healers top off Bright Sabbath.',
           consequence: 'Divination Rune cleaves anyone in front of Titania.',
           roleCues: [
-            { role: 'tank', short: 'Mitigate Divination Rune and keep boss pointed North', critical: true },
+            { role: 'tank', short: 'T1 mitigates Divination Rune and keeps boss pointed North', critical: true },
             { role: 'healer', short: 'AoE heal after Bright Sabbath' },
           ],
           diagram: {
             mode: 'template',
             templateId: 'tankbuster-cone',
             altText: 'Static diagram of Divination Rune frontal cone tankbuster pointed North.',
-            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania' },
+            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania', partySize: 8 },
           },
         },
         {
@@ -204,6 +222,12 @@ export const theDancingPlagueNormalGuide: DutyGuide = {
           roleCues: [
             { role: 'all', short: 'Stand in open corner; stretch tether far apart to snap it' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'tether-stretch',
+            altText: 'Animated diagram of Chain of Brambles showing tethered players running apart to snap chains.',
+            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania', animated: true },
+          },
         },
       ],
     },
@@ -246,12 +270,12 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
       strategies: [
         {
           id: 'ot-invuln-relay',
-          name: 'OT Invuln + Party Relay',
+          name: 'T2 Invuln + Party Relay',
           isDefault: true,
           isConvention: true,
-          summary: 'Off-Tank grabs Lightning Rune tether first and invulns hits 1–3 (or 1–4); remaining designated players take 1 hit each.',
+          summary: 'Off-Tank (T2) grabs Lightning Rune tether first and invulns hits 1–3 (or 1–4); remaining designated players take 1 hit each.',
           assignments: [
-            'OT grabs tether West/East and pops invuln for initial pulses.',
+            'T2 grabs tether on East flank and pops invuln for initial pulses.',
             'H2 → D1 → D2 → D3 step in to intercept remaining hits if needed.',
             'Never let any player take 2 hits without invuln (Lightning Resistance Down II).',
           ],
@@ -260,7 +284,7 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           id: 'full-six-player-relay',
           name: '6-Player Tether Relay (No Invuln)',
           isConvention: true,
-          summary: 'Six players line up on the flank (OT → D1 → D2 → D3 → D4 → H2) and each intercepts exactly 1 lightning pulse.',
+          summary: 'Six players line up on the flank (T2 → D1 → D2 → D3 → D4 → H2) and each intercepts exactly 1 lightning pulse.',
           assignments: [
             'Line up perpendicular to Titania on East/West edge.',
             'Front player steps back behind the line immediately after taking 1 lightning hit.',
@@ -306,12 +330,12 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           phase: 'Phase 1: Opening Runes',
           sequenceOrder: 4,
           orderType: 'fixed',
-          essentialAction: 'OT intercepts the lightning tether away from the party and invulns initial pulses; designated players take 1 remaining hit each.',
+          essentialAction: 'T2 intercepts the lightning tether away from the party and invulns initial pulses; designated players take 1 remaining hit each.',
           consequence: 'Each hit applies Lightning Resistance Down II — taking 2 un-invulned hits is instant death.',
           roleCues: [
-            { role: 'tank', short: 'OT: Grab tether immediately, move to flank, pop invuln for hits 1–3+', critical: true },
-            { role: 'dps', short: 'Assigned relay players step through the tether for 1 hit each after invuln fades', critical: true },
-            { role: 'healer', short: 'Spot-heal each tether interceptor and watch MT auto-attacks' },
+            { role: 'tank', short: 'T2: Grab tether immediately, move East, pop invuln for hits 1–3+', critical: true },
+            { role: 'dps', short: 'Assigned relay DPS step through the tether for 1 hit each after invuln fades', critical: true },
+            { role: 'healer', short: 'Spot-heal each tether interceptor and watch T1 auto-attacks' },
           ],
           details: {
             execution: [
@@ -322,9 +346,9 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           },
           strategyOverrides: {
             'full-six-player-relay': {
-              essentialAction: 'Line up 6 players (OT → D1 → D2 → D3 → D4 → H2) on the East flank; each player takes exactly 1 hit and steps behind the line.',
+              essentialAction: 'Line up 6 players (T2 → D1 → D2 → D3 → D4 → H2) on the East flank; each player takes exactly 1 hit and steps behind the line.',
               roleCues: [
-                { role: 'tank', short: 'OT takes hit #1 first, then steps out of the line immediately', critical: true },
+                { role: 'tank', short: 'T2 takes hit #1 first, then steps out of the line immediately', critical: true },
                 { role: 'dps', short: 'D1–D4 each intercept 1 pulse in order, stepping away right after getting hit', critical: true },
                 { role: 'healer', short: 'H2 takes hit #6; H1 keeps the relay line topped off' },
               ],
@@ -342,26 +366,28 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
             legend: ['Red tether: Lightning Rune (6 pulses)', 'Pass tether so no one takes 2 lethal hits'],
             steps: [
               {
-                label: 'OT intercepts tether on East flank away from party',
+                label: 'T2 intercepts tether on East flank away from party',
                 durationMs: 2200,
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 48, facingDeg: 0 },
-                  { id: 'mt', kind: 'tank', label: 'MT', x: 50, y: 24 },
-                  { id: 'ot', kind: 'tank', label: 'OT', x: 76, y: 48, highlight: 'tether', badge: 'INVULN' },
-                  { id: 'd1', kind: 'dps', label: 'D1', x: 84, y: 60 },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 34, y: 68, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 24 },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 76, y: 48, highlight: 'tether', badge: 'INVULN' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 84, y: 64 },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 30, y: 64, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 42, y: 74, highlight: 'safe' },
                 ],
                 arrows: [{ id: 'lt1', fromX: 50, fromY: 48, toX: 76, toY: 48, style: 'tether', label: 'HITS 1-3' }],
               },
               {
-                label: 'Next interceptor steps in front of tether as OT steps away',
+                label: 'D1 steps in front of tether as T2 steps away safely',
                 durationMs: 2200,
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 48, facingDeg: 0 },
-                  { id: 'mt', kind: 'tank', label: 'MT', x: 50, y: 24 },
-                  { id: 'ot', kind: 'tank', label: 'OT', x: 64, y: 74, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 24 },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 64, y: 74, highlight: 'safe' },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 76, y: 48, highlight: 'tether', badge: 'HIT 4' },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 34, y: 68, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 30, y: 64, highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 42, y: 74, highlight: 'safe' },
                 ],
                 arrows: [{ id: 'lt2', fromX: 50, fromY: 48, toX: 76, toY: 48, style: 'tether', label: 'PASS' }],
               },
@@ -382,12 +408,59 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           consequence: 'Any missed puddle spawns a wiping Spirit of Dew; overlapping both healer stacks kills the party.',
           roleCues: [
             { role: 'healer', short: 'H1 and H2 stand in DIFFERENT water puddles for Flame Rune', critical: true },
-            { role: 'all', short: 'Follow light-party assignments (G1 West/North puddle, G2 East/South puddle)', critical: true },
+            { role: 'all', short: 'Follow light-party assignments (G1 West puddle, G2 East puddle)', critical: true },
           ],
           details: {
             execution: [
               'Every puddle must be soaked during Mist Rune.',
               'Both healers receive Flame Hammer stack markers simultaneously — never stack all 8 players in one puddle.',
+            ],
+          },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'square', showCardinals: true, deathWall: true },
+            animated: true,
+            altText: 'Animated diagram of Extreme Mist Rune and split 2x4 Flame Rune healer stacks in separate water puddles.',
+            legend: ['Blue puddles: Soak all 4 first', 'Split into two 4-player stacks (H1 West, H2 East)'],
+            steps: [
+              {
+                label: 'Mist Rune: Assigned pairs soak all 4 puddles cleanly',
+                durationMs: 2100,
+                markers: [
+                  { id: 'w1', type: 'puddle', x: 26, y: 26 },
+                  { id: 'w2', type: 'puddle', x: 74, y: 26 },
+                  { id: 'w3', type: 'puddle', x: 26, y: 74 },
+                  { id: 'w4', type: 'puddle', x: 74, y: 74 },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 50 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 26, y: 26, highlight: 'safe' },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 74, y: 26, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 26, y: 74, highlight: 'safe' },
+                  { id: 'h2', kind: 'healer', label: 'H2', x: 74, y: 74, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 34, y: 34 },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 66, y: 34 },
+                ],
+              },
+              {
+                label: 'Flame Rune EX: Split into two 4-player light parties in separate puddles',
+                durationMs: 2200,
+                markers: [
+                  { id: 'w3', type: 'puddle', x: 26, y: 70 },
+                  { id: 'w4', type: 'puddle', x: 74, y: 70 },
+                  { id: 'st1', type: 'stack', x: 26, y: 70, label: 'G1 (4p)' },
+                  { id: 'st2', type: 'stack', x: 74, y: 70, label: 'G2 (4p)' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Titania', x: 50, y: 42 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 26, y: 58, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 26, y: 70, highlight: 'stack' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 18, y: 74, highlight: 'safe' },
+                  { id: 't2', kind: 'tank', label: 'T2', x: 74, y: 58, highlight: 'safe' },
+                  { id: 'h2', kind: 'healer', label: 'H2', x: 74, y: 70, highlight: 'stack' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 82, y: 74, highlight: 'safe' },
+                ],
+              },
             ],
           },
         },
@@ -401,17 +474,17 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           phase: 'Phase 1: Opening Runes',
           sequenceOrder: 1,
           orderType: 'repeating',
-          essentialAction: 'Both tanks share the 3-hit frontal cone North (or MT solo-invulns) while the party stays South.',
+          essentialAction: 'Both tanks share the 3-hit frontal cone North (or T1 solo-invulns) while the party stays South.',
           consequence: '3 rapid heavy magic hits easily kill an unmitigated tank or cleave melee.',
           roleCues: [
-            { role: 'tank', short: 'Stack both tanks North with mitigation, OR solo-invuln cleanly', critical: true },
+            { role: 'tank', short: 'T1 & T2 stack North with mitigation, OR T1 solo-invulns cleanly', critical: true },
             { role: 'healer', short: 'Pre-shield and heal tanks across all 3 hits' },
           ],
           diagram: {
             mode: 'template',
             templateId: 'tankbuster-cone',
             altText: 'Static diagram of Fae Light 3-hit frontal tankbuster aimed North.',
-            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania' },
+            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania', partySize: 8 },
           },
         },
         {
@@ -424,12 +497,18 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           phase: 'Phase 3: Final Runes & Enrage',
           sequenceOrder: 6,
           orderType: 'fixed',
-          essentialAction: 'Stack center briefly to bait bramble spawns, then tanks/healers run North and DPS run South-East/West into the vine-free safe lane to snap tethers.',
+          essentialAction: 'Stack center briefly to bait bramble spawns, then supports run North and DPS run South-East/West into the vine-free safe lane to snap tethers.',
           consequence: 'Baiting brambles in the safe corner blocks movement for upcoming Phantom/Flame combos.',
           roleCues: [
-            { role: 'tank', short: 'Supports move North/West safe corner to break chains' },
-            { role: 'dps', short: 'DPS move opposite safe corner to snap chains cleanly' },
+            { role: 'tank', short: 'T1/T2 & Healers move North/West safe corner to break chains' },
+            { role: 'dps', short: 'D1–D4 move opposite safe corner to snap chains cleanly' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'tether-stretch',
+            altText: 'Animated diagram of EX Growth Rune showing supports and DPS splitting to opposite vine-free corners to snap bramble tethers.',
+            params: { arenaShape: 'square', deathWall: true, bossLabel: 'Titania', animated: true },
+          },
         },
         {
           id: 'adds-phase-ex',
@@ -444,9 +523,21 @@ export const theDancingPlagueExtremeGuide: DutyGuide = {
           essentialAction: 'Kill Mustardseed (East) first, intercept/dodge tethered vine cleaves, handle Puck’s center knockback, and beat the 100% Aether gauge.',
           consequence: '100% Aether or missed Puck knockback wipes the raid.',
           roleCues: [
-            { role: 'tank', short: 'MT holds Puck (North), OT holds Peaseblossom (West) — keep them apart', critical: true },
+            { role: 'tank', short: 'T1 holds Puck (North), T2 holds Peaseblossom (West) — keep them apart', critical: true },
             { role: 'dps', short: 'Burn Mustardseed East first; melee/caster LB if DPS is tight' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'adds-priority',
+            altText: 'Static diagram of EX Giant Adds showing tank separation and Mustardseed East burn priority.',
+            params: {
+              arenaShape: 'square',
+              deathWall: true,
+              partySize: 8,
+              addLabels: ['Must', 'Puck', 'Pease'],
+              actionLabel: 'T1/T2 separate giant adds; DPS burn East Mustardseed first',
+            },
+          },
         },
       ],
     },

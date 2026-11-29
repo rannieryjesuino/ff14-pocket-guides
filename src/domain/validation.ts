@@ -18,6 +18,16 @@ const VALID_TEMPLATES = new Set([
   'knockback-wall',
   'tankbuster-cone',
   'tank-swap-buster',
+  'line-aoe',
+  'puddle-dodge',
+  'raidwide-mitigate',
+  'adds-priority',
+  'tower-soak',
+  'tether-stretch',
+  'freeze-stop',
+  'flank-cleave',
+  'cleanse-esuna',
+  'expanding-rings',
 ]);
 
 export function validateContentDataset(
@@ -207,7 +217,13 @@ export function validateContentDataset(
           }
         }
 
-        if (mech.diagram) {
+        if (!mech.diagram) {
+          issues.push({
+            level: 'error',
+            scope: `guide:${guide.id}:${enc.id}:${mech.id}`,
+            message: 'Every documented mechanic must include a functional diagram definition',
+          });
+        } else {
           if (mech.diagram.mode === 'template' && !VALID_TEMPLATES.has(mech.diagram.templateId)) {
             issues.push({
               level: 'error',

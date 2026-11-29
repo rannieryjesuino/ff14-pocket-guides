@@ -63,7 +63,7 @@ export const dunScaithNormalGuide: DutyGuide = {
             arena: { shape: 'rectangle', width: 88, height: 74, showCardinals: true, deathWall: true },
             animated: true,
             altText: 'Animated diagram of Deathgaze Hollow casting Void Aero IV knockback from the West edge while alliances line up in front of ice pillars.',
-            legend: ['Blue crystals: Ice blocks stop knockback', 'Amber arrows: Knockback direction', 'Red border: Fall-off death edge'],
+            legend: ['Blue crystals: Ice blocks stop knockback', 'Amber arrows: Knockback push', 'Red border: Fall-off edge'],
             steps: [
               {
                 label: 'Ice blocks land — position directly in front of an ice block',
@@ -120,6 +120,12 @@ export const dunScaithNormalGuide: DutyGuide = {
           details: {
             execution: ['Deathgaze’s Doom is Esuna-cleansable (indicated by the horizontal white bar above the debuff icon).'],
           },
+          diagram: {
+            mode: 'template',
+            templateId: 'cleanse-esuna',
+            altText: 'Static diagram showing Healer casting Esuna on Doom-afflicted party members within range.',
+            params: { arenaShape: 'rectangle', deathWall: true, bossLabel: 'DG' },
+          },
         },
         {
           id: 'void-death',
@@ -146,7 +152,7 @@ export const dunScaithNormalGuide: DutyGuide = {
             mode: 'scene',
             arena: { shape: 'rectangle', width: 88, height: 74, showCardinals: true, deathWall: true },
             animated: true,
-            altText: 'Animated diagram showing players running outward from the center Void Death vortex.',
+            altText: 'Animated diagram showing alliances running outward from the center Void Death vortex.',
             legend: ['Purple center: Instant-kill Void Death', 'Green edges: Safe outer zone'],
             steps: [
               {
@@ -202,6 +208,33 @@ export const dunScaithNormalGuide: DutyGuide = {
           details: {
             execution: ['Check the deck tiles whenever Void Death IV casts — adjacent clean squares are always safe.'],
           },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'rectangle', width: 88, height: 74, grid: { cols: 4, rows: 2 }, deathWall: true },
+            animated: false,
+            altText: 'Static grid diagram of Deathgaze deck showing players stepping off glowing dark Void Death IV squares onto safe tiles.',
+            legend: ['Purple squares: Instant-KO Void Death IV', 'Green squares: Safe clean tiles'],
+            steps: [
+              {
+                label: 'Step off glowing dark floor squares onto adjacent clean tiles',
+                zones: [
+                  { id: 'sq1', type: 'rect', x: 8, y: 14, width: 20, height: 35, style: 'void', label: 'KO' },
+                  { id: 'sq2', type: 'rect', x: 50, y: 50, width: 20, height: 35, style: 'void', label: 'KO' },
+                  { id: 'sf1', type: 'rect', x: 29, y: 14, width: 20, height: 35, style: 'safe', label: 'SAFE' },
+                  { id: 'sf2', type: 'rect', x: 71, y: 50, width: 20, height: 35, style: 'safe', label: 'SAFE' },
+                ],
+                entities: [
+                  { id: 't1', kind: 'tank', label: 'T1', x: 39, y: 31, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 18, y: 31 },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 60, y: 68 },
+                ],
+                arrows: [
+                  { id: 'a1', fromX: 18, fromY: 31, toX: 34, toY: 31, style: 'move' },
+                  { id: 'a2', fromX: 60, fromY: 68, toX: 80, toY: 68, style: 'move' },
+                ],
+              },
+            ],
+          },
         },
       ],
     },
@@ -255,7 +288,8 @@ export const dunScaithNormalGuide: DutyGuide = {
                   { id: 'boss', kind: 'boss', label: 'Ferd', x: 50, y: 50 },
                   { id: 'at-b', kind: 'object', label: 'BLUE', x: 74, y: 32, highlight: 'danger' },
                   { id: 'at-g', kind: 'object', label: 'GOLD', x: 26, y: 32 },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 28, y: 70, highlight: 'safe' },
+                  { id: 'a', kind: 'alliance', label: 'A', x: 24, y: 66, highlight: 'safe' },
+                  { id: 'b', kind: 'alliance', label: 'B', x: 34, y: 74, highlight: 'safe' },
                 ],
                 arrows: [{ id: 't1', fromX: 50, fromY: 50, toX: 74, toY: 32, style: 'tether' }],
               },
@@ -270,7 +304,8 @@ export const dunScaithNormalGuide: DutyGuide = {
                   { id: 'boss', kind: 'boss', label: 'Ferd', x: 50, y: 50 },
                   { id: 'at-b', kind: 'object', label: 'BLUE', x: 74, y: 32 },
                   { id: 'at-g', kind: 'object', label: 'GOLD', x: 26, y: 32, highlight: 'safe' },
-                  { id: 'p', kind: 'party', label: 'Raid', x: 26, y: 36, highlight: 'safe' },
+                  { id: 'a', kind: 'alliance', label: 'A', x: 22, y: 36, highlight: 'safe' },
+                  { id: 'b', kind: 'alliance', label: 'B', x: 31, y: 36, highlight: 'safe' },
                 ],
                 arrows: [{ id: 't2', fromX: 50, fromY: 50, toX: 26, toY: 32, style: 'tether-safe' }],
               },
@@ -287,7 +322,7 @@ export const dunScaithNormalGuide: DutyGuide = {
           phase: 'Main Phase',
           sequenceOrder: 2,
           orderType: 'repeating',
-          essentialAction: 'Avoid standing in puddles matching your Resistance Down debuff; step on the opposite element if needed to flip puddle states.',
+          essentialAction: 'Avoid standing in puddles matching your Resistance Down debuff; step on opposite puddles if needed to flip them.',
           consequence: 'Heavy elemental damage during Flameflow / Blackbolt.',
           roleCues: [
             { role: 'all', short: 'Check Fire/Water Resistance Down debuff and avoid matching puddle explosions' },
@@ -295,6 +330,29 @@ export const dunScaithNormalGuide: DutyGuide = {
           ],
           details: {
             execution: ['Detailed puddle-flip breakdown pending full verification in Detailed pass.'],
+          },
+          diagram: {
+            mode: 'scene',
+            arena: { shape: 'circle', showCardinals: false },
+            animated: false,
+            altText: 'Static diagram contrasting Fire and Water puddles — stand away from the element matching your Resistance Down debuff.',
+            legend: ['Orange puddle: Fire (avoid with Fire Res Down)', 'Blue puddle: Water (avoid with Water Res Down)'],
+            steps: [
+              {
+                label: 'Stand near OPPOSITE element of your Resistance Down debuff',
+                zones: [
+                  { id: 'fp', type: 'circle', cx: 30, cy: 52, r: 16, style: 'fire', label: 'FIRE' },
+                  { id: 'wp', type: 'circle', cx: 70, cy: 52, r: 16, style: 'water', label: 'WATER' },
+                ],
+                entities: [
+                  { id: 'boss', kind: 'boss', label: 'Ferd', x: 50, y: 26 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 12 },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 50, y: 74, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 70, y: 52, badge: 'FIRE ↓', highlight: 'safe' },
+                  { id: 'd2', kind: 'dps', label: 'D2', x: 30, y: 52, badge: 'WATER ↓', highlight: 'safe' },
+                ],
+              },
+            ],
           },
         },
         {
@@ -350,6 +408,12 @@ export const dunScaithNormalGuide: DutyGuide = {
           details: {
             execution: ['Wait until the dark shadow floor effect fully fades before moving for the next mechanic.'],
           },
+          diagram: {
+            mode: 'template',
+            templateId: 'freeze-stop',
+            altText: 'Static diagram warning all players to stop moving completely while Shadowlinks darkens the floor.',
+            params: { bossLabel: 'Scat' },
+          },
         },
         {
           id: 'shadow-limbs-look-at',
@@ -377,9 +441,11 @@ export const dunScaithNormalGuide: DutyGuide = {
               {
                 label: 'Look directly AT your tethered Shadow Limb to freeze it',
                 entities: [
-                  { id: 'boss', kind: 'boss', label: 'Scat', x: 50, y: 36 },
+                  { id: 'boss', kind: 'boss', label: 'Scat', x: 50, y: 34 },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 50, y: 16 },
                   { id: 'hand', kind: 'add', label: 'Hand', x: 24, y: 66, highlight: 'danger', badge: 'FROZEN' },
-                  { id: 'p', kind: 'dps', label: 'You', x: 64, y: 66, highlight: 'safe' },
+                  { id: 'd1', kind: 'dps', label: 'D1', x: 64, y: 66, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 76, y: 46 },
                 ],
                 arrows: [
                   { id: 't1', fromX: 24, fromY: 66, toX: 64, toY: 66, style: 'tether' },
@@ -407,6 +473,12 @@ export const dunScaithNormalGuide: DutyGuide = {
           details: {
             execution: ['Scathach sweeps both flanks cleanly; directly behind her is the safest spot for non-tanks.'],
           },
+          diagram: {
+            mode: 'template',
+            templateId: 'flank-cleave',
+            altText: 'Animated diagram of Scathach Shadespin cleaving left and right flanks while players step directly behind her.',
+            params: { bossLabel: 'Scat', animated: true },
+          },
         },
         {
           id: 'meteor-impact-towers',
@@ -423,6 +495,12 @@ export const dunScaithNormalGuide: DutyGuide = {
           roleCues: [
             { role: 'all', short: 'Split across alliances to ensure every glowing circle has a player', critical: true },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'tower-soak',
+            altText: 'Static diagram of Meteor Impact showing players soaking each glowing meteor tower circle.',
+            params: { bossLabel: 'Scat' },
+          },
         },
       ],
     },
@@ -452,6 +530,17 @@ export const dunScaithNormalGuide: DutyGuide = {
             { role: 'dps', short: 'Focus gates immediately; assign Alliances A/B/C to spread damage', critical: true },
             { role: 'tank', short: 'Grab spawned voidsent adds away from casters/healers' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'adds-priority',
+            altText: 'Static diagram showing alliances focusing down Lifegate and Deathgates while tanks hold adds.',
+            params: {
+              bossLabel: 'Diab',
+              partySize: 24,
+              addLabels: ['Gate', 'Gate', 'Gate'],
+              actionLabel: 'Destroy Lifegate & Deathgates immediately; Tanks pick up voidsent',
+            },
+          },
         },
         {
           id: 'diabolic-gate-stack-gaze',
@@ -513,6 +602,16 @@ export const dunScaithNormalGuide: DutyGuide = {
             { role: 'healer', short: 'Shield and AoE-heal through Ruinous/Hollow Omen', critical: true },
             { role: 'tank', short: 'Use party mitigation (Reprisal / raid shields); watch heavy tankbusters' },
           ],
+          diagram: {
+            mode: 'template',
+            templateId: 'raidwide-mitigate',
+            altText: 'Static diagram showing alliances grouping in heal range for Ruinous/Hollow Omen shields and AoE heals.',
+            params: {
+              bossLabel: 'Diab',
+              partySize: 8,
+              actionLabel: 'Stack in heal range for shields; share Particle Beam in center',
+            },
+          },
         },
       ],
     },
