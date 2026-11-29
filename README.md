@@ -20,7 +20,7 @@ The representative MVP is available for local review on `implementation/codex`. 
 
 ## Run locally
 
-Use Node.js 22.12 or later and the pnpm version pinned in `package.json`.
+Use Node.js 22.13 or later and the pnpm version pinned in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
