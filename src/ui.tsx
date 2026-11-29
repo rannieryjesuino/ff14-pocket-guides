@@ -1,24 +1,24 @@
-import { BookOpen, Castle, Compass, Crown, Gem, Shield, Swords, UsersRound } from 'lucide-react'
+import { BookOpen, Castle, Compass, Crown, Flame, Gem, Skull, Swords, UsersRound } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { coverageLabels } from './content/model'
-import type { Art, Coverage, DutyType } from './content/model'
+import type { Art, Coverage, Difficulty, DutyType } from './content/model'
 
 export const asset = (art: Art | 'citadel') => `${import.meta.env.BASE_URL}art/${art}.webp`
 
 export const dutyIcons = {
-  dungeon: Castle, alliance: UsersRound, raid: Shield, trial: Gem, savage: Swords, ultimate: Crown,
+  dungeon: Castle, alliance: UsersRound, raid: Swords, trial: Gem, savage: Skull, ultimate: Crown,
 }
 export const rouletteIcons = {
-  leveling: Compass, highLevel: Castle, trials: Gem, normalRaids: Shield, allianceRaids: UsersRound, mentor: BookOpen,
+  leveling: Compass, highLevel: Castle, trials: Gem, normalRaids: Swords, allianceRaids: UsersRound, mentor: BookOpen,
 }
 
 export function CoverageBadge({ coverage, children }: { coverage: Coverage; children?: ReactNode }) {
   return <span className={`coverage coverage-${coverage}`}><span aria-hidden="true" />{children ?? coverageLabels[coverage]}</span>
 }
 
-export function DutyTypeLabel({ type, children }: { type: DutyType; children: ReactNode }) {
-  const Icon = dutyIcons[type]
-  return <span className={`type-label type-${type}`}><Icon size={15} aria-hidden="true" />{children}</span>
+export function DutyTypeLabel({ type, difficulty, children }: { type: DutyType; difficulty: Difficulty; children: ReactNode }) {
+  const Icon = difficulty === 'extreme' ? Flame : dutyIcons[type]
+  return <span className={`type-label type-${difficulty === 'extreme' ? 'extreme' : type}`}><Icon size={15} aria-hidden="true" />{children}</span>
 }
 
 export function SelectField<T extends string>({

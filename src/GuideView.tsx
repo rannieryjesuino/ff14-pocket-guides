@@ -1,6 +1,7 @@
 import { ArrowDownToLine, BookOpen, ChevronLeft, ChevronRight, CircleAlert, Compass, Crosshair, Eye, Layers3, LockKeyhole, Search, Shield, Star, Swords, Target, UnlockKeyhole, UsersRound, Zap } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { Arena } from './Arena'
+import { RoleMark, RolePicker } from './Roles'
 import { guides } from './content'
 import { catalog } from './content/catalog'
 import { categories, coverageLabels, depthLabels, difficulties, expansions, guideCoverage, roles, summaryMechanics, types } from './content/model'
@@ -16,7 +17,7 @@ const mechanicIcons = {
 }
 const riskText = { wipe: 'Wipe risk', lethal: 'Lethal', high: 'High damage', routine: 'Routine' } as const
 
-export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unlock, updatePrefs, onVisit, onSearch }: {
+export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unlock, updatePrefs, onVisit }: {
   duty: Duty
   bossId?: string
   linkedMechanic?: string
@@ -25,7 +26,6 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
   unlock: (value: boolean) => void
   updatePrefs: (preferences: Partial<Preferences>) => void
   onVisit: (dutyId: string, bossId?: string) => void
-  onSearch: () => void
 }) {
   const guide = guides[duty.id]
   const coverage = guideCoverage(duty, guide)
@@ -40,6 +40,7 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
   const previous = duty.bosses[bossIndex - 1]
   const next = duty.bosses[bossIndex + 1]
   const starred = state.favorites.includes(duty.id)
+  const singleBoss = duty.bosses.length === 1
   const isUnlocked = state.unlocked[duty.id] ?? false
   const UnlockIcon = isUnlocked ? UnlockKeyhole : LockKeyhole
   const depth = state.preferences.depth
@@ -78,16 +79,15 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
 
   return (
     <div className="guide-page shell">
-      <button className="text-link guide-return" type="button" onClick={onSearch}><ChevronLeft size={17} aria-hidden="true" /> Duty search</button>
       <section className={`guide-hero art-${duty.art}`} aria-labelledby="duty-title">
         <img className="guide-hero-art" src={asset(duty.art)} alt="" />
         <div className="guide-hero-content">
-          <div className="guide-meta"><DutyTypeLabel type={duty.type}>{duty.difficulty === 'extreme' ? 'Extreme Trial' : types[duty.type]}</DutyTypeLabel><span>{expansions[duty.expansion]}</span></div>
+          <div className="guide-meta guide-identity"><DutyTypeLabel type={duty.type} difficulty={duty.difficulty}>{duty.difficulty === 'extreme' ? 'Extreme Trial' : types[duty.type]}</DutyTypeLabel><span>{expansions[duty.expansion]}</span></div>
           <h1 id="duty-title">{duty.name}</h1>
           <div className="guide-meta">
             <span>Lv. {duty.level}</span><span><UsersRound size={16} aria-hidden="true" /> {duty.party} players</span>
             <CoverageBadge coverage={coverage}>{coverage === 'unavailable' ? 'Guide unavailable' : `${coverageLabels[coverage]} summary`}</CoverageBadge>
-            {guide?.review === 'pending' && <span className="review-label">Pending review</span>}
+            {guide?.review === 'pending' && <span className="review-label" title="Pending maintainer review">Draft<span className="sr-only"> pending maintainer review</span></span>}
           </div>
         </div>
         <div className="duty-tools">
@@ -99,27 +99,15 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
       {!guide ? <section className="empty-state guide-empty">
         <BookOpen aria-hidden="true" /><h2>Guide unavailable</h2><p>This duty is in the catalog and still needs an encounter guide.</p>
       </section> : <>
-        <div className={`guide-options ${variants.length > 1 ? 'has-variants' : ''}`}>
+        <div className="guide-options">
           <div className="segmented" aria-label="Guide depth">
             {entries(depthLabels).map(([key, name]) => <button type="button" key={key} aria-pressed={depth === key}
               onClick={() => updatePrefs({ depth: key })}>{name}</button>)}
           </div>
-          <div className="guide-option-fields">
-            {variants.length > 1 && <SelectField label="Difficulty" className="difficulty-field" value={duty.difficulty}
-              options={variants.map(variant => [variant.difficulty, difficulties[variant.difficulty]])}
-              onChange={newDifficulty => {
-                const variant = variants.find(candidate => candidate.difficulty === newDifficulty)
-                if (variant) window.location.hash = guideHref(variant.id, state.lastBoss[variant.id])
-              }} />}
-            <SelectField label="Role" className="role-field" value={state.preferences.role} options={entries(roles)}
-              onChange={role => role && updatePrefs({ role })} />
-            <button type="button" className="button secondary mechanic-finder-button" aria-expanded={showFinder} onClick={() => setShowFinder(!showFinder)}>
-              <Search size={16} aria-hidden="true" /><span>Find mechanic</span>
-            </button>
-          </div>
+          <RolePicker role={state.preferences.role} select={role => updatePrefs({ role })} />
         </div>
         <div className="boss-toolbar">
-          <div className="boss-controls">
+          {singleBoss ? <div className="current-boss"><Target size={17} aria-hidden="true" />{current?.name}</div> : <div className="boss-controls">
             <button type="button" className="icon-button" aria-label="Previous boss" disabled={view === 'full' || !previous} onClick={() => previous && chooseBoss(previous.id)}><ChevronLeft size={21} /></button>
             <label className="boss-select">
               <span className="sr-only">Boss</span>
@@ -136,11 +124,29 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
               </select>
             </label>
             <button type="button" className="icon-button" aria-label="Next boss" disabled={view === 'full' || !next} onClick={() => next && chooseBoss(next.id)}><ChevronRight size={21} /></button>
+          </div>}
+          <div className="boss-toolbar-actions">
+            {!singleBoss && <span className="boss-position">{view === 'full' ? `${duty.bosses.length} encounters` : `Boss ${bossIndex + 1} of ${duty.bosses.length}`}</span>}
+            {variants.length > 1 && <SelectField label="Difficulty" className="difficulty-field" value={duty.difficulty}
+              options={variants.map(variant => [variant.difficulty, difficulties[variant.difficulty]])}
+              onChange={newDifficulty => {
+                const variant = variants.find(candidate => candidate.difficulty === newDifficulty)
+                if (variant) window.location.hash = guideHref(variant.id, state.lastBoss[variant.id])
+              }} />}
+            <button type="button" className="button secondary mechanic-finder-button" aria-label="Find mechanic"
+              aria-expanded={showFinder} aria-controls="mechanic-finder" onClick={() => {
+                if (showFinder) {
+                  setMechanicQuery('')
+                  setCategory('')
+                }
+                setShowFinder(!showFinder)
+              }}>
+              <Search size={17} aria-hidden="true" /><span>Find mechanic</span>
+            </button>
           </div>
-          <span className="boss-position">{view === 'full' ? `${duty.bosses.length} encounters` : `Boss ${bossIndex + 1} of ${duty.bosses.length}`}</span>
         </div>
 
-        {showFinder && <div className="mechanic-finder">
+        {showFinder && <div className="mechanic-finder" id="mechanic-finder">
           <label className="mechanic-search"><span>Mechanic name</span><input autoFocus value={mechanicQuery} placeholder="Search this view…" onChange={event => setMechanicQuery(event.target.value)} /></label>
           <SelectField label="Category" value={category} options={categoryOptions} placeholder="All categories" onChange={setCategory} />
         </div>}
@@ -148,20 +154,26 @@ export function GuideView({ duty, bossId, linkedMechanic, state, favorite, unloc
           {selectedBosses.map(boss => {
             const encounter = guide.encounters.find(candidate => candidate.id === boss.id)
             const chosenStrategy = strategy[boss.id] ?? encounter?.strategies?.[0]?.id
+            const strategyOptions = encounter?.strategies ?? []
+            const activeStrategy = strategyOptions.find(option => option.id === chosenStrategy)
             return <section className="encounter" key={boss.id} aria-labelledby={`boss-${boss.id}`}>
               <div className="encounter-heading">
-                <div><h2 id={`boss-${boss.id}`}>{boss.name}</h2><p>
+                <h2 className={singleBoss ? 'sr-only' : undefined} id={`boss-${boss.id}`}>{boss.name}</h2>
+                <p>
                   <CoverageBadge coverage={encounter?.coverage.summary ?? 'unavailable'}>Summary {coverageLabels[encounter?.coverage.summary ?? 'unavailable'].toLowerCase()}</CoverageBadge>
                   <CoverageBadge coverage={encounter?.coverage.detailed ?? 'unavailable'}>Details {coverageLabels[encounter?.coverage.detailed ?? 'unavailable'].toLowerCase()}</CoverageBadge>
-                </p></div>
-                {encounter?.strategies && encounter.strategies.length > 1 && <SelectField label="Strategy" value={chosenStrategy ?? ''}
-                  options={encounter.strategies.map(option => [option.id, option.name])}
-                  onChange={id => setStrategy(previous => ({ ...previous, [boss.id]: id }))} />}
+                </p>
               </div>
               {encounter?.note && <p className="encounter-note">{encounter.note}</p>}
-              {encounter?.strategies?.find(option => option.id === chosenStrategy) && <p className="strategy-note"><Target size={16} aria-hidden="true" /><span>
-                <strong>{encounter.strategies.find(option => option.id === chosenStrategy)?.name}</strong> {encounter.strategies.find(option => option.id === chosenStrategy)?.note}
-              </span></p>}
+              {activeStrategy && <div className="strategy-row">
+                {strategyOptions.length > 1 && <SelectField label="Strategy" value={chosenStrategy ?? ''}
+                  options={strategyOptions.map(option => [option.id, option.name])}
+                  onChange={id => setStrategy(previous => ({ ...previous, [boss.id]: id }))} />}
+                <details className="strategy-note">
+                  <summary>{strategyOptions.length === 1 ? activeStrategy.name : 'Assignments'}</summary>
+                  <p>{activeStrategy.note}</p>
+                </details>
+              </div>}
               {encounter && encounter.coverage[depth] !== 'unavailable' ?
                 <EncounterMechanics encounter={encounter} depth={depth} query={mechanicQuery} category={category} strategy={chosenStrategy}
                   playback={state.preferences.playback} role={state.preferences.role} linkedMechanic={linkedMechanic} full={view === 'full'} /> :
@@ -218,11 +230,11 @@ function MechanicCard({ mechanic, role, playback, strategy, linked, full, bossId
   const Icon = mechanicIcons[mechanic.category]
   const diagram = override?.diagram ?? mechanic.diagram
   const detail = override?.details ?? mechanic.details
-  const instructions = override?.roles ?? mechanic.roles
+  const instructions = { ...mechanic.roles, ...override?.roles }
   const cues = Object.entries(instructions ?? {}) as [Role, string][]
   if (role !== 'all') cues.sort(([a], [b]) => Number(b === role) - Number(a === role))
 
-  return <article className={`mechanic-card ${diagram ? 'has-diagram' : ''} ${linked ? 'mechanic-linked' : ''}`}
+  return <article className={`mechanic-card ${diagram.arena === 'flow' ? 'has-flow' : 'has-arena'} ${linked ? 'mechanic-linked' : ''}`}
     id={`mechanic-${full ? bossId + '-' : ''}${mechanic.id}`} tabIndex={-1}>
     <div className="mechanic-copy">
       <div className="mechanic-labels">
@@ -232,14 +244,16 @@ function MechanicCard({ mechanic, role, playback, strategy, linked, full, bossId
       {detailed ? <h4>{mechanic.name}</h4> : <h3>{mechanic.name}</h3>}
       <p className="mechanic-action">{override?.action ?? mechanic.action}</p>
       <p className="mechanic-tell"><strong>Watch for</strong> {mechanic.tell}</p>
-      {cues.length > 0 && <ul className="role-cues" aria-label="Role guidance">{cues.map(([key, instruction]) =>
-        <li key={key} className={role === key ? 'role-highlight' : ''}><strong>{roles[key]}</strong><span>{instruction}</span></li>)}</ul>}
-      {(detail || diagram) && <details className="mechanic-details" open={linked || undefined}>
-        <summary>Execution details</summary>
-        {detail && <p>{detail}</p>}
-        {diagram && <p>{diagram.description}</p>}
-      </details>}
     </div>
-    {diagram && <Arena key={`${strategy ?? 'default'}-${playback}`} diagram={diagram} playback={playback} />}
+    <Arena key={`${strategy ?? 'default'}-${playback}`} diagram={diagram} role={role} playback={playback} />
+    {cues.length > 0 && <ul className="role-cues" aria-label="Role guidance">{cues.map(([key, instruction]) =>
+      <li key={key} className={`role-${key} ${role === key ? 'role-highlight' : ''}`}>
+        <strong><RoleMark role={key} />{roles[key]}</strong><span>{instruction}</span>
+      </li>)}</ul>}
+    <details className="mechanic-details" open={linked || undefined}>
+      <summary>Execution details</summary>
+      {detail && <p>{detail}</p>}
+      <p>{diagram.description}</p>
+    </details>
   </article>
 }

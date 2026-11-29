@@ -16,7 +16,7 @@ Find a duty quickly, identify the current boss or mechanic, and understand what 
 
 ## Project status
 
-The representative MVP is available for local review on `implementation/codex`. Discovery decisions remain in the documentation below. Guide content on this branch is draft material pending maintainer approval.
+The representative MVP V2 is available for local review on `implementation/codex`. Discovery decisions remain in the documentation below. Guide content on this branch is draft material pending maintainer approval.
 
 ## Run locally
 
@@ -28,6 +28,8 @@ pnpm dev
 ```
 
 Open the local URL printed by Vite. Use the catalog to browse all seven duty variants, or search for an official name, boss, mechanic or common shorthand such as `P1S` or `UWU`. Use the preferences menu to change the theme, density and autoplay. Favorites, unlocks, recent guides and preferences live in this browser.
+
+Every documented mechanic has an arena diagram or a compact visual sequence. The role controls highlight the corresponding tokens and contextual tips. Use step controls on animated mechanics and example controls when a cast has alternate tells. On narrow screens, boss navigation, difficulty and mechanic search share the sticky toolbar.
 
 For production and code checks, run:
 
@@ -68,6 +70,7 @@ The environment art in `public/art/` was made with the built-in ImageGen tool. T
 - [Architecture](docs/architecture.md)
 - [Content production and validation](docs/content-guidelines.md)
 - [Roadmap and MVP acceptance](docs/roadmap.md)
+- [MVP V1 retrospective](docs/mvp-v1-retrospective.md)
 - [Agent instructions](AGENTS.md)
 
 ## Contributions

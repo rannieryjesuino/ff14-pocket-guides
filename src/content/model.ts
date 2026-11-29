@@ -26,12 +26,17 @@ export type DutyType = keyof typeof types
 export type Roulette = keyof typeof roulettes
 export type Difficulty = keyof typeof difficulties
 export type Role = Exclude<keyof typeof roles, 'all'>
+export type PlayerId = `${'T' | 'H' | 'D'}${number}`
+export const playerRoles = { T: 'tank', H: 'healer', D: 'dps' } as const
+export function playerRole(id: PlayerId): Role {
+  return playerRoles[id[0] as keyof typeof playerRoles]
+}
 export type Depth = keyof typeof depthLabels
 export type Coverage = keyof typeof coverageLabels
 export type Risk = 'wipe' | 'lethal' | 'high' | 'routine'
 export type Art = 'aurum' | 'dun' | 'first-circle' | 'plague' | 'refrain'
 export type Point = readonly [number, number]
-export type Tone = 'danger' | 'safe' | 'water' | 'ice' | 'fire' | 'neutral'
+export type Tone = 'danger' | 'safe' | 'water' | 'ice' | 'fire' | 'neutral' | 'light' | 'void' | 'tether'
 
 export type Zone =
   | { shape: 'circle' | 'ring'; at: Point; radius: number; tone: Tone; inner?: number }
@@ -40,17 +45,38 @@ export type Zone =
   | { shape: 'line'; from: Point; to: Point; width: number; tone: Tone }
 
 export type Token = {
-  id: string
-  kind: 'player' | 'boss' | 'fruit' | 'tower' | 'add'
-  at: Point
-  label?: string
+  id: PlayerId; kind: 'player'; at: Point; mark?: 'target' | 'stack' | 'debuff'
+} | {
+  id: string; kind: 'boss' | 'fruit' | 'tower' | 'add' | 'orb' | 'portal' | 'crystal'
+  at: Point; label?: string
 }
-export type Frame = { label: string; zones?: Zone[]; tokens?: Token[]; path?: readonly [Point, Point] }
-export type Diagram = {
+export type Frame = {
+  label: string
+  zones?: Zone[]
+  tokens?: Token[]
+  paths?: (readonly [Point, Point])[]
+}
+export type ArenaDiagram = {
   arena: 'circle' | 'square' | 'deck' | 'schematic'
   description: string
   frames: Frame[]
+  alternatives?: true
+  legend?: Partial<Record<Tone, string>>
 }
+export type FlowSymbol = 'alert' | 'add' | 'barrier' | 'cleanse' | 'doom' |
+  'heal' | 'limit' | 'party' | 'portal' | 'shield' | 'shatter' | 'target'
+export type FlowNode = {
+  symbol: FlowSymbol
+  label: string
+  players?: PlayerId[]
+  tone?: Tone
+}
+export type FlowDiagram = {
+  arena: 'flow'
+  description: string
+  nodes: FlowNode[]
+}
+export type Diagram = ArenaDiagram | FlowDiagram
 
 export type Mechanic = {
   id: string
@@ -61,7 +87,7 @@ export type Mechanic = {
   risk: Risk
   details?: string
   roles?: Partial<Record<Role, string>>
-  diagram?: Diagram
+  diagram: Diagram
   strategies?: Record<string, { action: string; details?: string; roles?: Partial<Record<Role, string>>; diagram?: Diagram }>
   summary?: false
 }

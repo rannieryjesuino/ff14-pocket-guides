@@ -138,7 +138,7 @@ export function App() {
 
     <main id="main-content" tabIndex={-1}>
       {route.screen === 'guide' && duty ? <GuideView key={duty.id} duty={duty} bossId={route.bossId} linkedMechanic={route.mechanicId}
-        state={state} favorite={() => favorite(duty.id)} unlock={value => unlock([duty.id], value)} updatePrefs={updatePrefs} onVisit={onVisit} onSearch={focusSearch} /> :
+        state={state} favorite={() => favorite(duty.id)} unlock={value => unlock([duty.id], value)} updatePrefs={updatePrefs} onVisit={onVisit} /> :
         route.screen === 'missing' ? <div className="shell"><section className="empty-state"><Compass aria-hidden="true" /><h1>Duty page unavailable</h1><a className="button secondary" href="#/catalog">Browse catalog</a></section></div> :
         route.screen !== 'guide' ? <Discovery key={route.screen} view={route.screen} state={state} filters={filters} setFilters={setFilters} favorite={favorite} unlock={unlock} navigationKey={navigationKey} /> : null}
     </main>

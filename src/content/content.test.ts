@@ -13,15 +13,36 @@ function checkPoint(point: Point) {
   expect(point.every(value => Number.isFinite(value) && value >= 0 && value <= 100)).toBe(true)
 }
 
-function checkDiagram(diagram: Diagram) {
+function checkPlayer(id: string, party: number) {
+  expect(id).toMatch(/^[THD][1-9]\d*$/)
+  if (party === 4) expect(['T1', 'H1', 'D1', 'D2']).toContain(id)
+  if (party === 8) expect(['T1', 'T2', 'H1', 'H2', 'D1', 'D2', 'D3', 'D4']).toContain(id)
+}
+
+function checkDiagram(diagram: Diagram, party: number) {
+  expect(diagram).toBeDefined()
   expect(diagram.description.trim()).not.toBe('')
+  if (diagram.arena === 'flow') {
+    expect(diagram.nodes.length).toBeGreaterThanOrEqual(2)
+    expect(diagram.nodes.length).toBeLessThanOrEqual(4)
+    for (const node of diagram.nodes) {
+      expect(node.label.trim()).not.toBe('')
+      node.players?.forEach(id => checkPlayer(id, party))
+    }
+    return
+  }
   expect(diagram.frames.length).toBeGreaterThan(0)
+  if (diagram.alternatives) expect(diagram.frames.length).toBeGreaterThan(1)
   for (const frame of diagram.frames) {
     expect(frame.label.trim()).not.toBe('')
-    expect(Boolean(frame.tokens?.length || frame.zones?.length || frame.path)).toBe(true)
-    unique(frame.tokens?.map(token => token.id) ?? [])
-    frame.tokens?.forEach(token => checkPoint(token.at))
-    frame.path?.forEach(checkPoint)
+    expect(Boolean(frame.tokens?.length || frame.zones?.length || frame.paths?.length)).toBe(true)
+    unique(frame.tokens?.map(token => token.id.toLowerCase()) ?? [])
+    expect(frame.tokens?.filter(token => token.kind === 'player').length ?? 0).toBeLessThanOrEqual(party)
+    frame.tokens?.forEach(token => {
+      checkPoint(token.at)
+      if (token.kind === 'player') checkPlayer(token.id, party)
+    })
+    frame.paths?.forEach(path => path.forEach(checkPoint))
     for (const zone of frame.zones ?? []) {
       if (zone.shape === 'line') {
         checkPoint(zone.from)
@@ -84,11 +105,11 @@ describe('versioned catalog and guides', () => {
         expect(mechanic.category in categories).toBe(true)
         expect(mechanic.action.trim()).not.toBe('')
         expect(mechanic.tell.trim()).not.toBe('')
-        if (mechanic.diagram) checkDiagram(mechanic.diagram)
+        checkDiagram(mechanic.diagram, duty.party)
         for (const [key, override] of Object.entries(mechanic.strategies ?? {})) {
           expect(encounter.strategies?.some(strategy => strategy.id === key)).toBe(true)
           expect(override.action.trim()).not.toBe('')
-          if (override.diagram) checkDiagram(override.diagram)
+          checkDiagram(override.diagram ?? mechanic.diagram, duty.party)
         }
       }
     }

@@ -109,7 +109,7 @@ export function Discovery({ view, state, filters, setFilters, favorite, unlock, 
             {rouletteKeys.map(key => {
               const Icon = rouletteIcons[key]
               const count = catalog.filter(duty => duty.roulettes.includes(key)).length
-              return <button type="button" key={key} className="roulette-tile" aria-pressed={filters.roulette === key} onClick={() => pickRoulette(key)}>
+              return <button type="button" key={key} className={`roulette-tile roulette-${key}`} aria-pressed={filters.roulette === key} onClick={() => pickRoulette(key)}>
                 <span className="roulette-icon"><Icon size={20} aria-hidden="true" /></span>
                 <span><strong>{roulettes[key]}</strong><small>{count} {count === 1 ? 'duty' : 'duties'}</small></span>
               </button>
@@ -186,10 +186,10 @@ function DutyCard({ result, state, favorite, unlock }: {
   const starred = state.favorites.includes(duty.id)
   const isUnlocked = state.unlocked[duty.id] ?? false
   const UnlockIcon = isUnlocked ? UnlockKeyhole : LockKeyhole
-  return <article className="duty-card">
+  return <article className={`duty-card art-${duty.art}`}>
     <div className="card-image">
       <img src={asset(duty.art)} alt="" loading="lazy" />
-      <DutyTypeLabel type={duty.type}>{duty.difficulty === 'extreme' ? 'Extreme Trial' : types[duty.type]}</DutyTypeLabel>
+      <DutyTypeLabel type={duty.type} difficulty={duty.difficulty}>{duty.difficulty === 'extreme' ? 'Extreme Trial' : types[duty.type]}</DutyTypeLabel>
       <button type="button" className="icon-button favorite-button" aria-pressed={starred} aria-label={`Favorite ${duty.name}`} onClick={() => favorite(duty.id)}><Star size={19} /></button>
     </div>
     <div className="card-body">
