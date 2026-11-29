@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   AlertCircle,
@@ -84,12 +84,24 @@ export const EncounterPage: React.FC = () => {
   }, [guide, bossParam, duty, variant, getLastBoss]);
 
   const activeBoss = guide?.encounters[activeBossIndex];
+  const activeBossPillRef = useRef<HTMLButtonElement | null>(null);
 
   // Record visit when opening a duty/variant
   useEffect(() => {
     if (!duty || !variant) return;
     recordVisit(duty.id, variant.id, activeBoss?.id);
   }, [duty, variant, activeBoss?.id, recordVisit]);
+
+  // Keep active boss pill centered inside the sticky horizontal strip
+  useEffect(() => {
+    if (activeBossPillRef.current && typeof activeBossPillRef.current.scrollIntoView === 'function') {
+      activeBossPillRef.current.scrollIntoView({
+        behavior: 'smooth',
+        inline: 'center',
+        block: 'nearest',
+      });
+    }
+  }, [activeBossIndex, variant?.id]);
 
   if (!duty || !variant) {
     return (
@@ -489,11 +501,11 @@ export const EncounterPage: React.FC = () => {
           {/* Sticky Boss Navigation Bar (accessible while scrolling!) */}
           {guide.encounters.length > 1 && (
             <nav className="boss-nav-sticky" aria-label="Boss navigation">
-              <div className="boss-nav-pills">
+              <div className="boss-nav-track">
                 {state.viewMode === 'single-boss' && (
                   <button
                     type="button"
-                    className="boss-pill"
+                    className="boss-pill boss-pill--nav"
                     onClick={handlePrevBoss}
                     disabled={activeBossIndex <= 0}
                     aria-label="Previous boss"
@@ -503,26 +515,29 @@ export const EncounterPage: React.FC = () => {
                   </button>
                 )}
 
-                {guide.encounters.map((enc, idx) => (
-                  <button
-                    key={enc.id}
-                    type="button"
-                    className={`boss-pill ${
-                      idx === activeBossIndex ? 'boss-pill--active' : ''
-                    }`}
-                    onClick={() => selectBoss(enc)}
-                    aria-current={idx === activeBossIndex ? 'step' : undefined}
-                  >
-                    <span>
-                      {enc.order}. {enc.name}
-                    </span>
-                  </button>
-                ))}
+                <div className="boss-nav-pills">
+                  {guide.encounters.map((enc, idx) => (
+                    <button
+                      key={enc.id}
+                      ref={idx === activeBossIndex ? activeBossPillRef : null}
+                      type="button"
+                      className={`boss-pill ${
+                        idx === activeBossIndex ? 'boss-pill--active' : ''
+                      }`}
+                      onClick={() => selectBoss(enc)}
+                      aria-current={idx === activeBossIndex ? 'step' : undefined}
+                    >
+                      <span>
+                        {enc.order}. {enc.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
 
                 {state.viewMode === 'single-boss' && (
                   <button
                     type="button"
-                    className="boss-pill"
+                    className="boss-pill boss-pill--nav"
                     onClick={handleNextBoss}
                     disabled={activeBossIndex >= guide.encounters.length - 1}
                     aria-label="Next boss"
@@ -569,12 +584,14 @@ export const EncounterPage: React.FC = () => {
             </nav>
           )}
 
-          {/* Mode subtle hint */}
-          <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-            {state.depth === 'summary'
-              ? t.encounter.summaryPriorityNote
-              : t.encounter.detailedOrderNote}
-          </div>
+          {/* Mode subtle hint (hidden in Compact density to maximize above-the-fold action space) */}
+          {state.density !== 'compact' && (
+            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+              {state.depth === 'summary'
+                ? t.encounter.summaryPriorityNote
+                : t.encounter.detailedOrderNote}
+            </div>
+          )}
 
           {/* Encounter Mechanics: One Boss by Default OR Full-Duty Overview */}
           {state.viewMode === 'single-boss' && activeBoss ? (

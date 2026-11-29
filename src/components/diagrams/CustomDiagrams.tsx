@@ -71,10 +71,10 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
 
     return (
       <svg viewBox="0 0 240 184" className="arena-svg" role="img" aria-label={altText}>
-        <text x="120" y="13" textAnchor="middle" className="diag-micro-label" fill="#94a3b8">
+        <text x="232" y="13" textAnchor="end" className="diag-micro-label" fill="#cbd5e1">
           {isBraindead
-            ? 'STRATEGY: BRAINDEAD / DAMAGE DOWN (NO FLEX)'
-            : 'STRATEGY: STANDARD TANK / SE-DPS FLEX (0 DAMAGE DOWN)'}
+            ? 'BRAINDEAD · NO FLEX (1 DD)'
+            : 'TANK / SE-DPS FLEX (0 DD)'}
         </text>
 
         {/* 3x3 Grid */}
@@ -201,7 +201,7 @@ const P1S_INTEMPERANCE_SPEC: CustomDiagramSpec = {
         </g>
 
         <text x="120" y="176" textAnchor="middle" className="diag-micro-label" fill="#94a3b8">
-          N (Top) · S (Bottom) — Cubes resolve sequentially Bottom → Mid → Top
+          N (Top) · S (Bottom) · Resolves Bottom → Mid → Top
         </text>
       </svg>
     );
