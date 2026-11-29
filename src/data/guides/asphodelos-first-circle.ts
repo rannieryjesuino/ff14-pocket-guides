@@ -402,12 +402,12 @@ export const asphodelosP1SavageGuide: DutyGuide = {
                 durationMs: 2200,
                 zones: [
                   { id: 'sk', type: 'cone', cx: 50, cy: 50, r: 44, startAngleDeg: -45, endAngleDeg: 225, style: 'danger', label: 'SICKLE' },
-                  { id: 'sf', type: 'cone', cx: 50, cy: 50, r: 42, startAngleDeg: 225, endAngleDeg: 315, style: 'safe', label: '90° SAFE' },
+                  { id: 'sf', type: 'cone', cx: 50, cy: 50, r: 42, startAngleDeg: 225, endAngleDeg: 315, style: 'safe' },
                 ],
                 entities: [
                   { id: 'boss', kind: 'boss', label: 'Erich', x: 50, y: 50, facingDeg: 0 },
-                  { id: 't1', kind: 'tank', label: 'T1', x: 24, y: 42, highlight: 'safe' },
-                  { id: 'h1', kind: 'healer', label: 'H1', x: 22, y: 54, highlight: 'safe' },
+                  { id: 't1', kind: 'tank', label: 'T1', x: 20, y: 42, highlight: 'safe' },
+                  { id: 'h1', kind: 'healer', label: 'H1', x: 22, y: 58, highlight: 'safe' },
                   { id: 'd1', kind: 'dps', label: 'D1', x: 32, y: 50, highlight: 'safe' },
                 ],
               },

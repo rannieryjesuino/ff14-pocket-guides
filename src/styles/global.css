@@ -458,7 +458,12 @@ select:focus-visible,
   align-items: center;
   gap: 6px;
   font-weight: 600;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.resume-card__title > span {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -592,6 +597,7 @@ select:focus-visible,
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
   gap: var(--grid-gap);
+  align-items: start;
 }
 
 .duty-card {
