@@ -112,6 +112,10 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'castrum-fluminis', difficulty: 'normal',
     load: () => import('./guides/castrum-fluminis').then((m) => m.castrumFluminis),
   },
+  {
+    dutyId: 'great-hunt', difficulty: 'normal',
+    load: () => import('./guides/great-hunt').then((m) => m.greatHunt),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },

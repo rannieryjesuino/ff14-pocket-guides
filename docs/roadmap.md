@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 9 | 0 | 27 |
-| **Total** | **84** | **36** | **0** | **48** |
+| Trials | 36 | 8 | 0 | 28 |
+| **Total** | **84** | **35** | **0** | **49** |
 
 #### Alliance Raids (24 players)
 
@@ -176,7 +176,7 @@ All seven Heavensward roulette guides are approved following delegated review by
 | 70 | The Royal Menagerie | Shinryu | Not implemented |
 | 70 | The Jade Stoa | Byakko | Done |
 | 70 | Castrum Fluminis | Tsukuyomi | Done |
-| 70 | The Great Hunt | Rathalos | Not implemented |
+| 70 | The Great Hunt | Rathalos | Done |
 | 70 | Hells' Kier | Suzaku | Done |
 | 70 | The Wreath of Snakes | Seiryu | Done |
 | 70 | Kugane Ohashi | Yojimbo | Not implemented |
@@ -192,6 +192,8 @@ The Wreath of Snakes (Normal) is approved following ValerIA's independent movese
 Hells' Kier (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; uncertain timings, names and status effects remain recorded in the moveset inventory.
 
 Castrum Fluminis (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
+
+The Great Hunt (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
 
 ##### Shadowbringers (7)
 

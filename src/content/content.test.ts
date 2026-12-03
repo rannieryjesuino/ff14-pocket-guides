@@ -57,6 +57,7 @@ describe('content validation', () => {
         'wreath-of-snakes:normal',
         'hells-kier:normal',
         'castrum-fluminis:normal',
+        'great-hunt:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
