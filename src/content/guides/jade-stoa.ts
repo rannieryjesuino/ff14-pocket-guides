@@ -11,12 +11,13 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'ValerIA',
     aiAssisted: true,
     researchedOn: inventory.researchedOn,
     patchVerified: null,
     notes:
-      'Normal-mode (Lv. 70) draft built from Normal sources and an independent pre-card audit by ValerIA (no gameplay footage, raw combat log, or in-game verification). Coverage is partial: Steel Claw, Aramitama Souls, and Answer on High remain unconfirmed gaps in the moveset inventory.',
+      'Normal-mode (Lv. 70) guide built from Normal sources and independently audited and reviewed by ValerIA (no gameplay footage, raw combat log, or in-game verification). Coverage is partial: Steel Claw, Aramitama Souls, and Answer on High remain unconfirmed gaps in the moveset inventory.',
   },
   encounters: [
     {
