@@ -50,6 +50,8 @@ describe('content validation', () => {
         'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
         'navel:hard',
+        'orbonne-monastery:normal',
+        'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
         'thornmarch:hard',

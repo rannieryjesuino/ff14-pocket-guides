@@ -62,10 +62,10 @@ Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 5 | 0 | 7 |
+| Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
 | Trials | 36 | 22 | 0 | 14 |
-| **Total** | **84** | **51** | **0** | **33** |
+| **Total** | **84** | **49** | **0** | **35** |
 
 #### Alliance Raids (24 players)
 
@@ -78,13 +78,13 @@ Snapshot: 2026-12-03.
 | 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Done |
-| 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
-| 70 | Return to Ivalice | The Orbonne Monastery | Not implemented |
+| 70 | Return to Ivalice | The Ridorana Lighthouse | Done |
+| 70 | Return to Ivalice | The Orbonne Monastery | Done |
 | 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-Seven Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is approved with partial Summary and Detailed coverage for its four bosses.
+Nine Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is approved with partial Summary and Detailed coverage for its four bosses. The Ridorana Lighthouse and The Orbonne Monastery are approved. Detailed coverage remains partial for all eight bosses. Summary gaps remain for Yiazmat (Wind Azer Explosion and Face Off) and Ultima (Holy, the Dominions’ Bombardment and Ray of Light, and the exact relationship of Aspersory, Materialize, and Prevailing Current to the moving ewers).
 
 #### Normal Raids (8 players)
 
