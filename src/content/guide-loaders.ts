@@ -116,6 +116,10 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'great-hunt', difficulty: 'normal',
     load: () => import('./guides/great-hunt').then((m) => m.greatHunt),
   },
+  {
+    dutyId: 'kugane-ohashi', difficulty: 'normal',
+    load: () => import('./guides/kugane-ohashi').then((m) => m.kuganeOhashi),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },

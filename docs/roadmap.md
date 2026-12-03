@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 8 | 0 | 28 |
-| **Total** | **84** | **35** | **0** | **49** |
+| Trials | 36 | 7 | 0 | 29 |
+| **Total** | **84** | **34** | **0** | **50** |
 
 #### Alliance Raids (24 players)
 
@@ -179,7 +179,7 @@ All seven Heavensward roulette guides are approved following delegated review by
 | 70 | The Great Hunt | Rathalos | Done |
 | 70 | Hells' Kier | Suzaku | Done |
 | 70 | The Wreath of Snakes | Seiryu | Done |
-| 70 | Kugane Ohashi | Yojimbo | Not implemented |
+| 70 | Kugane Ohashi | Yojimbo | Done |
 
 The Pool of Tribute (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the unresolved actions and timing are recorded in the moveset inventory.
 
@@ -194,6 +194,8 @@ Hells' Kier (Normal) is approved following ValerIA's independent moveset audit a
 Castrum Fluminis (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
 
 The Great Hunt (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
+
+Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
 
 ##### Shadowbringers (7)
 
