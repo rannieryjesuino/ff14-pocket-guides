@@ -32,6 +32,14 @@ import { dragonsNeckMoveset } from './dragons-neck';
 import { chrysalisMoveset } from './chrysalis';
 import { battleInTheBigKeepMoveset } from './battle-in-the-big-keep';
 
+import { thokAstThokMoveset } from './thok-ast-thok';
+import { limitlessBlueMoveset } from './limitless-blue';
+import { singularityReactorMoveset } from './singularity-reactor';
+import { containmentBayS1T7Moveset } from './containment-bay-s1t7';
+import { finalStepsOfFaithMoveset } from './final-steps-of-faith';
+import { containmentBayP1T6Moveset } from './containment-bay-p1t6';
+import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
+
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
   alexander1Moveset,
@@ -66,6 +74,13 @@ export const movesets: Moveset[] = [
   dragonsNeckMoveset,
   chrysalisMoveset,
   battleInTheBigKeepMoveset,
+  thokAstThokMoveset,
+  limitlessBlueMoveset,
+  singularityReactorMoveset,
+  containmentBayS1T7Moveset,
+  finalStepsOfFaithMoveset,
+  containmentBayP1T6Moveset,
+  containmentBayZ1T9Moveset,
 ];
 
 /**

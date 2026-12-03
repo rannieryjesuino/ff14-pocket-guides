@@ -67,6 +67,13 @@ describe('content validation', () => {
         'dragons-neck:normal',
         'chrysalis:normal',
         'battle-in-the-big-keep:normal',
+        'thok-ast-thok:hard',
+        'limitless-blue:hard',
+        'singularity-reactor:normal',
+        'containment-bay-s1t7:normal',
+        'final-steps-of-faith:normal',
+        'containment-bay-p1t6:normal',
+        'containment-bay-z1t9:normal',
       ].sort(),
     );
   });

@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 22 | 0 | 14 |
-| **Total** | **84** | **49** | **0** | **35** |
+| Trials | 36 | 15 | 0 | 21 |
+| **Total** | **84** | **42** | **0** | **42** |
 
 #### Alliance Raids (24 players)
 
@@ -157,13 +157,15 @@ All 13 A Realm Reborn Trial guides are approved. The Striking Tree (Hard) and Th
 
 | Level | Duty | Boss | Status |
 | ---: | --- | --- | --- |
-| 53 | Thok ast Thok (Hard) | Ravana | Not implemented |
-| 57 | The Limitless Blue (Hard) | Bismarck | Not implemented |
-| 60 | The Singularity Reactor | King Thordan | Not implemented |
-| 60 | Containment Bay S1T7 | Sephirot | Not implemented |
-| 60 | The Final Steps of Faith | Nidhogg | Not implemented |
-| 60 | Containment Bay P1T6 | Sophia | Not implemented |
-| 60 | Containment Bay Z1T9 | Zurvan | Not implemented |
+| 53 | Thok ast Thok (Hard) | Ravana | Done |
+| 57 | The Limitless Blue (Hard) | Bismarck | Done |
+| 60 | The Singularity Reactor | King Thordan | Done |
+| 60 | Containment Bay S1T7 | Sephirot | Done |
+| 60 | The Final Steps of Faith | Nidhogg | Done |
+| 60 | Containment Bay P1T6 | Sophia | Done |
+| 60 | Containment Bay Z1T9 | Zurvan | Done |
+
+All seven Heavensward roulette guides are approved following delegated review by ValerIA. Summary and Detailed coverage are partial, with remaining actions recorded in the moveset inventories.
 
 ##### Stormblood (9)
 
