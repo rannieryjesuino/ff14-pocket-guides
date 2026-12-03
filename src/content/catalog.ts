@@ -160,6 +160,24 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'jade-stoa',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Byakko'],
+    variants: [
+      { difficulty: 'normal', name: 'The Jade Stoa', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'wreath-of-snakes',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Seiryu'],
+    variants: [
+      { difficulty: 'normal', name: 'The Wreath of Snakes', level: 70, partySize: 8, patch: '4.5', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'hells-kier',
     type: 'trial',
     expansion: 'sb',

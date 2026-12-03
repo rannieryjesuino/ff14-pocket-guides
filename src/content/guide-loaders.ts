@@ -97,6 +97,14 @@ export const guideLoaders: readonly GuideLoader[] = [
     load: () => import('./guides/emanation').then((m) => m.emanation),
   },
   {
+    dutyId: 'jade-stoa', difficulty: 'normal',
+    load: () => import('./guides/jade-stoa').then((m) => m.jadeStoa),
+  },
+  {
+    dutyId: 'wreath-of-snakes', difficulty: 'normal',
+    load: () => import('./guides/wreath-of-snakes').then((m) => m.wreathOfSnakes),
+  },
+  {
     dutyId: 'hells-kier', difficulty: 'normal',
     load: () => import('./guides/hells-kier').then((m) => m.hellsKier),
   },
