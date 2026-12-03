@@ -311,6 +311,172 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'alexander-4',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['The Manipulator'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Burden of the Father',
+        shortName: 'A4N',
+        level: 60,
+        itemLevel: 170,
+        partySize: 8,
+        patch: '3.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Alexander: Midas) ──
+  {
+    id: 'alexander-5',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Faust', 'Hummelfaust', 'Ratfinx Twinkledinks'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Fist of the Son',
+        shortName: 'A5N',
+        level: 60,
+        itemLevel: 200,
+        partySize: 8,
+        patch: '3.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-6',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Blaster', 'Brawler', 'Swindler', 'Vortexer'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Cuff of the Son',
+        shortName: 'A6N',
+        level: 60,
+        itemLevel: 200,
+        partySize: 8,
+        patch: '3.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-7',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Quickthinx Allthoughts'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Arm of the Son',
+        shortName: 'A7N',
+        level: 60,
+        itemLevel: 200,
+        partySize: 8,
+        patch: '3.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-8',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Onslaughter', 'Brawler', 'Vortexer', 'Swindler', 'Blaster', 'Brute Justice'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Burden of the Son',
+        shortName: 'A8N',
+        level: 60,
+        itemLevel: 200,
+        partySize: 8,
+        patch: '3.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Alexander: The Creator) ──
+  {
+    id: 'alexander-9',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Faust Z', 'Refurbisher 0', 'Full-Metal Faust'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Eyes of the Creator',
+        shortName: 'A9N',
+        level: 60,
+        itemLevel: 230,
+        partySize: 8,
+        patch: '3.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-10',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Lamebrix Strikebocks'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Breath of the Creator',
+        shortName: 'A10N',
+        level: 60,
+        itemLevel: 230,
+        partySize: 8,
+        patch: '3.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-11',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Cruise Chaser'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Heart of the Creator',
+        shortName: 'A11N',
+        level: 60,
+        itemLevel: 230,
+        partySize: 8,
+        patch: '3.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'alexander-12',
+    type: 'normal-raid',
+    expansion: 'hw',
+    bosses: ['Alexander Prime'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Alexander - The Soul of the Creator',
+        shortName: 'A12N',
+        level: 60,
+        itemLevel: 230,
+        partySize: 8,
+        patch: '3.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
