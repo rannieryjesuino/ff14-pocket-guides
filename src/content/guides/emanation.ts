@@ -29,7 +29,8 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: emanationMoveset.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'ValerIA',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: emanationMoveset.researchedOn,
