@@ -1,3 +1,4 @@
+import { poolOfTributeMoveset } from './pool-of-tribute';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -81,6 +82,7 @@ export const movesets: Moveset[] = [
   finalStepsOfFaithMoveset,
   containmentBayP1T6Moveset,
   containmentBayZ1T9Moveset,
+  poolOfTributeMoveset,
 ];
 
 /**

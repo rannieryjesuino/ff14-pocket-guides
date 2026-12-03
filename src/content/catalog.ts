@@ -147,6 +147,10 @@ export const duties: Duty[] = [
     variants: [{ difficulty, name, level, itemLevel, partySize: 8, patch, roulettes: ['trials'] }],
   })),
   {
+    id: 'pool-of-tribute', type: 'trial', expansion: 'sb', bosses: ['Susano'],
+    variants: [{ difficulty: 'normal', name: 'The Pool of Tribute', level: 63, partySize: 8, patch: '4.0', roulettes: ['trials'] }],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
