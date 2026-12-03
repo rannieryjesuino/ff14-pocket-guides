@@ -160,6 +160,15 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'castrum-fluminis',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Tsukuyomi'],
+    variants: [
+      { difficulty: 'normal', name: 'Castrum Fluminis', level: 70, itemLevel: 335, partySize: 8, patch: '4.3', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
