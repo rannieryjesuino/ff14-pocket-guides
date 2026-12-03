@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 12 | 1 | 23 |
-| **Total** | **84** | **39** | **1** | **44** |
+| Trials | 36 | 9 | 0 | 27 |
+| **Total** | **84** | **36** | **0** | **48** |
 
 #### Alliance Raids (24 players)
 
@@ -174,18 +174,24 @@ All seven Heavensward roulette guides are approved following delegated review by
 | 63 | The Pool of Tribute | Susano | Done |
 | 67 | Emanation | Lakshmi | Done |
 | 70 | The Royal Menagerie | Shinryu | Not implemented |
-| 70 | The Jade Stoa | Byakko | Not implemented |
-| 70 | Castrum Fluminis | Tsukuyomi | Pending review |
+| 70 | The Jade Stoa | Byakko | Done |
+| 70 | Castrum Fluminis | Tsukuyomi | Done |
 | 70 | The Great Hunt | Rathalos | Not implemented |
-| 70 | Hells' Kier | Suzaku | Not implemented |
-| 70 | The Wreath of Snakes | Seiryu | Not implemented |
+| 70 | Hells' Kier | Suzaku | Done |
+| 70 | The Wreath of Snakes | Seiryu | Done |
 | 70 | Kugane Ohashi | Yojimbo | Not implemented |
 
 The Pool of Tribute (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the unresolved actions and timing are recorded in the moveset inventory.
 
 Emanation (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the five unresolved actions are recorded in the moveset inventory.
 
-Castrum Fluminis (Normal) is registered as Pending review following ValerIA’s independent pre-card moveset audit. Summary and Detailed coverage are partial; remaining gaps and unverified Normal details are recorded in the moveset inventory.
+The Jade Stoa (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage are partial; Steel Claw, Aramitama Souls, and Answer on High remain recorded gaps in the moveset inventory.
+
+The Wreath of Snakes (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; Dragon’s Wake, Stoneskin, Blazing Aramitama, and Great Typhoon remain recorded gaps.
+
+Hells' Kier (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; uncertain timings, names and status effects remain recorded in the moveset inventory.
+
+Castrum Fluminis (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; unconfirmed details are recorded in the moveset inventory.
 
 ##### Shadowbringers (7)
 
