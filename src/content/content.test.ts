@@ -53,6 +53,7 @@ describe('content validation', () => {
         'orbonne-monastery:normal',
         'pool-of-tribute:normal',
         'emanation:normal',
+        'great-hunt:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',

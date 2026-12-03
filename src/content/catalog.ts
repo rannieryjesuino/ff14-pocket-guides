@@ -160,6 +160,15 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'great-hunt',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Rathalos'],
+    variants: [
+      { difficulty: 'normal', name: 'The Great Hunt', level: 70, itemLevel: 320, partySize: 8, patch: '4.36', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
