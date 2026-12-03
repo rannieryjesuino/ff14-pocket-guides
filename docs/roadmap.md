@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 11 | 0 | 25 |
-| **Total** | **84** | **38** | **0** | **46** |
+| Trials | 36 | 10 | 0 | 26 |
+| **Total** | **84** | **37** | **0** | **47** |
 
 #### Alliance Raids (24 players)
 
@@ -177,7 +177,7 @@ All seven Heavensward roulette guides are approved following delegated review by
 | 70 | The Jade Stoa | Byakko | Done |
 | 70 | Castrum Fluminis | Tsukuyomi | Not implemented |
 | 70 | The Great Hunt | Rathalos | Not implemented |
-| 70 | Hells' Kier | Suzaku | Not implemented |
+| 70 | Hells' Kier | Suzaku | Done |
 | 70 | The Wreath of Snakes | Seiryu | Done |
 | 70 | Kugane Ohashi | Yojimbo | Not implemented |
 
@@ -188,6 +188,8 @@ Emanation (Normal) is approved following delegated review by ValerIA. Summary an
 The Jade Stoa (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage are partial; Steel Claw, Aramitama Souls, and Answer on High remain recorded gaps in the moveset inventory.
 
 The Wreath of Snakes (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; Dragon’s Wake, Stoneskin, Blazing Aramitama, and Great Typhoon remain recorded gaps.
+
+Hells' Kier (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage remain partial; uncertain timings, names and status effects remain recorded in the moveset inventory.
 
 ##### Shadowbringers (7)
 

@@ -55,6 +55,7 @@ describe('content validation', () => {
         'emanation:normal',
         'jade-stoa:normal',
         'wreath-of-snakes:normal',
+        'hells-kier:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',

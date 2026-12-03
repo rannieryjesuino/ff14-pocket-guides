@@ -178,6 +178,15 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'hells-kier',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Suzaku'],
+    variants: [
+      { difficulty: 'normal', name: "Hells' Kier", level: 70, partySize: 8, patch: '4.4', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
