@@ -28,8 +28,17 @@ describe('content validation', () => {
     expect(keys).toEqual(
       [
         'alexander-1:normal',
+        'alexander-10:normal',
+        'alexander-11:normal',
+        'alexander-12:normal',
         'alexander-2:normal',
         'alexander-3:normal',
+        'alexander-4:normal',
+        'alexander-5:normal',
+        'alexander-6:normal',
+        'alexander-7:normal',
+        'alexander-8:normal',
+        'alexander-9:normal',
         'asphodelos-1:normal',
         'asphodelos-1:savage',
         'aurum-vale:normal',
@@ -167,13 +176,27 @@ describe('search', () => {
     expect(search("ram's voice").some((h) => h.kind === 'mechanic' && h.mechanic.id === 'rams-voice')).toBe(true);
   });
 
-  it('finds Alexander Gordias A1–A3 duties, bosses, and mechanics', () => {
+  it('finds Alexander Gordias, Midas, and Creator duties, bosses, and mechanics', () => {
     expect(search('a1n')[0]?.duty.id).toBe('alexander-1');
     expect(search('a2n')[0]?.duty.id).toBe('alexander-2');
     expect(search('a3n')[0]?.duty.id).toBe('alexander-3');
+    expect(search('a4n')[0]?.duty.id).toBe('alexander-4');
+    expect(search('a5n')[0]?.duty.id).toBe('alexander-5');
+    expect(search('a6n')[0]?.duty.id).toBe('alexander-6');
+    expect(search('a7n')[0]?.duty.id).toBe('alexander-7');
+    expect(search('a8n')[0]?.duty.id).toBe('alexander-8');
+    expect(search('a9n')[0]?.duty.id).toBe('alexander-9');
+    expect(search('a10n')[0]?.duty.id).toBe('alexander-10');
+    expect(search('a11n')[0]?.duty.id).toBe('alexander-11');
+    expect(search('a12n')[0]?.duty.id).toBe('alexander-12');
     expect(search('oppressor').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-1')).toBe(true);
     expect(search('living liquid').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-3')).toBe(true);
+    expect(search('manipulator').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-4')).toBe(true);
+    expect(search('brute justice').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-8')).toBe(true);
+    expect(search('cruise chaser').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-11')).toBe(true);
+    expect(search('alexander prime').some((h) => h.kind === 'boss' && h.duty.id === 'alexander-12')).toBe(true);
     expect(search('ferrofluid').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'ferrofluid')).toBe(true);
+    expect(search('temporal stasis').some((h) => h.kind === 'mechanic' && h.mechanic.id === 'temporal-stasis')).toBe(true);
   });
 
   it('includes catalog-only duties', () => {
@@ -219,11 +242,13 @@ describe('catalog filter', () => {
     ]);
   });
 
-  it('lists the Alexander Gordias normal raid guides in Normal Raids', () => {
+  it('lists all Alexander A1–A12 normal raid guides in Normal Raids', () => {
     const rows = filterCatalog(duties, { roulette: 'normal-raids', withGuide: true }, none).filter((r) =>
       r.duty.id.startsWith('alexander-'),
     );
-    expect(rows.map((r) => r.key).sort()).toEqual(['alexander-1:normal', 'alexander-2:normal', 'alexander-3:normal']);
+    expect(rows.map((r) => r.key).sort()).toEqual(
+      Array.from({ length: 12 }, (_, i) => `alexander-${i + 1}:normal`).sort(),
+    );
     expect(rows.every((r) => r.variant.level === 60 && r.variant.partySize === 8)).toBe(true);
   });
 

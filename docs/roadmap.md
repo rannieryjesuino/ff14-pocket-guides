@@ -63,9 +63,9 @@ Snapshot: 2026-12-03.
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 6 | 0 | 6 |
-| Normal Raids | 36 | 33 | 0 | 3 |
+| Normal Raids | 36 | 24 | 9 | 3 |
 | Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **69** | **0** | **15** |
+| **Total** | **84** | **60** | **9** | **15** |
 
 #### Alliance Raids (24 players)
 
@@ -93,15 +93,15 @@ All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower ha
 | 60 | A1 | Alexander - The Fist of the Father | Done |
 | 60 | A2 | Alexander - The Cuff of the Father | Done |
 | 60 | A3 | Alexander - The Arm of the Father | Done |
-| 60 | A4 | Alexander - The Burden of the Father | Not implemented |
-| 60 | A5 | Alexander - The Fist of the Son | Not implemented |
-| 60 | A6 | Alexander - The Cuff of the Son | Not implemented |
-| 60 | A7 | Alexander - The Arm of the Son | Not implemented |
-| 60 | A8 | Alexander - The Burden of the Son | Not implemented |
-| 60 | A9 | Alexander - The Eyes of the Creator | Not implemented |
-| 60 | A10 | Alexander - The Breath of the Creator | Not implemented |
-| 60 | A11 | Alexander - The Heart of the Creator | Not implemented |
-| 60 | A12 | Alexander - The Soul of the Creator | Not implemented |
+| 60 | A4 | Alexander - The Burden of the Father | Pending review |
+| 60 | A5 | Alexander - The Fist of the Son | Pending review |
+| 60 | A6 | Alexander - The Cuff of the Son | Pending review |
+| 60 | A7 | Alexander - The Arm of the Son | Pending review |
+| 60 | A8 | Alexander - The Burden of the Son | Pending review |
+| 60 | A9 | Alexander - The Eyes of the Creator | Pending review |
+| 60 | A10 | Alexander - The Breath of the Creator | Pending review |
+| 60 | A11 | Alexander - The Heart of the Creator | Pending review |
+| 60 | A12 | Alexander - The Soul of the Creator | Pending review |
 | 70 | O1 | Deltascape V1.0 | Not implemented |
 | 70 | O2 | Deltascape V2.0 | Not implemented |
 | 70 | O3 | Deltascape V3.0 | Not implemented |
@@ -127,7 +127,7 @@ All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower ha
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-Alexander - The Fist of the Father (A1), Alexander - The Cuff of the Father (A2), and Alexander - The Arm of the Father (A3) are approved with complete Summary coverage (A1 has partial Detailed phase timing; A2 and A3 have complete Detailed phase sequences). The remaining 33 normal raid guides in the Lv. 60–80 scope are not implemented yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+Alexander - The Fist of the Father (A1), Alexander - The Cuff of the Father (A2), and Alexander - The Arm of the Father (A3) are approved (**Done**) with complete Summary coverage (A1 has partial Detailed phase timing; A2 and A3 have complete Detailed phase sequences). Alexander A4–A12 (The Burden of the Father, Midas 1–4, and The Creator 1–4) are implemented with complete Summary coverage and awaiting maintainer review (**Pending review**). The remaining 24 normal raid guides in the Lv. 60–80 scope (Omega and Eden) are not implemented yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 

@@ -2,6 +2,15 @@ import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
 import { alexander3Moveset } from './alexander-3';
+import { alexander4Moveset } from './alexander-4';
+import { alexander5Moveset } from './alexander-5';
+import { alexander6Moveset } from './alexander-6';
+import { alexander7Moveset } from './alexander-7';
+import { alexander8Moveset } from './alexander-8';
+import { alexander9Moveset } from './alexander-9';
+import { alexander10Moveset } from './alexander-10';
+import { alexander11Moveset } from './alexander-11';
+import { alexander12Moveset } from './alexander-12';
 import { bowlOfEmbersMoveset } from './bowl-of-embers';
 import { chimeraMoveset } from './chimera';
 import { howlingEyeMoveset } from './howling-eye';
@@ -17,6 +26,15 @@ export const movesets: Moveset[] = [
   alexander1Moveset,
   alexander2Moveset,
   alexander3Moveset,
+  alexander4Moveset,
+  alexander5Moveset,
+  alexander6Moveset,
+  alexander7Moveset,
+  alexander8Moveset,
+  alexander9Moveset,
+  alexander10Moveset,
+  alexander11Moveset,
+  alexander12Moveset,
   thornmarchMoveset,
   chimeraMoveset,
   labyrinthOfTheAncientsMoveset,
