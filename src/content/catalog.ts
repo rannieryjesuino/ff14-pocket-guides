@@ -169,6 +169,15 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'wreath-of-snakes',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Seiryu'],
+    variants: [
+      { difficulty: 'normal', name: 'The Wreath of Snakes', level: 70, partySize: 8, patch: '4.5', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',

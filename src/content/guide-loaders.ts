@@ -100,6 +100,10 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'jade-stoa', difficulty: 'normal',
     load: () => import('./guides/jade-stoa').then((m) => m.jadeStoa),
   },
+  {
+    dutyId: 'wreath-of-snakes', difficulty: 'normal',
+    load: () => import('./guides/wreath-of-snakes').then((m) => m.wreathOfSnakes),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
