@@ -160,6 +160,15 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'jade-stoa',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Byakko'],
+    variants: [
+      { difficulty: 'normal', name: 'The Jade Stoa', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['trials'] },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
