@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 15 | 0 | 21 |
-| **Total** | **84** | **42** | **0** | **42** |
+| Trials | 36 | 13 | 0 | 23 |
+| **Total** | **84** | **40** | **0** | **44** |
 
 #### Alliance Raids (24 players)
 
@@ -171,8 +171,8 @@ All seven Heavensward roulette guides are approved following delegated review by
 
 | Level | Duty | Boss | Status |
 | ---: | --- | --- | --- |
-| 63 | The Pool of Tribute | Susano | Not implemented |
-| 67 | Emanation | Lakshmi | Not implemented |
+| 63 | The Pool of Tribute | Susano | Done |
+| 67 | Emanation | Lakshmi | Done |
 | 70 | The Royal Menagerie | Shinryu | Not implemented |
 | 70 | The Jade Stoa | Byakko | Not implemented |
 | 70 | Castrum Fluminis | Tsukuyomi | Not implemented |
@@ -180,6 +180,10 @@ All seven Heavensward roulette guides are approved following delegated review by
 | 70 | Hells' Kier | Suzaku | Not implemented |
 | 70 | The Wreath of Snakes | Seiryu | Not implemented |
 | 70 | Kugane Ohashi | Yojimbo | Not implemented |
+
+The Pool of Tribute (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the unresolved actions and timing are recorded in the moveset inventory.
+
+Emanation (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the five unresolved actions are recorded in the moveset inventory.
 
 ##### Shadowbringers (7)
 

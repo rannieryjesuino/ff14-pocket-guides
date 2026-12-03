@@ -91,6 +91,11 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'containment-bay-z1t9', difficulty: 'normal',
     load: () => import('./guides/containment-bay-z1t9').then((m) => m.containmentBayZ1T9),
   },
+  { dutyId: 'pool-of-tribute', difficulty: 'normal', load: () => import('./guides/pool-of-tribute').then((m) => m.poolOfTribute) },
+  {
+    dutyId: 'emanation', difficulty: 'normal',
+    load: () => import('./guides/emanation').then((m) => m.emanation),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },

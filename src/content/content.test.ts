@@ -51,6 +51,8 @@ describe('content validation', () => {
         'labyrinth-of-the-ancients:normal',
         'navel:hard',
         'orbonne-monastery:normal',
+        'pool-of-tribute:normal',
+        'emanation:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
