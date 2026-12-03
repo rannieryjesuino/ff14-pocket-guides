@@ -16,7 +16,8 @@ const guide: Guide = {
     { title: "Square Enix — The Ridorana Lighthouse", url: "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/390fb10fd68/", supports: "Official duty name, level and item-level requirement.", accessed: researchedOn },
   ],
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'rannieryjesuino',
     aiAssisted: true,
     patchVerified: null,
     researchedOn,
