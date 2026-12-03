@@ -13,7 +13,8 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: kuganeOhashiMoveset.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'ValerIA',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: kuganeOhashiMoveset.researchedOn,
