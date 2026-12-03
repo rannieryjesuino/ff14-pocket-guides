@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
   validation: {
-    status: 'pending-review', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
+    status: 'approved', reviewedBy: 'ValerIA', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
     notes: 'Documentary review of the level 63 story trial. Stormsplitter footprint and debuff, internal actions and the final rotation remain uncertain.',
   },
   encounters: [{
