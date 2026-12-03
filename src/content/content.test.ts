@@ -50,12 +50,21 @@ describe('content validation', () => {
         'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
         'navel:hard',
+        'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
         'thornmarch:hard',
         'uwu:ultimate',
         'void-ark:normal',
         'weeping-city:normal',
         'world-of-darkness:normal',
+        'hydra:normal',
+        'whorleater:hard',
+        'battle-on-the-big-bridge:normal',
+        'striking-tree:hard',
+        'akh-afah-amphitheatre:hard',
+        'dragons-neck:normal',
+        'chrysalis:normal',
+        'battle-in-the-big-keep:normal',
       ].sort(),
     );
   });
@@ -237,9 +246,21 @@ describe('catalog filter', () => {
   it('filters by level range and guide availability', () => {
     const rows = filterCatalog(duties, { minLevel: 40, maxLevel: 50, withGuide: true }, none);
     expect(rows.map((r) => r.duty.id)).toEqual([
-      'aurum-vale', 'chimera', 'bowl-of-embers', 'howling-eye', 'navel', 'thornmarch',
+      'aurum-vale', 'chimera', 'hydra', 'battle-in-the-big-keep', 'battle-on-the-big-bridge',
+      'akh-afah-amphitheatre', 'bowl-of-embers', 'chrysalis', 'dragons-neck', 'howling-eye',
+      'navel', 'striking-tree', 'whorleater', 'thornmarch',
       'syrcus-tower', 'labyrinth-of-the-ancients', 'world-of-darkness',
     ]);
+  });
+
+  it('has a level 50 guide for each A Realm Reborn trial in Trials roulette', () => {
+    const arrTrials = filterCatalog(duties, { roulette: 'trials' }, none)
+      .filter(({ duty }) => duty.expansion === 'arr');
+
+    expect(arrTrials).toHaveLength(13);
+    expect(arrTrials.every(({ duty, variant }) =>
+      variant.level === 50 && variant.partySize === 8 && getGuideMeta(duty.id, variant.difficulty),
+    )).toBe(true);
   });
 
   it('lists all Alexander A1–A12 normal raid guides in Normal Raids', () => {

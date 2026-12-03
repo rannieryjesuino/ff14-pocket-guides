@@ -62,10 +62,10 @@ Snapshot: 2026-12-03.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 6 | 0 | 6 |
-| Normal Raids | 36 | 24 | 9 | 3 |
-| Trials | 36 | 30 | 0 | 6 |
-| **Total** | **84** | **60** | **9** | **15** |
+| Alliance Raids | 12 | 5 | 0 | 7 |
+| Normal Raids | 36 | 24 | 0 | 12 |
+| Trials | 36 | 22 | 0 | 14 |
+| **Total** | **84** | **51** | **0** | **33** |
 
 #### Alliance Raids (24 players)
 
@@ -77,14 +77,14 @@ Snapshot: 2026-12-03.
 | 60 | Shadow of Mhach | The Void Ark | Done |
 | 60 | Shadow of Mhach | The Weeping City of Mhach | Done |
 | 60 | Shadow of Mhach | Dun Scaith | Done |
-| 70 | Return to Ivalice | The Royal City of Rabanastre | Not implemented |
+| 70 | Return to Ivalice | The Royal City of Rabanastre | Done |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Not implemented |
 | 70 | Return to Ivalice | The Orbonne Monastery | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
 | 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
 
-All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower has complete Summary and Detailed coverage; The Labyrinth of the Ancients is approved with four encounters still marked partial in Summary/Detailed; The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage; and The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone).
+Seven Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is approved with partial Summary and Detailed coverage for its four bosses.
 
 #### Normal Raids (8 players)
 
@@ -93,15 +93,15 @@ All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower ha
 | 60 | A1 | Alexander - The Fist of the Father | Done |
 | 60 | A2 | Alexander - The Cuff of the Father | Done |
 | 60 | A3 | Alexander - The Arm of the Father | Done |
-| 60 | A4 | Alexander - The Burden of the Father | Pending review |
-| 60 | A5 | Alexander - The Fist of the Son | Pending review |
-| 60 | A6 | Alexander - The Cuff of the Son | Pending review |
-| 60 | A7 | Alexander - The Arm of the Son | Pending review |
-| 60 | A8 | Alexander - The Burden of the Son | Pending review |
-| 60 | A9 | Alexander - The Eyes of the Creator | Pending review |
-| 60 | A10 | Alexander - The Breath of the Creator | Pending review |
-| 60 | A11 | Alexander - The Heart of the Creator | Pending review |
-| 60 | A12 | Alexander - The Soul of the Creator | Pending review |
+| 60 | A4 | Alexander - The Burden of the Father | Done |
+| 60 | A5 | Alexander - The Fist of the Son | Done |
+| 60 | A6 | Alexander - The Cuff of the Son | Done |
+| 60 | A7 | Alexander - The Arm of the Son | Done |
+| 60 | A8 | Alexander - The Burden of the Son | Done |
+| 60 | A9 | Alexander - The Eyes of the Creator | Done |
+| 60 | A10 | Alexander - The Breath of the Creator | Done |
+| 60 | A11 | Alexander - The Heart of the Creator | Done |
+| 60 | A12 | Alexander - The Soul of the Creator | Done |
 | 70 | O1 | Deltascape V1.0 | Not implemented |
 | 70 | O2 | Deltascape V2.0 | Not implemented |
 | 70 | O3 | Deltascape V3.0 | Not implemented |
@@ -127,7 +127,7 @@ All six registered Alliance Raid guides are approved (**Done**): Syrcus Tower ha
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-Alexander - The Fist of the Father (A1), Alexander - The Cuff of the Father (A2), and Alexander - The Arm of the Father (A3) are approved (**Done**) with complete Summary coverage (A1 has partial Detailed phase timing; A2 and A3 have complete Detailed phase sequences). Alexander A4–A12 (The Burden of the Father, Midas 1–4, and The Creator 1–4) are implemented with complete Summary coverage and awaiting maintainer review (**Pending review**). The remaining 24 normal raid guides in the Lv. 60–80 scope (Omega and Eden) are not implemented yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). The remaining 24 normal raid guides in the Lv. 60–80 scope (Omega and Eden) are not implemented yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 
@@ -142,14 +142,16 @@ Membership checked against [Duty Roulette: Trials](https://ffxiv.consolegameswik
 | 50 | The Navel (Hard) | Titan | Done |
 | 50 | Thornmarch (Hard) | Good King Moggle Mog XII | Done |
 | 50 | A Relic Reborn: The Chimera | Dhorme Chimera | Done |
-| 50 | A Relic Reborn: The Hydra | Hydra | Not implemented |
-| 50 | The Whorleater (Hard) | Leviathan | Not implemented |
-| 50 | Battle on the Big Bridge | Gilgamesh | Not implemented |
-| 50 | The Striking Tree (Hard) | Ramuh | Not implemented |
-| 50 | The Akh Afah Amphitheatre (Hard) | Shiva | Not implemented |
-| 50 | The Dragon's Neck | Ultros & Typhon | Not implemented |
-| 50 | The Chrysalis | Nabriales | Not implemented |
-| 50 | Battle in the Big Keep | Gilgamesh & Enkidu | Not implemented |
+| 50 | A Relic Reborn: The Hydra | Hydra | Done |
+| 50 | The Whorleater (Hard) | Leviathan | Done |
+| 50 | Battle on the Big Bridge | Gilgamesh | Done |
+| 50 | The Striking Tree (Hard) | Ramuh | Done |
+| 50 | The Akh Afah Amphitheatre (Hard) | Shiva | Done |
+| 50 | The Dragon's Neck | Ultros & Typhon | Done |
+| 50 | The Chrysalis | Nabriales | Done |
+| 50 | Battle in the Big Keep | Gilgamesh & Enkidu | Done |
+
+All 13 A Realm Reborn Trial guides are approved. The Striking Tree (Hard) and The Dragon's Neck have complete Summary and partial Detailed coverage. The other six guides added in this batch have partial Summary and Detailed coverage, with the outstanding actions recorded in their moveset inventories.
 
 ##### Heavensward (7)
 
