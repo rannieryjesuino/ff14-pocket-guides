@@ -129,6 +129,23 @@ export const duties: Duty[] = [
     bosses: [boss],
     variants: [{ difficulty, name, level: 50, itemLevel, partySize: 8, patch, roulettes: ['trials'] }],
   })),
+  ...(
+    [
+      ['thok-ast-thok', 'Thok ast Thok (Hard)', 'Ravana', 'hard', 53, undefined, '3.0'],
+      ['limitless-blue', 'The Limitless Blue (Hard)', 'Bismarck', 'hard', 57, undefined, '3.0'],
+      ['singularity-reactor', 'The Singularity Reactor', 'King Thordan', 'normal', 60, 142, '3.0'],
+      ['containment-bay-s1t7', 'Containment Bay S1T7', 'Sephirot', 'normal', 60, 190, '3.2'],
+      ['final-steps-of-faith', 'The Final Steps of Faith', 'Nidhogg', 'normal', 60, 205, '3.3'],
+      ['containment-bay-p1t6', 'Containment Bay P1T6', 'Sophia', 'normal', 60, 220, '3.4'],
+      ['containment-bay-z1t9', 'Containment Bay Z1T9', 'Zurvan', 'normal', 60, 235, '3.5'],
+    ] as const
+  ).map(([id, name, boss, difficulty, level, itemLevel, patch]): Duty => ({
+    id,
+    type: 'trial',
+    expansion: 'hw',
+    bosses: [boss],
+    variants: [{ difficulty, name, level, itemLevel, partySize: 8, patch, roulettes: ['trials'] }],
+  })),
   {
     id: 'dancing-plague',
     type: 'trial',

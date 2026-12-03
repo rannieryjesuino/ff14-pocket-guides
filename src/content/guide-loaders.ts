@@ -69,6 +69,28 @@ export const guideLoaders: readonly GuideLoader[] = [
   { dutyId: 'dragons-neck', difficulty: 'normal', load: () => import('./guides/dragons-neck').then((m) => m.dragonsNeck) },
   { dutyId: 'chrysalis', difficulty: 'normal', load: () => import('./guides/chrysalis').then((m) => m.chrysalis) },
   { dutyId: 'battle-in-the-big-keep', difficulty: 'normal', load: () => import('./guides/battle-in-the-big-keep').then((m) => m.battleInTheBigKeep) },
+  { dutyId: 'thok-ast-thok', difficulty: 'hard', load: () => import('./guides/thok-ast-thok').then((m) => m.thokAstThok) },
+  { dutyId: 'limitless-blue', difficulty: 'hard', load: () => import('./guides/limitless-blue').then((m) => m.limitlessBlue) },
+  {
+    dutyId: 'singularity-reactor', difficulty: 'normal',
+    load: () => import('./guides/singularity-reactor').then((m) => m.singularityReactor),
+  },
+  {
+    dutyId: 'containment-bay-s1t7', difficulty: 'normal',
+    load: () => import('./guides/containment-bay-s1t7').then((m) => m.containmentBayS1T7),
+  },
+  {
+    dutyId: 'final-steps-of-faith', difficulty: 'normal',
+    load: () => import('./guides/final-steps-of-faith').then((m) => m.finalStepsOfFaith),
+  },
+  {
+    dutyId: 'containment-bay-p1t6', difficulty: 'normal',
+    load: () => import('./guides/containment-bay-p1t6').then((m) => m.containmentBayP1T6),
+  },
+  {
+    dutyId: 'containment-bay-z1t9', difficulty: 'normal',
+    load: () => import('./guides/containment-bay-z1t9').then((m) => m.containmentBayZ1T9),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
