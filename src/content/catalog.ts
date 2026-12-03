@@ -160,6 +160,23 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'kugane-ohashi',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Yojimbo'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Kugane Ohashi',
+        level: 70,
+        itemLevel: 365,
+        partySize: 8,
+        patch: '4.56',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
