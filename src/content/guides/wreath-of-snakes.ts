@@ -25,7 +25,8 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: wreathOfSnakesMoveset.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved',
+    reviewedBy: 'ValerIA',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: wreathOfSnakesMoveset.researchedOn,

@@ -1,5 +1,6 @@
 import { poolOfTributeMoveset } from './pool-of-tribute';
 import { emanationMoveset } from './emanation';
+import { jadeStoaMoveset } from './jade-stoa';
 import { wreathOfSnakesMoveset } from './wreath-of-snakes';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
@@ -86,6 +87,7 @@ export const movesets: Moveset[] = [
   containmentBayZ1T9Moveset,
   poolOfTributeMoveset,
   emanationMoveset,
+  jadeStoaMoveset,
   wreathOfSnakesMoveset,
 ];
 
