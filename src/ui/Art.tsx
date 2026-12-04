@@ -6,6 +6,7 @@ import ifritCover from '../assets/bowl-of-embers-hard.webp';
 import titaniaCover from '../assets/dancing-plague-normal.webp';
 import halicarnassusCover from '../assets/deltascape-v3-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
+import susanoCover from '../assets/pool-of-tribute-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -60,6 +61,7 @@ const dutyCovers = new Map<string, string>([
   ['deltascape-v2:normal', catastropheCover],
   ['deltascape-v3:normal', halicarnassusCover],
   ['dun-scaith:normal', dunScaithCover],
+  ['pool-of-tribute:normal', susanoCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

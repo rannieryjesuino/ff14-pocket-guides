@@ -12,5 +12,7 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('deltascape-v3', 'normal')).toBeTruthy();
     expect(dutyCoverFor('deltascape-v3', 'savage')).toBeUndefined();
     expect(dutyCoverFor('dun-scaith', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('pool-of-tribute', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('pool-of-tribute', 'extreme')).toBeUndefined();
   });
 });
