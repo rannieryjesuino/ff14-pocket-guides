@@ -14,7 +14,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: containmentBayS1T7Moveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: containmentBayS1T7Moveset.researchedOn,
     notes: "The Normal add check, knockbacks, towers and air-current rescue are documented. The separate Pillar of Severity log entry and other unverified casts remain open.",
   },

@@ -37,7 +37,7 @@ const guide: Guide = {
   sources: greatHuntMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: greatHuntMoveset.researchedOn,

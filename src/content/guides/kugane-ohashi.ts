@@ -14,7 +14,7 @@ const guide: Guide = {
   sources: kuganeOhashiMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: kuganeOhashiMoveset.researchedOn,

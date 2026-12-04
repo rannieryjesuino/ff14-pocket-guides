@@ -7,7 +7,7 @@ description: Mandatory workflow for implementing, reviewing, approving and prepa
 
 The canonical workflow applies to all agents. Human maintainer approval is the default. The only exception is independent approval by Astri for the exact batch explicitly delegated by the maintainer. Read `AGENTS.md`, `docs/content-guidelines.md`, `docs/roadmap.md`, the current content schema and guide registry before changing status. Follow the mandatory `mechanic-diagrams` skill for guide work.
 
-Astri is the same reviewer formerly named ValerIA. Existing valid approvals recorded as `reviewedBy: 'ValerIA'` remain valid historical records; do not rewrite them or treat the old label as a second authorized reviewer. Record new delegated approvals as `reviewedBy: 'Astri'` and keep the same scope, independence and PR evidence requirements.
+Astri is the same reviewer formerly named ValerIA. Existing valid approvals recorded as `reviewedBy: 'ValerIA'` remain valid historical records; do not treat the old label as a second authorized reviewer. The maintainer may explicitly authorize normalizing the display name in those fields without reopening or changing the underlying approvals. Record new delegated approvals as `reviewedBy: 'Astri'` and keep the same scope, independence and PR evidence requirements.
 
 ## 1. Implementation and review
 

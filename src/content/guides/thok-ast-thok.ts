@@ -20,7 +20,7 @@ const guide: Guide = {
   difficulty: 'hard',
   sources: thokAstThokMoveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: thokAstThokMoveset.researchedOn,
     notes: "Both Hard-mode phases and the Gana check are documented. Several log-only actions remain open. Sources disagree about the named shield directions, so follow the active shield effects.",
   },

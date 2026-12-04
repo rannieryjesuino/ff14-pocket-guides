@@ -30,7 +30,7 @@ const guide: Guide = {
   sources: emanationMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: emanationMoveset.researchedOn,

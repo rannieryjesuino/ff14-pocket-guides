@@ -26,7 +26,7 @@ const guide: Guide = {
   sources: wreathOfSnakesMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: wreathOfSnakesMoveset.researchedOn,
