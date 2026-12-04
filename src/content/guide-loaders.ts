@@ -12,6 +12,7 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'deltascape-v1', difficulty: 'normal', load: () => import('./guides/deltascape-v1').then((m) => m.deltascapeV1) },
   { dutyId: 'aurum-vale', difficulty: 'normal', load: () => import('./guides/aurum-vale').then((m) => m.aurumVale) },
   { dutyId: 'thornmarch', difficulty: 'hard', load: () => import('./guides/thornmarch').then((m) => m.thornmarch) },
   { dutyId: 'chimera', difficulty: 'normal', load: () => import('./guides/chimera').then((m) => m.chimera) },

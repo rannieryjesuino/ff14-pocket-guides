@@ -58,14 +58,14 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-12-03.
+Snapshot: 2026-12-04.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
-| Normal Raids | 36 | 24 | 0 | 12 |
+| Normal Raids | 36 | 23 | 0 | 13 |
 | Trials | 36 | 0 | 0 | 36 |
-| **Total** | **84** | **27** | **0** | **57** |
+| **Total** | **84** | **26** | **0** | **58** |
 
 #### Alliance Raids (24 players)
 
@@ -88,6 +88,8 @@ Nine Alliance Raid guides are approved. Syrcus Tower has complete Summary and De
 
 #### Normal Raids (8 players)
 
+O1 is approved with partial Summary and Detailed coverage. Its later Classical Elements variation and Thunderbolt remain unverified.
+
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |
 | 60 | A1 | Alexander - The Fist of the Father | Done |
@@ -102,7 +104,7 @@ Nine Alliance Raid guides are approved. Syrcus Tower has complete Summary and De
 | 60 | A10 | Alexander - The Breath of the Creator | Done |
 | 60 | A11 | Alexander - The Heart of the Creator | Done |
 | 60 | A12 | Alexander - The Soul of the Creator | Done |
-| 70 | O1 | Deltascape V1.0 | Not implemented |
+| 70 | O1 | Deltascape V1.0 | Done |
 | 70 | O2 | Deltascape V2.0 | Not implemented |
 | 70 | O3 | Deltascape V3.0 | Not implemented |
 | 70 | O4 | Deltascape V4.0 | Not implemented |
