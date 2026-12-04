@@ -91,6 +91,7 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'containment-bay-z1t9', difficulty: 'normal',
     load: () => import('./guides/containment-bay-z1t9').then((m) => m.containmentBayZ1T9),
   },
+  { dutyId: 'royal-menagerie', difficulty: 'normal', load: () => import('./guides/royal-menagerie').then((m) => m.royalMenagerie) },
   { dutyId: 'pool-of-tribute', difficulty: 'normal', load: () => import('./guides/pool-of-tribute').then((m) => m.poolOfTribute) },
   {
     dutyId: 'emanation', difficulty: 'normal',
