@@ -4,6 +4,7 @@ import { Diagram } from '../diagram/Diagram';
 import { t } from '../i18n';
 import { CategoryTags, RoleIcon, SeverityPill } from '../ui/bits';
 import { Icon } from '../ui/Icon';
+import { consoleRisk } from './console-model';
 
 interface Props {
   mechanic: Mechanic;
@@ -46,7 +47,7 @@ export function MechanicCard({ mechanic: m, role, autoplay, compact, index, note
           {m.name}
         </h3>
         <div className="mech-tags">
-          <SeverityPill severity={m.severity} />
+          {consoleRisk(m.severity).kind === 'unknown' ? <span className="sev">? Unclassified</span> : <SeverityPill severity={m.severity} />}
           {detailOnly && <span className="tag-detail">{t('mech.detailOnly')}</span>}
           <CategoryTags categories={m.categories} iconsOnly={compact} />
         </div>

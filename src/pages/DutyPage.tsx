@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { getDuty, getGuideMeta, getLoadedGuide, getVariant, guideCoverage, hasGuide, loadGuide, variantKey } from '../content';
 import { strategyFor } from '../content/resolve';
 import type { Difficulty, Duty, DutyVariant, Encounter, Guide } from '../content/types';
-import { EncounterView } from '../guide/EncounterView';
+import { DutyConsoleEncounter } from '../guide/DutyConsoleEncounter';
 import { t } from '../i18n';
 import { href, navigate } from '../router';
 import { pushRecent, setPref, update, useStore } from '../state/store';
@@ -74,7 +74,7 @@ function DutyView({
   const setDifficulty = (d: Difficulty) => navigate(href.duty(duty.id, d), { replace: true });
 
   return (
-    <div className="duty">
+    <div className={`duty${guideMeta ? ' duty-console' : ''}`}>
       <header className="duty-head">
         <DutyArt theme={artFor(duty.id, duty.type)} className="duty-head-art" />
         <div className="duty-head-inner">
@@ -221,6 +221,7 @@ function GuideView({
   const index = encounters.indexOf(current);
   const compact = prefs.density === 'compact';
   const contentRef = useRef<HTMLDivElement>(null);
+  const selectionInProgress = useRef(false);
   const [activeSection, setActiveSection] = useState(current.id);
 
   const select = (enc: Encounter, scroll = true) => {
@@ -255,9 +256,10 @@ function GuideView({
   // Jump to a mechanic from search.
   useLayoutEffect(() => {
     if (!mechanic) return;
-    const el = document.getElementById(`m-${mechanic}`);
+    if (selectionInProgress.current) { selectionInProgress.current = false; return; }
+    const el = document.getElementById(`enc-${current.id}`)?.querySelector(`[id="m-${CSS.escape(mechanic)}"]`);
     el?.scrollIntoView({ block: 'center' });
-  }, [mechanic, current.id]);
+  }, [mechanic, current.id, duty.id, variant.difficulty]);
 
   // Track the section under the sticky nav in full view.
   useEffect(() => {
@@ -318,14 +320,13 @@ function GuideView({
   const navIndex = encounters.findIndex((e) => e.id === navActive);
 
   const view = (enc: Encounter) => (
-    <EncounterView
-      encounter={enc}
-      depth={prefs.depth}
-      role={prefs.role}
-      strategy={strategy?.id}
-      autoplay={autoplay}
-      compact={compact}
-      highlight={mechanic}
+    <DutyConsoleEncounter
+      encounter={enc} depth={prefs.depth} role={prefs.role} strategy={strategy?.id} autoplay={autoplay} compact={compact}
+      selected={enc.id === current.id ? mechanic : undefined}
+      onSelect={(id) => {
+        const target = `${href.duty(duty.id, variant.difficulty, enc.id)}?m=${encodeURIComponent(id)}`;
+        if (window.location.hash !== target) { selectionInProgress.current = true; navigate(target); }
+      }}
     />
   );
 

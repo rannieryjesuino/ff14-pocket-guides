@@ -63,9 +63,9 @@ Snapshot: 2026-12-04.
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
-| Normal Raids | 36 | 23 | 0 | 13 |
+| Normal Raids | 36 | 21 | 0 | 15 |
 | Trials | 36 | 0 | 0 | 36 |
-| **Total** | **84** | **26** | **0** | **58** |
+| **Total** | **84** | **24** | **0** | **60** |
 
 #### Alliance Raids (24 players)
 
@@ -90,6 +90,8 @@ Nine Alliance Raid guides are approved. Syrcus Tower has complete Summary and De
 
 O1 is approved with partial Summary and Detailed coverage. Its later Classical Elements variation and Thunderbolt remain unverified.
 
+O2 and O3 are approved by Astri with partial Summary and Detailed coverage. O2's status effects, late rotation and enrage, and O3's penalty names, unmapped actions and late order remain unverified; neither was verified in-game.
+
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |
 | 60 | A1 | Alexander - The Fist of the Father | Done |
@@ -105,8 +107,8 @@ O1 is approved with partial Summary and Detailed coverage. Its later Classical E
 | 60 | A11 | Alexander - The Heart of the Creator | Done |
 | 60 | A12 | Alexander - The Soul of the Creator | Done |
 | 70 | O1 | Deltascape V1.0 | Done |
-| 70 | O2 | Deltascape V2.0 | Not implemented |
-| 70 | O3 | Deltascape V3.0 | Not implemented |
+| 70 | O2 | Deltascape V2.0 | Done |
+| 70 | O3 | Deltascape V3.0 | Done |
 | 70 | O4 | Deltascape V4.0 | Not implemented |
 | 70 | O5 | Sigmascape V1.0 | Not implemented |
 | 70 | O6 | Sigmascape V2.0 | Not implemented |
@@ -129,7 +131,7 @@ O1 is approved with partial Summary and Detailed coverage. Its later Classical E
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). The remaining 24 normal raid guides in the Lv. 60–80 scope (Omega and Eden) are not implemented yet. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O3 are Done and 21 are not implemented. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 

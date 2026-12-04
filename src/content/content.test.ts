@@ -48,6 +48,8 @@ describe('content validation', () => {
         'dancing-plague:extreme',
         'dancing-plague:normal',
         'deltascape-v1:normal',
+        'deltascape-v2:normal',
+        'deltascape-v3:normal',
         'crown-of-the-immaculate:normal',
         'seat-of-sacrifice:normal',
         'dying-gasp:normal',
