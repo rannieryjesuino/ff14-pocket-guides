@@ -226,6 +226,10 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'seat-of-sacrifice', type: 'trial', expansion: 'shb', bosses: ['Warrior of Light'],
+    variants: [{ difficulty: 'normal', name: 'The Seat of Sacrifice', level: 80, itemLevel: 465, partySize: 8, patch: '5.3', roulettes: ['trials'] }],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
