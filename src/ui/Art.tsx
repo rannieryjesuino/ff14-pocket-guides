@@ -16,6 +16,9 @@ import shinryuCover from '../assets/royal-menagerie-normal.webp';
 import tsukuyomiCover from '../assets/castrum-fluminis-normal.webp';
 import syrcusCover from '../assets/syrcus-tower-normal.webp';
 import rubyCover from '../assets/cinder-drift-normal.webp';
+import suzakuCover from '../assets/hells-kier-normal.webp';
+import byakkoCover from '../assets/jade-stoa-normal.webp';
+import innocenceCover from '../assets/crown-of-the-immaculate-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -80,6 +83,9 @@ const dutyCovers = new Map<string, string>([
   ['castrum-fluminis:normal', tsukuyomiCover],
   ['syrcus-tower:normal', syrcusCover],
   ['cinder-drift:normal', rubyCover],
+  ['hells-kier:normal', suzakuCover],
+  ['jade-stoa:normal', byakkoCover],
+  ['crown-of-the-immaculate:normal', innocenceCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

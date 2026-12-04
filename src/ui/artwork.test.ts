@@ -28,5 +28,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('syrcus-tower', 'normal')).toBeTruthy();
     expect(dutyCoverFor('cinder-drift', 'normal')).toBeTruthy();
     expect(dutyCoverFor('cinder-drift', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('hells-kier', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('hells-kier', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('jade-stoa', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('jade-stoa', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('crown-of-the-immaculate', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('crown-of-the-immaculate', 'extreme')).toBeUndefined();
   });
 });
