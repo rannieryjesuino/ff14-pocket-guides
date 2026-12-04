@@ -129,5 +129,6 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/crown-of-the-immaculate').then((m) => m.crownOfTheImmaculate),
   },
+  { dutyId: 'dying-gasp', difficulty: 'normal', load: () => import('./guides/dying-gasp').then((m) => m.dyingGasp) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

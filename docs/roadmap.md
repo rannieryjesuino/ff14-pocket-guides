@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 4 | 0 | 32 |
-| **Total** | **84** | **31** | **0** | **53** |
+| Trials | 36 | 3 | 0 | 33 |
+| **Total** | **84** | **30** | **0** | **54** |
 
 #### Alliance Raids (24 players)
 
@@ -205,7 +205,7 @@ Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit
 | ---: | --- | --- | --- |
 | 73 | The Dancing Plague | Titania | Done |
 | 79 | The Crown of the Immaculate | Innocence | Done |
-| 80 | The Dying Gasp | Hades | Not implemented |
+| 80 | The Dying Gasp | Hades | Done |
 | 80 | Cinder Drift | Ruby Weapon | Not implemented |
 | 80 | The Seat of Sacrifice | Warrior of Light | Done |
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
@@ -213,9 +213,11 @@ Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit
 
 The Crown of the Immaculate (Normal) is approved following independent delegated review. Summary and Detailed coverage stay partial; unconfirmed late cast mappings are recorded in the moveset inventory.
 
+The Dying Gasp (Normal) is approved following independent delegated review. Summary and Detailed coverage remain partial, with exact timings and unidentified add casts recorded as gaps.
+
 The Seat of Sacrifice (Normal) is approved following independent delegated review. Summary and Detailed coverage remain partial, with phase transitions and some action mappings still open in the moveset inventory.
 
-The Bowl of Embers (Hard), The Howling Eye (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. The Navel (Hard), A Relic Reborn: The Chimera, and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist. The Dying Gasp is a catalog-only entry.
+The Bowl of Embers (Hard), The Howling Eye (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. The Navel (Hard), A Relic Reborn: The Chimera, and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist.
 
 ## Phase 3 — Breadth
 
