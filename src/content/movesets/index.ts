@@ -10,6 +10,7 @@ import { greatHuntMoveset } from './great-hunt';
 import { kuganeOhashiMoveset } from './kugane-ohashi';
 import { crownOfTheImmaculateMoveset } from './crown-of-the-immaculate';
 import { dyingGaspMoveset } from './dying-gasp';
+import { cinderDriftMoveset } from './cinder-drift';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -105,6 +106,7 @@ export const movesets: Moveset[] = [
   kuganeOhashiMoveset,
   crownOfTheImmaculateMoveset,
   dyingGaspMoveset,
+  cinderDriftMoveset,
 ];
 
 /**
