@@ -13,6 +13,9 @@ import emeraldCover from '../assets/castrum-marinum-normal.webp';
 import voidArkCover from '../assets/void-ark-normal.webp';
 import ozmaCover from '../assets/weeping-city-normal.webp';
 import shinryuCover from '../assets/royal-menagerie-normal.webp';
+import tsukuyomiCover from '../assets/castrum-fluminis-normal.webp';
+import syrcusCover from '../assets/syrcus-tower-normal.webp';
+import rubyCover from '../assets/cinder-drift-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -74,6 +77,9 @@ const dutyCovers = new Map<string, string>([
   ['void-ark:normal', voidArkCover],
   ['weeping-city:normal', ozmaCover],
   ['royal-menagerie:normal', shinryuCover],
+  ['castrum-fluminis:normal', tsukuyomiCover],
+  ['syrcus-tower:normal', syrcusCover],
+  ['cinder-drift:normal', rubyCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

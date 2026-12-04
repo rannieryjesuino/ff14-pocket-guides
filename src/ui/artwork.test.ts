@@ -23,5 +23,10 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('weeping-city', 'normal')).toBeTruthy();
     expect(dutyCoverFor('royal-menagerie', 'normal')).toBeTruthy();
     expect(dutyCoverFor('royal-menagerie', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('castrum-fluminis', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('castrum-fluminis', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('syrcus-tower', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('cinder-drift', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('cinder-drift', 'extreme')).toBeUndefined();
   });
 });
