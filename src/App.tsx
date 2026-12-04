@@ -75,7 +75,7 @@ export function App() {
       const typing = el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable);
       if (e.key === '/' && !typing) {
         e.preventDefault();
-        const homeSearch = document.querySelector<HTMLInputElement>('.hero .search input');
+        const homeSearch = document.querySelector<HTMLInputElement>('.console-toolbar .search input');
         if (homeSearch) homeSearch.focus();
         else setSearchOpen(true);
       }

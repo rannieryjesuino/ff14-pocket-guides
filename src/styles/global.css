@@ -2912,3 +2912,175 @@ details.strategy-note p {
     transition-duration: 0.01ms !important;
   }
 }
+/* Duty Console pilot: isolated to the home screen and O1 Normal. */
+.app-main:has(.console-home), .app-main:has(.duty-console) { max-width: 1600px; }
+.console-home, .duty-console { --console-brass: #a68c5f; --console-blue: #254b82; }
+.console-toolbar { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-bottom:18px; }
+.console-toolbar h1, .console-frame h2, .console-personal h2, .duty-console h1, .duty-console h2, .duty-console .mech-name { font-family: Georgia, serif; font-weight:400; }
+.console-toolbar h1 { font-size:30px; line-height:1.1; margin:4px 0 0; }
+.console-kicker, .console-section-head > span, .mechanic-workspace-head, .mechanic-rail-title { font-size:10px; letter-spacing:.16em; color:var(--console-brass); font-weight:700; }
+.console-toolbar .search { width:min(520px, 48%); }
+.console-frame { display:grid; grid-template-columns: 210px minmax(280px, 1fr) minmax(320px, .9fr); min-height:620px; border:1px solid var(--console-brass); background:var(--bg-2); box-shadow:inset 0 0 0 4px var(--bg), var(--shadow); }
+.console-rail, .console-list, .console-dossier { min-width:0; padding:24px 20px; }
+.console-rail, .console-list { border-right:1px solid var(--border-strong); }
+.console-rail h2, .console-section-head h2 { margin:0; font-size:22px; }
+.console-rail p { color:var(--muted); font-size:12px; margin:4px 0 22px; }
+.console-rail nav { display:grid; gap:4px; }
+.console-rail button, .console-row, .mechanic-rail button { font:inherit; color:var(--text-2); border:1px solid transparent; background:transparent; text-align:left; cursor:pointer; }
+.console-rail button { display:flex; align-items:center; gap:12px; padding:11px 10px; border-radius:2px; }
+.console-rail button.selected, .console-row.selected, .mechanic-rail button.selected { color:#fff; border-color:#7195c2; background:linear-gradient(90deg,#244b81,#182e50); }
+.console-rail > a { display:block; margin:28px 10px 0; color:var(--link); font-size:13px; }
+.console-section-head { padding:0 4px 16px; border-bottom:1px solid var(--border); }
+.console-section-head h2 { margin-top:5px; }
+.console-rows { max-height:535px; overflow:auto; padding-top:8px; }
+.console-row { width:100%; display:grid; grid-template-columns:20px minmax(0,1fr) 16px; gap:8px; align-items:center; padding:10px; border-bottom:1px solid var(--border); text-decoration:none; }
+.console-row strong { display:block; font-size:13px; font-weight:600; }
+.console-row small { display:block; color:inherit; opacity:.76; font-size:11px; margin-top:3px; }
+.console-dossier { padding:0; }
+.console-art { position:relative; height:230px; overflow:hidden; border-bottom:1px solid var(--console-brass); background:#101d30; }
+.console-art > svg { width:100%; height:100%; object-fit:cover; }
+.console-art-mark { position:absolute; inset:0; display:grid; place-items:center; font:100px Georgia,serif; color:#d6c59d; opacity:.45; text-shadow:0 0 28px #6e9ce5; }
+.console-dossier-body { padding:24px; }
+.console-dossier h2 { font-size:30px; line-height:1.15; margin:9px 0; }
+.console-dossier p { color:var(--text-2); }
+.console-facts { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; border-block:1px solid var(--border); padding:17px 0; margin:24px 0; }
+.console-facts small, .console-facts strong { display:block; }
+.console-facts small { color:var(--muted); font-size:10px; letter-spacing:.1em; margin-bottom:5px; }
+.console-open { display:flex; justify-content:space-between; background:#294e80; color:#fff; padding:13px 16px; border:1px solid #7797c1; margin-top:22px; font-weight:650; }
+.console-open:hover { color:white; background:#365f96; }
+.console-personal { display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px; }
+.console-personal h2 { font-size:22px; }
+.duty-console .duty-head { min-height:0; }
+.duty-console .duty-head-inner { padding-block:12px; }
+.duty-console .encounter-overview { margin:8px 0 14px; }
+.mechanic-console { display:grid; grid-template-columns:245px minmax(0,1fr); border:1px solid var(--console-brass); background:var(--bg-2); min-height:530px; }
+.mechanic-rail { border-right:1px solid var(--border-strong); padding:16px 10px; }
+.mechanic-rail-title { display:flex; justify-content:space-between; padding:6px 10px 14px; }
+.mechanic-rail button { display:flex; gap:12px; width:100%; padding:10px; border-bottom:1px solid var(--border); font-size:13px; }
+.mechanic-rail button span { color:var(--console-brass); font-size:11px; }
+.mechanic-workspace { min-width:0; padding:20px; }
+.mechanic-workspace-head { display:flex; justify-content:space-between; margin-bottom:14px; }
+.mechanic-workspace .mech { --diagram-size:350px; }
+.mechanic-pager { display:flex; justify-content:space-between; gap:10px; margin-top:14px; }
+.mechanic-pager button { background:var(--surface); border:1px solid var(--border-strong); color:var(--text); padding:8px 14px; cursor:pointer; }
+.mechanic-pager button:disabled { opacity:.4; cursor:default; }
+.mechanic-mobile-select { display:none; }
+.console-note { color:var(--text-2); font-size:13px; }
+@media (max-width:800px) {
+ .console-frame { grid-template-columns:1fr; min-height:0; }
+ .console-rail, .console-list { border-right:0; border-bottom:1px solid var(--border-strong); padding:16px; }
+ .console-rail nav { display:flex; flex-wrap:wrap; gap:5px; }
+ .console-rail button { white-space:nowrap; }
+ .console-rail p { margin-bottom:10px; }
+ .console-rail > a { margin:12px 0 0; }
+ .console-rows { max-height:240px; }
+ .console-art { height:130px; }
+ .console-dossier-body { padding:16px; }
+ .console-dossier h2 { font-size:24px; }
+ .console-facts { margin:12px 0; padding:10px 0; }
+ .console-open { margin-top:12px; }
+ .mechanic-console { display:block; min-height:0; }
+ .mechanic-rail { display:none; }
+ .mechanic-workspace { padding:12px; }
+ .mechanic-mobile-select { display:grid; gap:5px; margin-bottom:12px; }
+ .mechanic-mobile-select label { font-size:12px; color:var(--text-2); }
+ .mechanic-mobile-select select { width:100%; padding:9px; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); }
+ .mechanic-workspace .mech { --diagram-size:236px; }
+}
+@media (max-width:520px) {
+ .console-toolbar { align-items:stretch; flex-direction:column; gap:10px; }
+ .console-toolbar .search { width:100%; }
+ .console-personal { grid-template-columns:1fr; }
+}
+/* Series discovery and O1 severity cues remain scoped to the pilot. */
+.console-series-toggle { width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; background:var(--surface); color:var(--text); border:1px solid var(--border-strong); padding:12px 10px; cursor:pointer; text-align:left; font:inherit; font-weight:650; }
+.console-series-toggle small { color:var(--text-2); font-size:11px; white-space:nowrap; }
+.console-series { margin-bottom:6px; }
+.console-series .console-row { padding-left:20px; }
+.console-row-open { display:none; }
+.risk-legend { color:var(--text-2); font-size:11px; line-height:1.45; margin:0 10px 10px; }
+.mechanic-rail button:not(.critical-jump) { align-items:center; }
+.mechanic-rail button .mechanic-name-label { flex:1; color:inherit; font-size:13px; }
+.mechanic-rail button .risk-label { flex:none; color:var(--text); font-size:10px; text-transform:capitalize; border:1px solid currentColor; border-radius:3px; padding:2px 4px; }
+.mechanic-rail button .risk-lethal { color:var(--lethal); }
+.mechanic-rail button .risk-high { color:var(--high); }
+.mechanic-rail button .risk-moderate { color:var(--moderate); }
+.mechanic-rail button.selected .risk-label { color:#fff; }
+.critical-jump { color:var(--link); background:transparent; border:1px solid var(--border-strong); padding:7px 9px; margin:0 10px 10px; font-size:12px; cursor:pointer; }
+.mechanic-rail button.critical-jump { width:calc(100% - 20px); }
+@media (min-width: 801px) {
+ .app-main:has(.duty-console) { max-width:2400px; }
+ .mechanic-console { grid-template-columns:290px minmax(0,1fr); }
+ .mechanic-workspace .mech { --diagram-size:clamp(350px, 34vw, 700px); }
+ .mechanic-workspace .mech-layout { grid-template-columns:minmax(260px, 420px) minmax(0, 1fr); }
+ .mechanic-workspace .mech-diagram { width:min(100%, var(--diagram-size), 60vh); }
+}
+@media (max-width: 800px) {
+ .console-row-open { display:block; padding:10px 20px; color:var(--link); border:1px solid var(--border-strong); font-weight:650; }
+ .mechanic-mobile-select .risk-legend { margin:0; }
+ .mechanic-mobile-select .critical-jump { justify-self:start; margin:0; }
+}
+
+/* O1 desktop: keep the selected instruction and arena as one compact workspace. */
+@media (min-width: 801px) {
+  .duty-console .mechanic-console {
+    grid-template-columns: 290px minmax(0, 1fr);
+    max-width: 1120px;
+    margin-inline: auto;
+    min-height: 0;
+    align-items: start;
+  }
+  .duty-console .mechanic-workspace { padding: 14px 18px; }
+  .duty-console .mechanic-workspace-head { margin-bottom: 8px; }
+  .duty-console .console-note { margin: 0 0 8px; }
+  .duty-console .mechanic-workspace .mech {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+  .duty-console .mechanic-workspace .mech-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'head' 'action' 'diagram' 'roles' 'more';
+    grid-template-rows: auto;
+    gap: 8px;
+  }
+  .duty-console .mechanic-workspace .mech-diagram {
+    width: min(100%, clamp(220px, 34vh, 430px));
+    justify-self: center;
+  }
+  .duty-console .mechanic-pager { max-width: 680px; margin: 10px auto 0; }
+}
+@media (min-width: 801px) and (max-height: 800px) {
+  .app-main:has(.duty-console) { padding-top: 8px; }
+  .duty-console .duty-head-inner { padding-block: 5px; }
+  .duty-console .duty-head { margin-bottom: 6px; }
+  .duty-console .controls { margin-bottom: 4px; }
+  .duty-console .encounter-overview { margin: 2px 0 6px; }
+  .duty-console .mechanic-workspace { padding: 8px 14px; }
+  .duty-console .mechanic-workspace-head { margin-bottom: 4px; }
+  .duty-console .mechanic-workspace .mech { padding: 10px; }
+  .duty-console .mechanic-workspace .mech-layout { gap: 4px; }
+  .duty-console .mechanic-workspace .mech-diagram { width: min(100%, clamp(190px, 29vh, 230px)); }
+}
+
+/* Align O1's controls and encounter context with the outer console. */
+@media (min-width: 801px) {
+  .duty-console .controls,
+  .duty-console .encounter-head,
+  .duty-console .encounter-overview {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+  }
+  .duty-console .controls,
+  .duty-console .encounter-head { justify-content: center; }
+  .duty-console .enc-cov { margin-left: 0; }
+  .duty-console .encounter-overview { text-align: center; }
+}
+/* Shared phase context uses the existing guide data, including repeated entries. */
+.console-phases { max-width:680px; margin:18px auto 0; border-top:1px solid var(--border-strong); padding:12px 0; color:var(--text-2); }
+.console-phases summary { cursor:pointer; color:var(--text); font-family:Georgia,serif; font-size:17px; }
+.console-phases h3 { color:var(--text); font-size:15px; margin:14px 0 4px; }
+.console-phases p { margin:5px 0; font-size:13px; }
+.console-phases li { margin:5px 0; font-size:13px; }
+.console-phases button { color:var(--link); background:none; border:0; padding:2px 0; font:inherit; text-decoration:underline; cursor:pointer; }
+.mechanic-workspace:focus { outline:none; }

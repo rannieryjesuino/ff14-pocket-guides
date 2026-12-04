@@ -666,6 +666,8 @@ export const duties: Duty[] = [
   },
 
   { id: 'deltascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Alte Roite'], variants: [{ difficulty: 'normal', name: 'Deltascape V1.0', shortName: 'O1N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+  { id: 'deltascape-v2', type: 'normal-raid', expansion: 'sb', bosses: ['Catastrophe'], variants: [{ difficulty: 'normal', name: 'Deltascape V2.0', shortName: 'O2N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+  { id: 'deltascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ['Halicarnassus'], variants: [{ difficulty: 'normal', name: 'Deltascape V3.0', shortName: 'O3N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(

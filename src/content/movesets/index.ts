@@ -1,3 +1,5 @@
+import { deltascapeV2Moveset } from './deltascape-v2';
+import { deltascapeV3Moveset } from './deltascape-v3';
 import { deltascapeV1Moveset } from './deltascape-v1';
 import { seatOfSacrificeMoveset } from './seat-of-sacrifice';
 import { royalMenagerieMoveset } from './royal-menagerie';
@@ -58,6 +60,8 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  deltascapeV2Moveset,
+  deltascapeV3Moveset,
   deltascapeV1Moveset,
   seatOfSacrificeMoveset,
   alexander1Moveset,

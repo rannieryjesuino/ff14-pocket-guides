@@ -1,194 +1,57 @@
-import { duties, expansions, getDuty, getGuideMeta, getVariant, guideCoverage, guideIndex, hasGuide, roulettes, variantKey } from '../content';
-import { DutyArt, artFor } from '../ui/Art';
+import { useState } from 'react';
+import { duties, expansions, getDuty, getGuideMeta, getVariant, guideCoverage, hasGuide, roulettes, variantKey } from '../content';
 import type { DutyType } from '../content/types';
 import { t } from '../i18n';
 import { href } from '../router';
 import { useStore } from '../state/store';
-import { Meta, TypeBadge, coverageText, rouletteIcons, typeIcon } from '../ui/bits';
+import { DutyArt, artFor } from '../ui/Art';
+import { CoverageBadge, coverageText, typeIcon } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { SearchBox } from '../ui/Search';
 
-const TYPES: DutyType[] = ['dungeon', 'trial', 'normal-raid', 'alliance-raid', 'ultimate'];
+type Category = DutyType | 'roulette';
+const categories: { id: Category; label: string }[] = [
+  { id: 'roulette', label: 'Duty Roulette' }, { id: 'trial', label: 'Trials' },
+  { id: 'normal-raid', label: 'Normal Raids' }, { id: 'alliance-raid', label: 'Alliance Raids' },
+  { id: 'dungeon', label: 'Dungeons' }, { id: 'ultimate', label: 'Ultimate' },
+];
 
 export function Home() {
-  const recent = useStore((s) => s.recent);
+  const [category, setCategory] = useState<Category>('normal-raid');
+  const [selected, setSelected] = useState('deltascape-v1:normal');
+  const [openSeries, setOpenSeries] = useState<string[]>(['Omega · Deltascape']);
   const favorites = useStore((s) => s.favorites);
-  const lastBoss = useStore((s) => s.lastBoss);
-
-  const last = recent.map((r) => ({ r, duty: getDuty(r.dutyId) })).find((x) => x.duty);
-  const lastGuide = last?.duty ? getGuideMeta(last.duty.id, last.r.difficulty) : undefined;
-  const lastEnc = lastGuide?.encounters.find((e) => e.id === lastBoss[variantKey(last!.r.dutyId, last!.r.difficulty)]);
-
-  const featured = [...new Set(guideIndex.map((g) => g.dutyId))].map((id) => ({
-    duty: getDuty(id)!,
-    list: guideIndex.filter((g) => g.dutyId === id),
-  }));
-
-  return (
-    <div className="page home">
-      <section className="hero">
-        <div className="hero-bg" aria-hidden>
-          <DutyArt theme="type-ultimate" className="hero-art" />
-        </div>
-        <div className="hero-inner">
-          <h1 className="hero-title">
-            {t('home.heroA')} <span>{t('home.heroB')}</span>
-          </h1>
-          <p className="hero-sub">{t('app.tagline')}</p>
-          <SearchBox large />
-        </div>
+  const recent = useStore((s) => s.recent);
+  const rows = duties.flatMap((duty) => duty.variants.map((variant) => ({ duty, variant, key: variantKey(duty.id, variant.difficulty) })))
+    .filter(({ duty }) => duty.type === category)
+    .sort((a, b) => Number(b.key === 'deltascape-v1:normal') - Number(a.key === 'deltascape-v1:normal'));
+  const seriesName = (id: string) => id.startsWith('alexander-') ? 'Alexander' : id.startsWith('deltascape-') ? 'Omega · Deltascape' : id.startsWith('asphodelos-') ? 'Pandæmonium · Asphodelos' : undefined;
+  const groups = rows.reduce<{ name?: string; rows: typeof rows }[]>((all, item) => {
+    const name = seriesName(item.duty.id);
+    const existing = name && all.find((group) => group.name === name);
+    if (existing) existing.rows.push(item);
+    else all.push({ name, rows: [item] });
+    return all;
+  }, []);
+  const row = rows.find((r) => r.key === selected) ?? rows[0];
+  const meta = row && getGuideMeta(row.duty.id, row.variant.difficulty);
+  const coverage = guideCoverage(meta);
+  return <div className="console-home">
+    <div className="console-toolbar"><div><span className="console-kicker">THE ADVENTURER'S COMPANION</span><h1>Duty Console</h1></div><SearchBox /></div>
+    <div className="console-frame">
+      <aside className="console-rail"><h2>Duty finder</h2><p>Browse by category</p><nav aria-label="Duty categories">{categories.map((c) => <button key={c.id} className={category === c.id ? 'selected' : ''} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}><Icon name={c.id === 'roulette' ? 'roulette' : typeIcon(c.id)} size={17} />{c.label}</button>)}</nav><a href={href.catalog()}>View all duties →</a></aside>
+      <section className="console-list"><div className="console-section-head"><span>SELECT A DUTY</span><h2>{categories.find((c) => c.id === category)?.label}</h2></div>
+        {category === 'roulette' ? <div className="console-rows">{roulettes.map((r) => <a className="console-row" key={r.id} href={href.roulette(r.id)}><span>◇</span><strong>{r.name}</strong><span>→</span></a>)}</div> : <div className="console-rows">{groups.map((group) => {
+          const entries = group.rows.map((r) => <div key={r.key}><button className={`console-row${r.key === row?.key ? ' selected' : ''}`} aria-pressed={r.key === row?.key} onClick={() => setSelected(r.key)}><span>◇</span><span><strong>{r.variant.name}</strong><small>{expansions.find((e) => e.id === r.duty.expansion)?.name} · {t(`difficulty.${r.variant.difficulty}`)}</small></span><span>{hasGuide(r.duty.id, r.variant.difficulty) ? '›' : '—'}</span></button>{r.key === row?.key && <a className="console-row-open" href={href.duty(r.duty.id, r.variant.difficulty)}>{hasGuide(r.duty.id, r.variant.difficulty) ? 'Open guide' : 'View duty'} →</a>}</div>);
+          if (!group.name) return entries;
+          const name = group.name;
+          const open = openSeries.includes(name);
+          return <section className="console-series" key={name}><button className="console-series-toggle" aria-expanded={open} onClick={() => setOpenSeries((current) => open ? current.filter((item) => item !== name) : [...current, name])}><span>{open ? '▾' : '▸'} {name}</span><small>{group.rows.length} {group.rows.length === 1 ? 'duty' : 'duties'}</small></button>{open && entries}</section>;
+        })}</div>}
       </section>
-
-      {last?.duty && (
-        <a className="continue-card" href={href.duty(last.duty.id, last.r.difficulty, lastEnc?.id)}>
-          <span className="continue-label">
-            <Icon name="clock" size={15} />
-            {t('home.continue')}
-          </span>
-          <span className="continue-name">
-            {getVariant(last.duty, last.r.difficulty).name}
-          </span>
-          {lastEnc && <span className="continue-boss">{t('home.continueAt', { boss: lastEnc.name })}</span>}
-          <Icon name="next" size={18} />
-        </a>
-      )}
-
-      <section className="home-section">
-        <h2 className="section-title">
-          <Icon name="roulette" size={17} />
-          {t('home.roulettes')}
-        </h2>
-        <ul className="tile-grid">
-          {roulettes.map((r) => {
-            const members = duties.flatMap((d) => d.variants.filter((v) => v.roulettes.includes(r.id)).map((v) => ({ d, v })));
-            const withGuides = members.filter(({ d, v }) => hasGuide(d.id, v.difficulty)).length;
-            return (
-              <li key={r.id}>
-                <a className="tile" href={href.roulette(r.id)}>
-                  <span className="tile-icon">
-                    <Icon name={rouletteIcons[r.id]} size={20} />
-                  </span>
-                  <span className="tile-name">{r.name}</span>
-                  <span className="tile-sub">
-                    {members.length === 1 ? t('home.dutiesCount.one') : t('home.dutiesCount', { n: members.length })}
-                    {withGuides > 0 && <em> · {t('home.guidesCount', { n: withGuides })}</em>}
-                  </span>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <section className="home-section">
-        <h2 className="section-title">
-          <Icon name="book" size={17} />
-          {t('home.guides')}
-        </h2>
-        <ul className="guide-cards">
-          {featured.map(({ duty, list }) => {
-            const first = list[0]!;
-            const v0 = getVariant(duty, first.difficulty);
-            return (
-              <li key={duty.id} className="guide-card">
-                <a className="guide-card-art" href={href.duty(duty.id, v0.difficulty)} tabIndex={-1} aria-hidden>
-                  <DutyArt theme={artFor(duty.id, duty.type)} />
-                  <TypeBadge type={duty.type} />
-                </a>
-                <div className="guide-card-body">
-                  <a className="guide-card-name" href={href.duty(duty.id, v0.difficulty)}>
-                    {duty.variants[0]!.name.replace(/ \((Extreme|Savage|Ultimate)\)$/, '')}
-                  </a>
-                  <span className="guide-card-meta">
-                    <Meta items={[t('duty.level', { n: v0.level }), expansions.find((x) => x.id === duty.expansion)?.short ?? '', t('duty.players', { n: v0.partySize })]} />
-                  </span>
-                  <span className="guide-card-bosses">{first.encounters.map((e) => e.name).join(' · ')}</span>
-                  <span className="guide-card-variants">
-                    {list.map((g) => {
-                      const cov = guideCoverage(g);
-                      return (
-                        <a key={g.difficulty} className={`variant-pill cov-${cov.level}`} href={href.duty(duty.id, g.difficulty)} title={coverageText(cov)}>
-                          <span className="cov-pip" aria-hidden />
-                          {t(`difficulty.${g.difficulty}`)}
-                          <span className="sr-only"> — {t(`coverage.${cov.level}`)}</span>
-                        </a>
-                      );
-                    })}
-                  </span>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      <div className="home-columns">
-        <section className="home-section">
-          <h2 className="section-title">
-            <Icon name="star" size={17} />
-            {t('home.favorites')}
-          </h2>
-          {favorites.length === 0 ? (
-            <p className="muted">{t('home.noFavorites')}</p>
-          ) : (
-            <ul className="duty-list">
-              {favorites
-                .map((id) => getDuty(id))
-                .filter((d) => !!d)
-                .map((d) => (
-                  <DutyRow key={d.id} row={{ duty: d, variant: d.variants[0]!, key: variantKey(d.id, d.variants[0]!.difficulty) }} showUnlock={false} />
-                ))}
-            </ul>
-          )}
-        </section>
-
-        {recent.length > 0 && (
-          <section className="home-section">
-            <h2 className="section-title">
-              <Icon name="clock" size={17} />
-              {t('home.recent')}
-            </h2>
-            <ul className="duty-list">
-              {recent
-                .slice(0, 5)
-                .map((r) => ({ r, d: getDuty(r.dutyId) }))
-                .filter((x) => !!x.d)
-                .map(({ r, d }) => (
-                  <DutyRow
-                    key={variantKey(r.dutyId, r.difficulty)}
-                    row={{ duty: d!, variant: getVariant(d!, r.difficulty), key: variantKey(r.dutyId, r.difficulty) }}
-                    showUnlock={false}
-                  />
-                ))}
-            </ul>
-          </section>
-        )}
-      </div>
-
-      <section className="home-section">
-        <h2 className="section-title">
-          <Icon name="grid" size={17} />
-          {t('home.browse')}
-        </h2>
-        <ul className="chip-row">
-          {TYPES.map((type) => (
-            <li key={type}>
-              <a className="chip" href={href.catalog({ type })}>
-                <Icon name={typeIcon(type)} size={15} />
-                {t(`type.${type}.plural`)}
-                <span className="chip-count">{duties.filter((d) => d.type === type).length}</span>
-              </a>
-            </li>
-          ))}
-          <li>
-            <a className="chip chip-accent" href={href.catalog()}>
-              {t('home.allCatalog')}
-              <Icon name="next" size={14} />
-            </a>
-          </li>
-        </ul>
-      </section>
+      <section className="console-dossier" aria-label="Selected duty">{category === 'roulette' ? <><span className="console-kicker">DUTY ROULETTE</span><h2>Choose a roulette</h2><p>Select a roulette to browse its eligible duties.</p></> : row && <><div className="console-art"><DutyArt theme={artFor(row.duty.id, row.duty.type)} /><span className="console-art-mark" aria-hidden="true">✧</span></div><div className="console-dossier-body"><span className="console-kicker">DUTY DOSSIER · {t(`type.${row.duty.type}`)}</span><h2>{row.variant.name}</h2><p>{meta?.encounters.map((e) => e.name).join(' · ') || 'Duty information'}</p><div className="console-facts"><div><small>DIFFICULTY</small><strong>{t(`difficulty.${row.variant.difficulty}`)}</strong></div><div><small>PARTY</small><strong>{t('duty.players', { n: row.variant.partySize })}</strong></div><div><small>LEVEL</small><strong>{row.variant.level}</strong></div></div><p><CoverageBadge level={coverage.level} /> {meta && <small>{coverageText(coverage)}</small>}</p><a className="console-open" href={href.duty(row.duty.id, row.variant.difficulty)}>{meta ? 'Open guide' : 'View duty'} <span>→</span></a></div></>}</section>
     </div>
-  );
+    <div className="console-personal"><section><h2>Favorites</h2>{favorites.length ? <ul className="duty-list">{favorites.map((id) => getDuty(id)).filter((d) => !!d).map((d) => <DutyRow key={d.id} row={{ duty: d, variant: d.variants[0]!, key: variantKey(d.id, d.variants[0]!.difficulty) }} showUnlock={false} />)}</ul> : <p className="muted">{t('home.noFavorites')}</p>}</section><section><h2>Recent duties</h2>{recent.length ? <ul className="duty-list">{recent.slice(0, 5).map((r) => ({ r, d: getDuty(r.dutyId) })).filter((x) => !!x.d).map(({ r, d }) => <DutyRow key={variantKey(r.dutyId, r.difficulty)} row={{ duty: d!, variant: getVariant(d!, r.difficulty), key: variantKey(r.dutyId, r.difficulty) }} showUnlock={false} />)}</ul> : <p className="muted">Your recently visited duties will appear here.</p>}</section></div>
+  </div>;
 }
