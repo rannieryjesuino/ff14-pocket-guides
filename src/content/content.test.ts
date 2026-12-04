@@ -46,6 +46,8 @@ describe('content validation', () => {
         'chimera:normal',
         'dancing-plague:extreme',
         'dancing-plague:normal',
+        'crown-of-the-immaculate:normal',
+        'seat-of-sacrifice:normal',
         'dying-gasp:normal',
         'dun-scaith:normal',
         'howling-eye:hard',
