@@ -25,6 +25,9 @@ import diamondCover from '../assets/cloud-deck-normal.webp';
 import constructSevenCover from '../assets/ridorana-lighthouse-normal.webp';
 import alexanderPrimeCover from '../assets/alexander-12-normal.webp';
 import warriorOfLightCover from '../assets/seat-of-sacrifice-normal.webp';
+import leviathanCover from '../assets/whorleater-hard.webp';
+import ramuhCover from '../assets/striking-tree-hard.webp';
+import ravanaCover from '../assets/thok-ast-thok-hard.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -98,6 +101,9 @@ const dutyCovers = new Map<string, string>([
   ['ridorana-lighthouse:normal', constructSevenCover],
   ['alexander-12:normal', alexanderPrimeCover],
   ['seat-of-sacrifice:normal', warriorOfLightCover],
+  ['whorleater:hard', leviathanCover],
+  ['striking-tree:hard', ramuhCover],
+  ['thok-ast-thok:hard', ravanaCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

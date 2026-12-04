@@ -45,5 +45,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('alexander-12', 'savage')).toBeUndefined();
     expect(dutyCoverFor('seat-of-sacrifice', 'normal')).toBeTruthy();
     expect(dutyCoverFor('seat-of-sacrifice', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('whorleater', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('whorleater', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('striking-tree', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('striking-tree', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('thok-ast-thok', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('thok-ast-thok', 'extreme')).toBeUndefined();
   });
 });
