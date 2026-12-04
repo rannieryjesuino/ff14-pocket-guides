@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
   validation: {
-    status: 'pending-review', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
+    status: 'approved', reviewedBy: 'ValerIA', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
     notes: 'Story trial. Late ability order, green marker targeting and several action mappings remain uncertain.',
   },
   encounters: [{

@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 6 | 1 | 29 |
-| **Total** | **84** | **33** | **1** | **50** |
+| Trials | 36 | 6 | 0 | 30 |
+| **Total** | **84** | **33** | **0** | **51** |
 
 #### Alliance Raids (24 players)
 
@@ -173,7 +173,7 @@ All seven Heavensward roulette guides are approved following delegated review by
 | ---: | --- | --- | --- |
 | 63 | The Pool of Tribute | Susano | Done |
 | 67 | Emanation | Lakshmi | Done |
-| 70 | The Royal Menagerie | Shinryu | Pending review |
+| 70 | The Royal Menagerie | Shinryu | Done |
 | 70 | The Jade Stoa | Byakko | Done |
 | 70 | Castrum Fluminis | Tsukuyomi | Done |
 | 70 | The Great Hunt | Rathalos | Done |
@@ -184,6 +184,8 @@ All seven Heavensward roulette guides are approved following delegated review by
 The Pool of Tribute (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the unresolved actions and timing are recorded in the moveset inventory.
 
 Emanation (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; the five unresolved actions are recorded in the moveset inventory.
+
+The Royal Menagerie (Normal) is approved following delegated review by ValerIA. Summary and Detailed coverage remain partial; late attack attribution, the green marker, and data-only actions remain gaps in the moveset inventory.
 
 The Jade Stoa (Normal) is approved following ValerIA's independent moveset audit and delegated guide review. Summary and Detailed coverage are partial; Steel Claw, Aramitama Souls, and Answer on High remain recorded gaps in the moveset inventory.
 
