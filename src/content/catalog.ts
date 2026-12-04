@@ -147,6 +147,10 @@ export const duties: Duty[] = [
     variants: [{ difficulty, name, level, itemLevel, partySize: 8, patch, roulettes: ['trials'] }],
   })),
   {
+    id: 'royal-menagerie', type: 'trial', expansion: 'sb', bosses: ['Shinryu'],
+    variants: [{ difficulty: 'normal', name: 'The Royal Menagerie', level: 70, itemLevel: 280, partySize: 8, patch: '4.0', roulettes: ['trials'] }],
+  },
+  {
     id: 'pool-of-tribute', type: 'trial', expansion: 'sb', bosses: ['Susano'],
     variants: [{ difficulty: 'normal', name: 'The Pool of Tribute', level: 63, partySize: 8, patch: '4.0', roulettes: ['trials'] }],
   },
@@ -157,6 +161,68 @@ export const duties: Duty[] = [
     bosses: ['Lakshmi'],
     variants: [
       { difficulty: 'normal', name: 'Emanation', level: 67, partySize: 8, patch: '4.0', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'jade-stoa',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Byakko'],
+    variants: [
+      { difficulty: 'normal', name: 'The Jade Stoa', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'wreath-of-snakes',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Seiryu'],
+    variants: [
+      { difficulty: 'normal', name: 'The Wreath of Snakes', level: 70, partySize: 8, patch: '4.5', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'hells-kier',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Suzaku'],
+    variants: [
+      { difficulty: 'normal', name: "Hells' Kier", level: 70, partySize: 8, patch: '4.4', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'castrum-fluminis',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Tsukuyomi'],
+    variants: [
+      { difficulty: 'normal', name: 'Castrum Fluminis', level: 70, itemLevel: 335, partySize: 8, patch: '4.3', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'great-hunt',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Rathalos'],
+    variants: [
+      { difficulty: 'normal', name: 'The Great Hunt', level: 70, itemLevel: 320, partySize: 8, patch: '4.36', roulettes: ['trials'] },
+    ],
+  },
+  {
+    id: 'kugane-ohashi',
+    type: 'trial',
+    expansion: 'sb',
+    bosses: ['Yojimbo'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Kugane Ohashi',
+        level: 70,
+        itemLevel: 365,
+        partySize: 8,
+        patch: '4.56',
+        roulettes: ['trials'],
+      },
     ],
   },
   {
