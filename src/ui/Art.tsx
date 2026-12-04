@@ -19,6 +19,9 @@ import rubyCover from '../assets/cinder-drift-normal.webp';
 import suzakuCover from '../assets/hells-kier-normal.webp';
 import byakkoCover from '../assets/jade-stoa-normal.webp';
 import innocenceCover from '../assets/crown-of-the-immaculate-normal.webp';
+import rathalosCover from '../assets/great-hunt-normal.webp';
+import hadesCover from '../assets/dying-gasp-normal.webp';
+import diamondCover from '../assets/cloud-deck-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -86,6 +89,9 @@ const dutyCovers = new Map<string, string>([
   ['hells-kier:normal', suzakuCover],
   ['jade-stoa:normal', byakkoCover],
   ['crown-of-the-immaculate:normal', innocenceCover],
+  ['great-hunt:normal', rathalosCover],
+  ['dying-gasp:normal', hadesCover],
+  ['cloud-deck:normal', diamondCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

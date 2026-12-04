@@ -34,5 +34,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('jade-stoa', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('crown-of-the-immaculate', 'normal')).toBeTruthy();
     expect(dutyCoverFor('crown-of-the-immaculate', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('great-hunt', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('great-hunt', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('dying-gasp', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('dying-gasp', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('cloud-deck', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('cloud-deck', 'extreme')).toBeUndefined();
   });
 });
