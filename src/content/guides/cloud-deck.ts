@@ -43,7 +43,7 @@ const guide: Guide = {
   sources: cloudDeckMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: cloudDeckMoveset.researchedOn,

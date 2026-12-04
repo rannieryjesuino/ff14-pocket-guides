@@ -26,7 +26,7 @@ const guide: Guide = {
   sources: cinderDriftMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'ValerIA',
+    reviewedBy: 'Astri',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: cinderDriftMoveset.researchedOn,
