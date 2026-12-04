@@ -121,7 +121,21 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'kugane-ohashi', difficulty: 'normal',
     load: () => import('./guides/kugane-ohashi').then((m) => m.kuganeOhashi),
   },
+  { dutyId: 'seat-of-sacrifice', difficulty: 'normal', load: () => import('./guides/seat-of-sacrifice').then((m) => m.seatOfSacrifice) },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
+  {
+    dutyId: 'crown-of-the-immaculate',
+    difficulty: 'normal',
+    load: () => import('./guides/crown-of-the-immaculate').then((m) => m.crownOfTheImmaculate),
+  },
+  { dutyId: 'dying-gasp', difficulty: 'normal', load: () => import('./guides/dying-gasp').then((m) => m.dyingGasp) },
+  { dutyId: 'cinder-drift', difficulty: 'normal', load: () => import('./guides/cinder-drift').then((m) => m.cinderDrift) },
+  { dutyId: 'cloud-deck', difficulty: 'normal', load: () => import('./guides/cloud-deck').then((m) => m.cloudDeck) },
+  {
+    dutyId: 'castrum-marinum',
+    difficulty: 'normal',
+    load: () => import('./guides/castrum-marinum').then((m) => m.castrumMarinum),
+  },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

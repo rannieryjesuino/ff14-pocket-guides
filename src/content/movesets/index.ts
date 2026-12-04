@@ -1,3 +1,4 @@
+import { seatOfSacrificeMoveset } from './seat-of-sacrifice';
 import { royalMenagerieMoveset } from './royal-menagerie';
 import { poolOfTributeMoveset } from './pool-of-tribute';
 import { emanationMoveset } from './emanation';
@@ -7,6 +8,11 @@ import { hellsKierMoveset } from './hells-kier';
 import { castrumFluminisMoveset } from './castrum-fluminis';
 import { greatHuntMoveset } from './great-hunt';
 import { kuganeOhashiMoveset } from './kugane-ohashi';
+import { crownOfTheImmaculateMoveset } from './crown-of-the-immaculate';
+import { dyingGaspMoveset } from './dying-gasp';
+import { cinderDriftMoveset } from './cinder-drift';
+import { cloudDeckMoveset } from './cloud-deck';
+import { castrumMarinumMoveset } from './castrum-marinum';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -51,6 +57,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  seatOfSacrificeMoveset,
   alexander1Moveset,
   alexander2Moveset,
   alexander3Moveset,
@@ -99,6 +106,11 @@ export const movesets: Moveset[] = [
   castrumFluminisMoveset,
   greatHuntMoveset,
   kuganeOhashiMoveset,
+  crownOfTheImmaculateMoveset,
+  dyingGaspMoveset,
+  cinderDriftMoveset,
+  cloudDeckMoveset,
+  castrumMarinumMoveset,
 ];
 
 /**
