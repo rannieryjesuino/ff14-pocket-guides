@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 13 | 0 | 23 |
-| **Total** | **84** | **40** | **0** | **44** |
+| Trials | 36 | 12 | 1 | 23 |
+| **Total** | **84** | **39** | **1** | **44** |
 
 #### Alliance Raids (24 players)
 
@@ -173,7 +173,7 @@ All seven Heavensward roulette guides are approved following delegated review by
 | ---: | --- | --- | --- |
 | 63 | The Pool of Tribute | Susano | Done |
 | 67 | Emanation | Lakshmi | Done |
-| 70 | The Royal Menagerie | Shinryu | Not implemented |
+| 70 | The Royal Menagerie | Shinryu | Pending review |
 | 70 | The Jade Stoa | Byakko | Not implemented |
 | 70 | Castrum Fluminis | Tsukuyomi | Not implemented |
 | 70 | The Great Hunt | Rathalos | Not implemented |

@@ -52,6 +52,7 @@ describe('content validation', () => {
         'navel:hard',
         'orbonne-monastery:normal',
         'pool-of-tribute:normal',
+        'royal-menagerie:normal',
         'emanation:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
