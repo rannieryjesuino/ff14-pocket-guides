@@ -257,6 +257,23 @@ export const duties: Duty[] = [
     expansion: 'shb',
     variants: [{ difficulty: 'normal', name: 'The Dying Gasp', level: 80, partySize: 8, patch: '5.0', roulettes: ['trials'] }],
   },
+  {
+    id: 'cloud-deck',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['Diamond Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Cloud Deck',
+        level: 80,
+        itemLevel: 495,
+        partySize: 8,
+        patch: '5.5',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {

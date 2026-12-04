@@ -2198,6 +2198,46 @@ select,
   pointer-events: none;
 }
 
+/* The Cloud Deck: dual airship decks and Phase 2 single deck */
+.ov-cd-deck {
+  fill: color-mix(in srgb, var(--text) 6%, transparent);
+  stroke: var(--arena-rim);
+  stroke-width: 0.9;
+}
+.ov-cd-gap,
+.ov-cd-drop {
+  fill: color-mix(in srgb, var(--bg) 56%, transparent);
+}
+.ov-cd-destroyed {
+  fill: color-mix(in srgb, var(--bg) 70%, transparent);
+  stroke: var(--arena-hazard);
+  stroke-width: 1;
+  stroke-dasharray: 2.2 1.6;
+}
+.ov-cd-cliff {
+  stroke: var(--arena-hazard);
+  stroke-width: 0.85;
+  stroke-dasharray: 2 1.4;
+}
+.ov-cd-pad {
+  fill: color-mix(in srgb, var(--accent) 26%, transparent);
+  stroke: var(--accent);
+  stroke-width: 0.75;
+}
+.ov-cd-link {
+  stroke: var(--accent);
+  stroke-width: 0.55;
+  stroke-dasharray: 1.6 1.4;
+  opacity: 0.65;
+}
+.ov-cd-label {
+  font-size: 3px;
+  font-weight: 700;
+  fill: var(--muted);
+  font-family: var(--font);
+  pointer-events: none;
+}
+
 /* ───────────────────────── Detailed phases ───────────────────────── */
 .phase + .phase {
   margin-top: 22px;

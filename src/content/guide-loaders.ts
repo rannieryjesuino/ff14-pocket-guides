@@ -123,5 +123,6 @@ export const guideLoaders: readonly GuideLoader[] = [
   },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
+  { dutyId: 'cloud-deck', difficulty: 'normal', load: () => import('./guides/cloud-deck').then((m) => m.cloudDeck) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

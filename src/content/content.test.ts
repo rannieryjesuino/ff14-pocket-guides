@@ -44,6 +44,7 @@ describe('content validation', () => {
         'aurum-vale:normal',
         'bowl-of-embers:hard',
         'chimera:normal',
+        'cloud-deck:normal',
         'dancing-plague:extreme',
         'dancing-plague:normal',
         'dun-scaith:normal',
