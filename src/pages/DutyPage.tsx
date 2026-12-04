@@ -8,7 +8,7 @@ import { href, navigate } from '../router';
 import { pushRecent, setPref, update, useStore } from '../state/store';
 import { useAutoplay } from '../state/useAutoplay';
 import { CoverageBadge, DifficultyTag, Meta, RoleIcon, Segmented, TypeBadge } from '../ui/bits';
-import { DutyArt, artFor } from '../ui/Art';
+import { DutyArt, artFor, dutyCoverFor } from '../ui/Art';
 import { Icon } from '../ui/Icon';
 import { FavoriteButton, UnlockButton } from '../ui/Toggles';
 import { NotFound } from './NotFound';
@@ -71,12 +71,13 @@ function DutyView({
     };
   }, [duty.id, variant.difficulty, guideMeta, guide, attempt]);
 
+  const cover = dutyCoverFor(duty.id, variant.difficulty);
   const setDifficulty = (d: Difficulty) => navigate(href.duty(duty.id, d), { replace: true });
 
   return (
     <div className={`duty${guideMeta ? ' duty-console' : ''}`}>
       <header className="duty-head">
-        <DutyArt theme={artFor(duty.id, duty.type)} className="duty-head-art" />
+        {cover ? <img className="duty-head-art duty-head-cover" src={cover} alt="" width={1200} height={800} /> : <DutyArt theme={artFor(duty.id, duty.type)} className="duty-head-art" />}
         <div className="duty-head-inner">
           <div className="duty-title-row">
             <a className="back-btn" href={href.home()} aria-label={t('nav.back')} title={t('nav.back')}>

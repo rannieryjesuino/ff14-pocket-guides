@@ -4,7 +4,7 @@ import type { DutyType } from '../content/types';
 import { t } from '../i18n';
 import { href } from '../router';
 import { useStore } from '../state/store';
-import { DutyArt, artFor } from '../ui/Art';
+import { DutyArt, artFor, dutyCoverFor } from '../ui/Art';
 import { CoverageBadge, coverageText, typeIcon } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
@@ -37,6 +37,7 @@ export function Home() {
   const row = rows.find((r) => r.key === selected) ?? rows[0];
   const meta = row && getGuideMeta(row.duty.id, row.variant.difficulty);
   const coverage = guideCoverage(meta);
+  const cover = row && dutyCoverFor(row.duty.id, row.variant.difficulty);
   return <div className="console-home">
     <div className="console-toolbar"><div><span className="console-kicker">THE ADVENTURER'S COMPANION</span><h1>Duty Console</h1></div><SearchBox /></div>
     <div className="console-frame">
@@ -50,7 +51,7 @@ export function Home() {
           return <section className="console-series" key={name}><button className="console-series-toggle" aria-expanded={open} onClick={() => setOpenSeries((current) => open ? current.filter((item) => item !== name) : [...current, name])}><span>{open ? '▾' : '▸'} {name}</span><small>{group.rows.length} {group.rows.length === 1 ? 'duty' : 'duties'}</small></button>{open && entries}</section>;
         })}</div>}
       </section>
-      <section className="console-dossier" aria-label="Selected duty">{category === 'roulette' ? <><span className="console-kicker">DUTY ROULETTE</span><h2>Choose a roulette</h2><p>Select a roulette to browse its eligible duties.</p></> : row && <><div className="console-art"><DutyArt theme={artFor(row.duty.id, row.duty.type)} /><span className="console-art-mark" aria-hidden="true">✧</span></div><div className="console-dossier-body"><span className="console-kicker">DUTY DOSSIER · {t(`type.${row.duty.type}`)}</span><h2>{row.variant.name}</h2><p>{meta?.encounters.map((e) => e.name).join(' · ') || 'Duty information'}</p><div className="console-facts"><div><small>DIFFICULTY</small><strong>{t(`difficulty.${row.variant.difficulty}`)}</strong></div><div><small>PARTY</small><strong>{t('duty.players', { n: row.variant.partySize })}</strong></div><div><small>LEVEL</small><strong>{row.variant.level}</strong></div></div><p><CoverageBadge level={coverage.level} /> {meta && <small>{coverageText(coverage)}</small>}</p><a className="console-open" href={href.duty(row.duty.id, row.variant.difficulty)}>{meta ? 'Open guide' : 'View duty'} <span>→</span></a></div></>}</section>
+      <section className={`console-dossier${category === 'roulette' ? ' console-roulette-dossier' : ''}`} aria-label="Selected duty">{category === 'roulette' ? <div className="console-dossier-body"><span className="console-kicker">DUTY ROULETTE</span><h2>Choose a roulette</h2><p>Select a roulette to browse its eligible duties.</p></div> : row && <><div className="console-art">{cover ? <img className="console-dossier-cover" src={cover} alt="" width={1200} height={800} /> : <><DutyArt theme={artFor(row.duty.id, row.duty.type)} /><span className="console-art-mark" aria-hidden="true">✧</span></>}</div><div className="console-dossier-body"><span className="console-kicker">DUTY DOSSIER · {t(`type.${row.duty.type}`)}</span><h2>{row.variant.name}</h2><p>{meta?.encounters.map((e) => e.name).join(' · ') || 'Duty information'}</p><div className="console-facts"><div><small>DIFFICULTY</small><strong>{t(`difficulty.${row.variant.difficulty}`)}</strong></div><div><small>PARTY</small><strong>{t('duty.players', { n: row.variant.partySize })}</strong></div><div><small>LEVEL</small><strong>{row.variant.level}</strong></div></div><p><CoverageBadge level={coverage.level} /> {meta && <small>{coverageText(coverage)}</small>}</p><a className="console-open" href={href.duty(row.duty.id, row.variant.difficulty)}>{meta ? 'Open guide' : 'View duty'} <span>→</span></a></div></>}</section>
     </div>
     <div className="console-personal"><section><h2>Favorites</h2>{favorites.length ? <ul className="duty-list">{favorites.map((id) => getDuty(id)).filter((d) => !!d).map((d) => <DutyRow key={d.id} row={{ duty: d, variant: d.variants[0]!, key: variantKey(d.id, d.variants[0]!.difficulty) }} showUnlock={false} />)}</ul> : <p className="muted">{t('home.noFavorites')}</p>}</section><section><h2>Recent duties</h2>{recent.length ? <ul className="duty-list">{recent.slice(0, 5).map((r) => ({ r, d: getDuty(r.dutyId) })).filter((x) => !!x.d).map(({ r, d }) => <DutyRow key={variantKey(r.dutyId, r.difficulty)} row={{ duty: d!, variant: getVariant(d!, r.difficulty), key: variantKey(r.dutyId, r.difficulty) }} showUnlock={false} />)}</ul> : <p className="muted">Your recently visited duties will appear here.</p>}</section></div>
   </div>;

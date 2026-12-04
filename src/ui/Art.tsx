@@ -1,5 +1,6 @@
 import { useId } from 'react';
-import type { DutyType } from '../content/types';
+import type { Difficulty, DutyType } from '../content/types';
+import catastropheCover from '../assets/deltascape-v2-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -47,6 +48,11 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
     uwu: 'uwu',
   };
   return known[dutyId] ?? `type-${type}`;
+}
+
+/** Only art explicitly assigned to the exact difficulty replaces default artwork. */
+export function dutyCoverFor(dutyId: string, difficulty: Difficulty): string | undefined {
+  return dutyId === 'deltascape-v2' && difficulty === 'normal' ? catastropheCover : undefined;
 }
 
 interface Palette {
