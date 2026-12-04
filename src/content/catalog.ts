@@ -257,6 +257,23 @@ export const duties: Duty[] = [
     expansion: 'shb',
     variants: [{ difficulty: 'normal', name: 'The Dying Gasp', level: 80, partySize: 8, patch: '5.0', roulettes: ['trials'] }],
   },
+  {
+    id: 'cinder-drift',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['Ruby Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Cinder Drift',
+        level: 80,
+        itemLevel: 455,
+        partySize: 8,
+        patch: '5.2',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {

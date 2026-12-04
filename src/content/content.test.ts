@@ -60,6 +60,7 @@ describe('content validation', () => {
         'castrum-fluminis:normal',
         'great-hunt:normal',
         'kugane-ohashi:normal',
+        'cinder-drift:normal',
         'ridorana-lighthouse:normal',
         'royal-city-of-rabanastre:normal',
         'syrcus-tower:normal',
