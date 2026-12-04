@@ -257,6 +257,23 @@ export const duties: Duty[] = [
     expansion: 'shb',
     variants: [{ difficulty: 'normal', name: 'The Dying Gasp', level: 80, partySize: 8, patch: '5.0', roulettes: ['trials'] }],
   },
+  {
+    id: 'castrum-marinum',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['The Emerald Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Castrum Marinum',
+        level: 80,
+        itemLevel: 485,
+        partySize: 8,
+        patch: '5.4',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {
