@@ -7,6 +7,7 @@ This repository is FF14 Pocket Guides, an unofficial FFXIV visual companion. The
 - [README](README.md)
 - [Product specification](docs/product-spec.md)
 - [UX guidelines](docs/ux-guidelines.md)
+- [Art direction and generation](docs/art-direction.md) (when working on decorative artwork)
 - [Architecture](docs/architecture.md)
 - [Content guidelines](docs/content-guidelines.md)
 - [Roadmap](docs/roadmap.md)
