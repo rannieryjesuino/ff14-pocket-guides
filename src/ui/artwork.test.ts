@@ -57,5 +57,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('singularity-reactor', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('final-steps-of-faith', 'normal')).toBeTruthy();
     expect(dutyCoverFor('final-steps-of-faith', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('howling-eye', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('howling-eye', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('navel', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('navel', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('containment-bay-s1t7', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('containment-bay-s1t7', 'extreme')).toBeUndefined();
   });
 });
