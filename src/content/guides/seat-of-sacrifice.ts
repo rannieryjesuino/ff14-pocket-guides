@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
+  validation: { status: 'approved', reviewedBy: 'ValerIA', aiAssisted: true, researchedOn: inventory.researchedOn, patchVerified: null,
     notes: 'Story trial. Timing and late-phase ordering remain partial and require in-game verification.' },
   encounters: [{
     id: 'warrior-of-light', name: 'Warrior of Light', coverage: { summary: 'partial', detailed: 'partial' },
