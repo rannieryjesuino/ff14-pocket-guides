@@ -106,7 +106,70 @@ function OzmaArena({ params }: OverlayProps) {
   );
 }
 
+/**
+ * The Cloud Deck (Diamond Weapon): two airship decks (West & East) separated
+ * by an open-air gap with four teleporter pads, or a single intact deck in
+ * Phase 2 / after Airship's Bane destroys one ship.
+ *
+ * params.mode?: 'dual' | 'single' (default 'dual')
+ * params.destroyedSide?: 'west' | 'east'
+ * params.destroyedAt?: number (step index when the targeted deck is destroyed)
+ */
+function CloudDeckArena({ step, params }: OverlayProps) {
+  const mode = (params.mode ?? 'dual') as 'dual' | 'single';
+  const destroyedSide = params.destroyedSide as 'west' | 'east' | undefined;
+  const destroyedAt = params.destroyedAt as number | undefined;
+  const isDestroyed = destroyedSide !== undefined && destroyedAt !== undefined && step >= destroyedAt;
+
+  if (mode === 'single') {
+    return (
+      <g className="ov-cloud-deck">
+        <rect className="ov-cd-drop" x={-50} y={-50} width={16} height={100} />
+        <rect className="ov-cd-drop" x={34} y={-50} width={16} height={100} />
+        <rect className="ov-cd-deck" x={-34} y={-44} width={68} height={88} rx={1.5} />
+        <line className="ov-cd-cliff" x1={-34} y1={-44} x2={-34} y2={44} />
+        <line className="ov-cd-cliff" x1={34} y1={-44} x2={34} y2={44} />
+      </g>
+    );
+  }
+
+  const westGone = isDestroyed && destroyedSide === 'west';
+  const eastGone = isDestroyed && destroyedSide === 'east';
+  const pads: [number, number][] = [
+    [-17, -18],
+    [-17, 18],
+    [17, -18],
+    [17, 18],
+  ];
+
+  return (
+    <g className="ov-cloud-deck">
+      <rect className="ov-cd-gap" x={-14} y={-50} width={28} height={100} />
+      <rect className={westGone ? 'ov-cd-destroyed' : 'ov-cd-deck'} x={-46} y={-42} width={32} height={84} rx={1.5} />
+      <rect className={eastGone ? 'ov-cd-destroyed' : 'ov-cd-deck'} x={14} y={-42} width={32} height={84} rx={1.5} />
+      <line className="ov-cd-cliff" x1={-14} y1={-42} x2={-14} y2={42} />
+      <line className="ov-cd-cliff" x1={14} y1={-42} x2={14} y2={42} />
+      {!isDestroyed && (
+        <g>
+          <line className="ov-cd-link" x1={-14.5} y1={-18} x2={14.5} y2={-18} />
+          <line className="ov-cd-link" x1={-14.5} y1={18} x2={14.5} y2={18} />
+          {pads.map(([cx, cy]) => (
+            <circle key={`${cx},${cy}`} className="ov-cd-pad" cx={cx} cy={cy} r={2.5} />
+          ))}
+        </g>
+      )}
+      <text className="ov-cd-label" x={-30} y={-44.5} textAnchor="middle">
+        W
+      </text>
+      <text className="ov-cd-label" x={30} y={-44.5} textAnchor="middle">
+        E
+      </text>
+    </g>
+  );
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
   'p1s-intemperance': IntemperanceCrystals,
   'ozma-arena': OzmaArena,
+  'cloud-deck-platforms': CloudDeckArena,
 };

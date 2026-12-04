@@ -226,6 +226,10 @@ export const duties: Duty[] = [
     ],
   },
   {
+    id: 'seat-of-sacrifice', type: 'trial', expansion: 'shb', bosses: ['Warrior of Light'],
+    variants: [{ difficulty: 'normal', name: 'The Seat of Sacrifice', level: 80, itemLevel: 465, partySize: 8, patch: '5.3', roulettes: ['trials'] }],
+  },
+  {
     id: 'dancing-plague',
     type: 'trial',
     expansion: 'shb',
@@ -256,6 +260,40 @@ export const duties: Duty[] = [
     type: 'trial',
     expansion: 'shb',
     variants: [{ difficulty: 'normal', name: 'The Dying Gasp', level: 80, partySize: 8, patch: '5.0', roulettes: ['trials'] }],
+  },
+  {
+    id: 'cinder-drift',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['Ruby Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Cinder Drift',
+        level: 80,
+        itemLevel: 455,
+        partySize: 8,
+        patch: '5.2',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
+    id: 'cloud-deck',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['Diamond Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Cloud Deck',
+        level: 80,
+        itemLevel: 495,
+        partySize: 8,
+        patch: '5.5',
+        roulettes: ['trials'],
+      },
+    ],
   },
   {
     id: 'castrum-marinum',
