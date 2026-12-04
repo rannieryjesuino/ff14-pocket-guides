@@ -28,6 +28,9 @@ import warriorOfLightCover from '../assets/seat-of-sacrifice-normal.webp';
 import leviathanCover from '../assets/whorleater-hard.webp';
 import ramuhCover from '../assets/striking-tree-hard.webp';
 import ravanaCover from '../assets/thok-ast-thok-hard.webp';
+import bismarckCover from '../assets/limitless-blue-hard.webp';
+import thordanCover from '../assets/singularity-reactor-normal.webp';
+import nidhoggCover from '../assets/final-steps-of-faith-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -104,6 +107,9 @@ const dutyCovers = new Map<string, string>([
   ['whorleater:hard', leviathanCover],
   ['striking-tree:hard', ramuhCover],
   ['thok-ast-thok:hard', ravanaCover],
+  ['limitless-blue:hard', bismarckCover],
+  ['singularity-reactor:normal', thordanCover],
+  ['final-steps-of-faith:normal', nidhoggCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
