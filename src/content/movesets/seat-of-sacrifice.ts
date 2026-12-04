@@ -1,0 +1,62 @@
+import type { Moveset } from '../moveset';
+
+const researchedOn = '2026-12-04';
+const wiki = 'https://ffxiv.consolegameswiki.com/wiki/The_Seat_of_Sacrifice';
+const thonky = 'https://www.thonky.com/final-fantasy-xiv/duties/the-seat-of-sacrifice';
+
+export const seatOfSacrificeMoveset: Moveset = {
+  dutyId: 'seat-of-sacrifice',
+  difficulty: 'normal',
+  researchedOn,
+  sources: [
+    { title: 'FFXIV Online Wiki — The Seat of Sacrifice story trial', url: wiki, accessed: researchedOn, supports: 'Normal phase abilities, Specters, transition, checkpoint and Limit Break.' },
+    { title: 'Thonky — The Seat of Sacrifice', url: thonky, accessed: researchedOn, supports: 'Level 80 Normal tells, mechanics and responses.' },
+  ],
+  sourceGap: 'Documentary research only. No combat log or game verification. Exact late-phase order, timing and the mapping of some Specter action names to tells need independent audit. Absolute Holy proximity targeting and Twincast soak counts warrant cross-checking. No hard enrage established.',
+  encounters: [{
+    encounterId: 'warrior-of-light',
+    entries: [
+      { kind: 'cast', name: 'Hallowed Ground', effect: 'The boss can become invulnerable in response to a damage-dealer Limit Break. The wiki describes using it during another boss cast as a way to avoid the response.', sources: [wiki] },
+      { kind: 'cast', name: 'Terror Unleashed', effect: 'Reduces the party to 1 HP and applies a lethal healing check. Healers must restore affected players to full HP before the status expires.', sources: [wiki, thonky], lethal: true },
+      { kind: 'debuff', name: 'True Walking Dead', effect: 'Players who are not healed to full HP before the timer ends die. The sources differ on the displayed status name.', sources: [wiki, thonky], lethal: true },
+      { kind: 'cast', name: 'Solemn Confiteor', effect: 'Ground circles target players. Leave the marked areas.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Coruscant Saber', effect: 'Dodge either the boss-centered circle or the ring. The wiki identifies rings around the sword as the ring tell.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Absolute Fire III', effect: 'The pause marker signals Pyretic. Stop movement and actions until the status expires.', sources: [wiki, thonky] },
+      { kind: 'debuff', name: 'Pyretic', effect: 'Movement or actions during the status are punished. Stop auto-attacks as well.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Absolute Blizzard III', effect: 'The play marker signals that players must move as the effect resolves to avoid being frozen.', sources: [wiki, thonky] },
+      { kind: 'debuff', name: 'Deep Freeze', effect: 'Failure to move for Blizzard freezes the affected player temporarily.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Imbued Absolute Fire III / Imbued Absolute Blizzard III', effect: 'The boss stores an elemental effect for the next imbued sword attack. Watch the elemental tell.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Imbued Coruscant', effect: 'Resolve the circle or ring while simultaneously obeying the stored fire or ice movement rule.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Sword of Light', effect: 'A sword traces a dangerous triangle. Later two swords trace two triangles. Move outside their interiors.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Summon Wyrm / Dive Bomb', effect: 'An untargetable Bahamut appears at an edge and attacks the half it faces. Find the side away from it while dodging other telegraphs.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Summoned Bahamut', effect: 'The summoned wyrm performs the half-arena dive and later overlaps other hazards.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'The Bitter End', effect: 'Heavy attack on the main enmity target. Mitigate and heal the tank.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Elddragon Dive', effect: 'Heavy party-wide damage. Prepare mitigation and healing.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Ascendance / Fetters', effect: 'The party is bound before being sent into the rift.', sources: [wiki, thonky] },
+      { kind: 'transition', name: 'Absolute Teleport / Aetherial Rift', effect: 'The party is transported to the rift and must complete an Active Time Maneuver, including players already down.', sources: [wiki, thonky], lethal: true },
+      { kind: 'enrage', name: 'Will of Defiance Active Time Maneuver', effect: 'Each player repeatedly presses inputs to keep their gauge above zero until the timer ends. A single failure wipes the party.', sources: [wiki, thonky], lethal: true },
+      { kind: 'transition', name: 'Return and Limit Break gauge', effect: 'The party returns to the arena with three Limit Break bars before the boss prepares its ultimate.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Ultimate Crossover', effect: 'A tank must use the level 3 tank Limit Break at the indicated time to protect the party from the boss ultimate.', sources: [wiki, thonky], lethal: true },
+      { kind: 'transition', name: 'Second phase checkpoint', effect: 'After surviving the ultimate, the encounter proceeds into phase two. A subsequent wipe can restart there. The wiki also specifies that the boss must be hit to establish the checkpoint.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Spectral White Mage / Spectral Black Mage', effect: 'Untargetable spectral casters prepare Twincast meteor circles.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Twincast', effect: 'Soak each meteor circle with the number indicated by its markers. The wiki specifies two players per circle.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Spectral Dark Knight', effect: 'The spectral knight creates growing circles during Summon Wyrm.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Brimstone Earth', effect: 'Avoid expanding circles while also avoiding the summoned wyrm.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Spectral Bard', effect: 'The spectral bard prepares a proximity attack during the party stack sequence.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Deluge of Death', effect: 'A targeted proximity marker requires its target to separate from the stack and other players.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Absolute Holy', effect: 'The marked player stacks with allies while the proximity target keeps away.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'To the Limit', effect: 'The boss charges Limit Break bars. The number charged identifies the next attack.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Radiant Braver', effect: 'One bar signals marked players to spread for directional cones. Others avoid their directions.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Radiant Desperado', effect: 'Two bars produce separate healer line stacks. Divide the party between the lines and avoid taking both hits.', sources: [wiki, thonky] },
+      { kind: 'debuff', name: 'Physical Vulnerability Up', effect: 'The first line stack increases susceptibility to the next. Avoid both line hits.', sources: [wiki] },
+      { kind: 'cast', name: 'Radiant Meteor', effect: 'Three bars signal large player-targeted circles. Separate the marked players.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Spectral Ninja', effect: 'The spectral ninja combines a knockback with a stack.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Suiton: San', effect: 'Approach the source of the water knockback to stay clear of danger, or use a supported knockback immunity.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Katon: San', effect: 'Share the marked stack while resolving the knockback.', sources: [wiki] },
+      { kind: 'add', name: 'Spectral Summoner / Spectral Egi', effect: 'Four summoned Egis tether to players. Aim their attacks away from the party.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Flare Breath', effect: 'The tethered Egis fire wide cones in their tether directions.', sources: [wiki, thonky] },
+      { kind: 'add', name: 'Spectral Warrior', effect: 'The spectral warrior appears for alternating cone attacks.', sources: [wiki, thonky] },
+      { kind: 'cast', name: 'Perfect Decimation', effect: 'Avoid the first set of cones, then move into the area just hit to avoid the second set.', sources: [wiki, thonky] },
+    ],
+  }],
+};
