@@ -665,6 +665,8 @@ export const duties: Duty[] = [
     ],
   },
 
+  { id: 'deltascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Alte Roite'], variants: [{ difficulty: 'normal', name: 'Deltascape V1.0', shortName: 'O1N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [

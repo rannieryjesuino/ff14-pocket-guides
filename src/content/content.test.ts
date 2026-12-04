@@ -47,6 +47,7 @@ describe('content validation', () => {
         'cloud-deck:normal',
         'dancing-plague:extreme',
         'dancing-plague:normal',
+        'deltascape-v1:normal',
         'crown-of-the-immaculate:normal',
         'seat-of-sacrifice:normal',
         'dying-gasp:normal',
