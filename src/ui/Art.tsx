@@ -10,6 +10,9 @@ import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
 import shivaCover from '../assets/akh-afah-amphitheatre-hard.webp';
 import emeraldCover from '../assets/castrum-marinum-normal.webp';
+import voidArkCover from '../assets/void-ark-normal.webp';
+import ozmaCover from '../assets/weeping-city-normal.webp';
+import shinryuCover from '../assets/royal-menagerie-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -68,6 +71,9 @@ const dutyCovers = new Map<string, string>([
   ['royal-city-of-rabanastre:normal', rabanastreCover],
   ['akh-afah-amphitheatre:hard', shivaCover],
   ['castrum-marinum:normal', emeraldCover],
+  ['void-ark:normal', voidArkCover],
+  ['weeping-city:normal', ozmaCover],
+  ['royal-menagerie:normal', shinryuCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

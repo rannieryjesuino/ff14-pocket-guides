@@ -19,5 +19,9 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('akh-afah-amphitheatre', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('castrum-marinum', 'normal')).toBeTruthy();
     expect(dutyCoverFor('castrum-marinum', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('void-ark', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('weeping-city', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('royal-menagerie', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('royal-menagerie', 'extreme')).toBeUndefined();
   });
 });
