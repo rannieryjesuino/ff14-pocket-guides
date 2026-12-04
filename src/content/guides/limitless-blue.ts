@@ -12,7 +12,7 @@ const guide: Guide = {
   difficulty: 'hard',
   sources: limitlessBlueMoveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: limitlessBlueMoveset.researchedOn,
     notes: "The Hard-mode shield, boarding, add and weather checks are documented. Several separately named wind, bubble and weather actions need further confirmation.",
   },

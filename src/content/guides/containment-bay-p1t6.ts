@@ -16,7 +16,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: containmentBayP1T6Moveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: containmentBayP1T6Moveset.researchedOn,
     notes: "The Normal add check and tilt phase are documented, including the repeated Cintamani. Gnostic Spear remains confirmed by name only.",
   },

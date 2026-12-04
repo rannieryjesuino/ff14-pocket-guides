@@ -18,7 +18,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: singularityReactorMoveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: singularityReactorMoveset.researchedOn,
     notes: "The roulette phases and Knight intermission are documented. Some overlapping cast aliases lack Normal-mode confirmation. Unreal-only log records were excluded.",
   },

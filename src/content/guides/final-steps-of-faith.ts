@@ -13,7 +13,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: finalStepsOfFaithMoveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: finalStepsOfFaithMoveset.researchedOn,
     notes: "Four phases of the roulette encounter are documented. Touchdown and Volley Fire remain unverified as separate player-facing actions.",
   },

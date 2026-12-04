@@ -20,7 +20,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: containmentBayZ1T9Moveset.sources,
   validation: {
-    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'ValerIA',
+    status: 'approved', aiAssisted: true, patchVerified: null, reviewedBy: 'Astri',
     researchedOn: containmentBayZ1T9Moveset.researchedOn,
     notes: "The Normal collapse, add waves and elemental soaks are documented. Some named actions still need corroboration. Meteor positions in the diagram are illustrative.",
   },
