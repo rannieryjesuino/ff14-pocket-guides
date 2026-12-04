@@ -1,3 +1,4 @@
+import { seatOfSacrificeMoveset } from './seat-of-sacrifice';
 import { royalMenagerieMoveset } from './royal-menagerie';
 import { poolOfTributeMoveset } from './pool-of-tribute';
 import { emanationMoveset } from './emanation';
@@ -52,6 +53,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  seatOfSacrificeMoveset,
   alexander1Moveset,
   alexander2Moveset,
   alexander3Moveset,
