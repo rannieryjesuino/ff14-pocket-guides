@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 2 | 0 | 34 |
-| **Total** | **84** | **29** | **0** | **55** |
+| Trials | 36 | 1 | 0 | 35 |
+| **Total** | **84** | **28** | **0** | **56** |
 
 #### Alliance Raids (24 players)
 
@@ -209,13 +209,15 @@ Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit
 | 80 | Cinder Drift | Ruby Weapon | Done |
 | 80 | The Seat of Sacrifice | Warrior of Light | Done |
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
-| 80 | The Cloud Deck | Diamond Weapon | Not implemented |
+| 80 | The Cloud Deck | Diamond Weapon | Done |
 
 The Crown of the Immaculate (Normal) is approved following independent delegated review. Summary and Detailed coverage stay partial; unconfirmed late cast mappings are recorded in the moveset inventory.
 
 The Dying Gasp (Normal) is approved following independent delegated review. Summary and Detailed coverage remain partial, with exact timings and unidentified add casts recorded as gaps.
 
 Cinder Drift (Normal) is approved following independent delegated review. Summary and Detailed coverage stay partial; uncertain cast mappings remain recorded in the moveset inventory.
+
+The Cloud Deck (Normal) is approved following independent delegated review. Summary and Detailed coverage remain partial; precise pad lockout timing and late attack variants are recorded as gaps.
 
 The Seat of Sacrifice (Normal) is approved following independent delegated review. Summary and Detailed coverage remain partial, with phase transitions and some action mappings still open in the moveset inventory.
 

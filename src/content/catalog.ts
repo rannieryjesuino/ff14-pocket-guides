@@ -278,6 +278,23 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'cloud-deck',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['Diamond Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Cloud Deck',
+        level: 80,
+        itemLevel: 495,
+        partySize: 8,
+        patch: '5.5',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {
