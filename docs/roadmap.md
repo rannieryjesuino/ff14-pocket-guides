@@ -64,8 +64,8 @@ Snapshot: 2026-12-03.
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 6 | 0 | 30 |
-| **Total** | **84** | **33** | **0** | **51** |
+| Trials | 36 | 5 | 1 | 30 |
+| **Total** | **84** | **32** | **1** | **51** |
 
 #### Alliance Raids (24 players)
 
@@ -207,7 +207,7 @@ Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit
 | 79 | The Crown of the Immaculate | Innocence | Not implemented |
 | 80 | The Dying Gasp | Hades | Not implemented |
 | 80 | Cinder Drift | Ruby Weapon | Not implemented |
-| 80 | The Seat of Sacrifice | Warrior of Light | Not implemented |
+| 80 | The Seat of Sacrifice | Warrior of Light | Pending review |
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
 | 80 | The Cloud Deck | Diamond Weapon | Not implemented |
 
