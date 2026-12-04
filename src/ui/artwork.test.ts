@@ -40,5 +40,10 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('dying-gasp', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('cloud-deck', 'normal')).toBeTruthy();
     expect(dutyCoverFor('cloud-deck', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('ridorana-lighthouse', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-12', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-12', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('seat-of-sacrifice', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('seat-of-sacrifice', 'extreme')).toBeUndefined();
   });
 });

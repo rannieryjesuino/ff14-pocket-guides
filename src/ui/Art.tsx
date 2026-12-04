@@ -22,6 +22,9 @@ import innocenceCover from '../assets/crown-of-the-immaculate-normal.webp';
 import rathalosCover from '../assets/great-hunt-normal.webp';
 import hadesCover from '../assets/dying-gasp-normal.webp';
 import diamondCover from '../assets/cloud-deck-normal.webp';
+import constructSevenCover from '../assets/ridorana-lighthouse-normal.webp';
+import alexanderPrimeCover from '../assets/alexander-12-normal.webp';
+import warriorOfLightCover from '../assets/seat-of-sacrifice-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -92,6 +95,9 @@ const dutyCovers = new Map<string, string>([
   ['great-hunt:normal', rathalosCover],
   ['dying-gasp:normal', hadesCover],
   ['cloud-deck:normal', diamondCover],
+  ['ridorana-lighthouse:normal', constructSevenCover],
+  ['alexander-12:normal', alexanderPrimeCover],
+  ['seat-of-sacrifice:normal', warriorOfLightCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
