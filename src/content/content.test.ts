@@ -62,6 +62,7 @@ describe('content validation', () => {
         'wreath-of-snakes:normal',
         'hells-kier:normal',
         'castrum-fluminis:normal',
+        'castrum-marinum:normal',
         'great-hunt:normal',
         'kugane-ohashi:normal',
         'cinder-drift:normal',

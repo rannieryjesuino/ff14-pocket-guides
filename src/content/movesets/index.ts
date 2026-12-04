@@ -12,6 +12,7 @@ import { crownOfTheImmaculateMoveset } from './crown-of-the-immaculate';
 import { dyingGaspMoveset } from './dying-gasp';
 import { cinderDriftMoveset } from './cinder-drift';
 import { cloudDeckMoveset } from './cloud-deck';
+import { castrumMarinumMoveset } from './castrum-marinum';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -109,6 +110,7 @@ export const movesets: Moveset[] = [
   dyingGaspMoveset,
   cinderDriftMoveset,
   cloudDeckMoveset,
+  castrumMarinumMoveset,
 ];
 
 /**

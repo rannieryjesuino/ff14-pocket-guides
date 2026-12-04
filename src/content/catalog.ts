@@ -295,6 +295,23 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'castrum-marinum',
+    type: 'trial',
+    expansion: 'shb',
+    bosses: ['The Emerald Weapon'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Castrum Marinum',
+        level: 80,
+        itemLevel: 485,
+        partySize: 8,
+        patch: '5.4',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {

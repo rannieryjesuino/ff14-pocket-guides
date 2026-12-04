@@ -132,5 +132,10 @@ export const guideLoaders: readonly GuideLoader[] = [
   { dutyId: 'dying-gasp', difficulty: 'normal', load: () => import('./guides/dying-gasp').then((m) => m.dyingGasp) },
   { dutyId: 'cinder-drift', difficulty: 'normal', load: () => import('./guides/cinder-drift').then((m) => m.cinderDrift) },
   { dutyId: 'cloud-deck', difficulty: 'normal', load: () => import('./guides/cloud-deck').then((m) => m.cloudDeck) },
+  {
+    dutyId: 'castrum-marinum',
+    difficulty: 'normal',
+    load: () => import('./guides/castrum-marinum').then((m) => m.castrumMarinum),
+  },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];
