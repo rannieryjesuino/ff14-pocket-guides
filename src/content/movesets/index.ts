@@ -8,6 +8,7 @@ import { hellsKierMoveset } from './hells-kier';
 import { castrumFluminisMoveset } from './castrum-fluminis';
 import { greatHuntMoveset } from './great-hunt';
 import { kuganeOhashiMoveset } from './kugane-ohashi';
+import { crownOfTheImmaculateMoveset } from './crown-of-the-immaculate';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -101,6 +102,7 @@ export const movesets: Moveset[] = [
   castrumFluminisMoveset,
   greatHuntMoveset,
   kuganeOhashiMoveset,
+  crownOfTheImmaculateMoveset,
 ];
 
 /**
