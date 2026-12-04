@@ -61,6 +61,10 @@ export const seatOfSacrificeMoveset: Moveset = {
       { kind: 'cast', name: 'Flare Breath', effect: 'The tethered Egis fire wide cones in their tether directions.', sources: [wiki, thonky], covers: 'egi' },
       { kind: 'add', name: 'Spectral Warrior', effect: 'The spectral warrior appears for alternating cone attacks.', sources: [wiki, thonky], covers: 'warrior' },
       { kind: 'cast', name: 'Perfect Decimation', effect: 'Avoid the first set of cones, then move into the area just hit to avoid the second set.', sources: [wiki, thonky], covers: 'warrior' },
+      { kind: 'cast', name: 'Coruscant Saber (ring)', effect: 'Variant documented by the Normal encounter guides.', sources: [wiki, thonky], covers: 'saberin' },
+      { kind: 'cast', name: 'Coruscant Saber (circle)', effect: 'Variant documented by the Normal encounter guides.', sources: [wiki, thonky], covers: 'saberout' },
+      { kind: 'cast', name: 'Sword of Light (one sword)', effect: 'Variant documented by the Normal encounter guides.', sources: [wiki, thonky], covers: 'triangle' },
+      { kind: 'cast', name: 'Sword of Light (two swords)', effect: 'Variant documented by the Normal encounter guides.', sources: [wiki, thonky], covers: 'triangles' },
     ],
   }],
 };
