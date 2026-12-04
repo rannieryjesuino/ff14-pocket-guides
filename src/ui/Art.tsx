@@ -34,6 +34,9 @@ import nidhoggCover from '../assets/final-steps-of-faith-normal.webp';
 import garudaCover from '../assets/howling-eye-hard.webp';
 import titanCover from '../assets/navel-hard.webp';
 import sephirotCover from '../assets/containment-bay-s1t7-normal.webp';
+import seiryuCover from '../assets/wreath-of-snakes-normal.webp';
+import sophiaCover from '../assets/containment-bay-p1t6-normal.webp';
+import zurvanCover from '../assets/containment-bay-z1t9-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -116,6 +119,9 @@ const dutyCovers = new Map<string, string>([
   ['howling-eye:hard', garudaCover],
   ['navel:hard', titanCover],
   ['containment-bay-s1t7:normal', sephirotCover],
+  ['wreath-of-snakes:normal', seiryuCover],
+  ['containment-bay-p1t6:normal', sophiaCover],
+  ['containment-bay-z1t9:normal', zurvanCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

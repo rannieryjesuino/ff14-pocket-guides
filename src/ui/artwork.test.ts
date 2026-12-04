@@ -63,5 +63,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('navel', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('containment-bay-s1t7', 'normal')).toBeTruthy();
     expect(dutyCoverFor('containment-bay-s1t7', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('wreath-of-snakes', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('wreath-of-snakes', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('containment-bay-p1t6', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('containment-bay-p1t6', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('containment-bay-z1t9', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('containment-bay-z1t9', 'extreme')).toBeUndefined();
   });
 });
