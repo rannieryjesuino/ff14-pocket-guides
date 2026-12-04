@@ -1,6 +1,6 @@
 # Duty Console art direction
 
-Use this workflow for **decorative art**, not instructional diagrams. The approved direction for guide covers is **B: graphic silhouette poster**. Home and UI treatments below are starting points for experiments, not approved production assets.
+Use this workflow for **decorative art**, not instructional diagrams. The approved direction for guide covers is **B: graphic silhouette poster**. The selected UI ornament direction is **F2: faceted aether**. The home brief calls for a giant Mothercrystal-inspired focal subject; individual assets and production integration are not yet approved.
 
 ## Shared language
 
@@ -16,11 +16,11 @@ Use the [approved Behemoth style reference](art-references/behemoth-b.webp) as t
 
 ### Home backgrounds: atmospheric and subordinate
 
-Use layered landscape planes, a soft focal glow and very little texture; the editorial treatment A is a secondary inspiration for atmospheric depth, not a requirement for the guide covers. Keep search, column headings and navigation in quiet low-contrast areas. Put stronger light behind negative space rather than beneath text. Test desktop and mobile crops with the actual UI overlaid. No baked typography or controls.
+Make one colossal suspended Mothercrystal-inspired gemstone the clear focal subject. Keep its silhouette away from title and search at desktop sizes; on narrow screens, reframe the background toward the crystal rather than shrinking it away. Use layered landscape planes, a soft focal glow and very little texture; the editorial treatment A is a secondary inspiration for atmospheric depth, not a requirement for the guide covers. Keep search, column headings and navigation in quiet low-contrast areas. Put stronger light behind negative space rather than beneath text. Test desktop and mobile crops with the actual UI overlaid. No baked typography or controls.
 
 ### Menu and frame treatments: small, reusable SVG/CSS
 
-Use a few reusable corners and dividers, small visual hierarchy, and muted accent colors. Generate concept art if helpful, but implement approved ornaments as lightweight SVG/CSS with shared tokens. Test at display size, including corners around active and inactive states. Preserve focus indicators, hit areas and contrast; ornaments are decorative and must not look like UI actions. Do not generate a new frame per cover.
+Use **F2 (faceted aether)**: hairline muted brass with small lilac diamond facets at the corners. Use a few reusable corners and dividers, small visual hierarchy, and muted accent colors. Generate concept art if helpful, but implement approved ornaments as lightweight SVG/CSS with shared tokens. Test at display size, including corners around active and inactive states. Preserve focus indicators, hit areas and contrast; ornaments are decorative and must not look like UI actions. Do not generate a new frame per cover.
 
 ## Silhouette bank
 
