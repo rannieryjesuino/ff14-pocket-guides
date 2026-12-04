@@ -14,5 +14,10 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('dun-scaith', 'normal')).toBeTruthy();
     expect(dutyCoverFor('pool-of-tribute', 'normal')).toBeTruthy();
     expect(dutyCoverFor('pool-of-tribute', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('royal-city-of-rabanastre', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('akh-afah-amphitheatre', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('akh-afah-amphitheatre', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('castrum-marinum', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('castrum-marinum', 'extreme')).toBeUndefined();
   });
 });
