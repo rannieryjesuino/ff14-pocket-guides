@@ -91,6 +91,16 @@ const guide: Guide = {
         action: "Spread the marked players across intact floor and keep clear of allies.",
       },
       {
+        id: 'breath', name: 'Earth Breath', categories: ['cone'], severity: 'high', summary: true,
+        tell: 'Two players are marked before Shinryu aims two cones.',
+        action: 'Carry both markers to one side, away from allies. Once the cones appear on the floor, step out of them.',
+      },
+      {
+        id: 'icicles', name: 'Spikesicle', categories: ['line'], severity: 'high', summary: false,
+        tell: 'Icicles line up at the edge and mark lanes across the floor.',
+        action: 'Avoid the first lanes, then check the next set and move into a lane that has already resolved.',
+      },
+      {
         id: 'storm', name: 'Ice Storm', categories: ['raidwide'], severity: 'moderate', summary: false,
         tell: "The wing unleashes party-wide ice damage.",
         action: "Heal the group after the hit.",
@@ -98,7 +108,7 @@ const guide: Guide = {
     ],
     phases: [
       { id: 'landing', name: 'Airship landing', order: 'variable', sequence: [
-        { mechanic: 'wave' }, { mechanic: 'nova' }, { mechanic: 'morn' }, { mechanic: 'storm' }, { mechanic: 'water' },
+        { mechanic: 'wave' }, { mechanic: 'nova' }, { mechanic: 'morn' }, { mechanic: 'storm' }, { mechanic: 'breath' }, { mechanic: 'icicles' }, { mechanic: 'water' },
       ] },
       { id: 'cocoons', name: 'Three cocoon waves', order: 'fixed', sequence: [{ mechanic: 'eggs' }, { mechanic: 'escape' }] },
       { id: 'grid', name: 'Nine-tile arena', order: 'variable', sequence: [
@@ -127,7 +137,7 @@ export const royalMenagerie = withVisuals(guide, {
   water: trialSequence({
     arena: platform, captions:['Hellfire: enter available water','Judgment Bolt: leave the water'],
     alt:'Two alternative casts. The party occupies a water pool for fire and dry ground for lightning.',
-    note:'Alternative casts shown side by side in the sequence. Pool placement is illustrative.',
+    note:'Each step illustrates a different cast. Pool placement is illustrative.',
     entities:entry, frames:[groupAt(pool,7),groupAt([15,6])],
     effects:[{kind:'circle',at:pool,r:13,tone:'safe',steps:[0,0]},{kind:'circle',at:pool,r:13,tone:'danger',steps:[1,1]}],
   }),
@@ -186,5 +196,21 @@ export const royalMenagerie = withVisuals(guide, {
     entities:entry,frames:[middle,middle],effects:[{kind:'raidwide',steps:[0,0],resolve:0},{kind:'cell',cell:[2,0],tone:'warn',steps:[1,1]}],
   }),
   lightning: spreadOut({arena:grid,targets:['h1','d1','d2'],captions:['Find the purple markers','Give each marked player room'],alt:'Marked players separate on intact floor. Target selection is illustrative.'}),
+  breath: trialSequence({
+    arena:platform,captions:['Two players carry their markers to one side','Leave the cones after their aim locks'],
+    alt:'The marked pair baits both cones toward the east. Once the footprints lock, the pair moves west to join the others.',
+    frames:[{...groupAt([-23,0]),d1:[26,-4],h1:[31,3]},groupAt([-23,0])],entities:entry,
+    effects:[{kind:'marker',marker:'target',on:'d1',steps:[0,0]},{kind:'marker',marker:'target',on:'h1',steps:[0,0]},
+      {kind:'cone',at:'boss',dir:148,angle:36,r:110,resolve:1},{kind:'cone',at:'boss',dir:145,angle:36,r:110,resolve:1}],
+  }),
+  icicles: trialSequence({
+    arena:platform,captions:['Identify the first lanes','Wait for them to resolve','Step out of the next set'],
+    alt:'The first icicles cross the western lanes. The example party waits to the east and moves west after the first hits.',
+    entities:[],frames:[middle,groupAt([24,0]),groupAt([-24,0])],
+    effects:[{kind:'line',from:[-30,-50],dir:180,length:100,width:20,resolve:1,steps:[0,1]},
+      {kind:'line',from:[-8,-50],dir:180,length:100,width:20,resolve:1,steps:[0,1]},
+      {kind:'line',from:[15,-50],dir:180,length:100,width:20,resolve:2,steps:[2,2]},
+      {kind:'line',from:[37,-50],dir:180,length:100,width:20,resolve:2,steps:[2,2]}],
+  }),
   storm: raidwide({arena:platform,caption:'Heal the party after Ice Storm',alt:'Ice damage strikes all eight players.'}),
 });

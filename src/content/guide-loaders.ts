@@ -97,6 +97,30 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'emanation', difficulty: 'normal',
     load: () => import('./guides/emanation').then((m) => m.emanation),
   },
+  {
+    dutyId: 'jade-stoa', difficulty: 'normal',
+    load: () => import('./guides/jade-stoa').then((m) => m.jadeStoa),
+  },
+  {
+    dutyId: 'wreath-of-snakes', difficulty: 'normal',
+    load: () => import('./guides/wreath-of-snakes').then((m) => m.wreathOfSnakes),
+  },
+  {
+    dutyId: 'hells-kier', difficulty: 'normal',
+    load: () => import('./guides/hells-kier').then((m) => m.hellsKier),
+  },
+  {
+    dutyId: 'castrum-fluminis', difficulty: 'normal',
+    load: () => import('./guides/castrum-fluminis').then((m) => m.castrumFluminis),
+  },
+  {
+    dutyId: 'great-hunt', difficulty: 'normal',
+    load: () => import('./guides/great-hunt').then((m) => m.greatHunt),
+  },
+  {
+    dutyId: 'kugane-ohashi', difficulty: 'normal',
+    load: () => import('./guides/kugane-ohashi').then((m) => m.kuganeOhashi),
+  },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
