@@ -49,6 +49,17 @@ Pick a visible contour feature, not fine facial details or clothing texture.
 
 Examples to remix: Hrothgar Gunbreaker; Au Ra Reaper; Roegadyn Warrior; Elezen Astrologian; Miqo'te Dancer; Lalafell Pictomancer; Hyur Red Mage; Viera Sage. These are **not** fixed pairings. Do not repeat a race/job pair from the previous four approved covers unless deliberately depicting an explicitly recurring party. Check the batch's preceding entries as you go. If no art log exists yet, record choices in the current batch notes. Keep extremely similar silhouettes out of the same group; standard raid covers do not default to limited jobs. For contextual cues consult the official [job guide](https://na.finalfantasyxiv.com/jobguide/battle/) and [race reference](https://na.finalfantasyxiv.com/a_realm_reborn/world/races) if needed, not for routine selections.
 
+## Batch integration
+
+Assign distinct guide variants in equal batches: three to ChatGPT and three to
+AGY/Gemini per round. Record assignments before generating; do not send the same
+cover to both unless a comparison is requested. Borrow the reference's style,
+not its arena, composition, boss or recurring characters. Check every crop before
+integrating; hold failed drafts rather than quietly moving their slots to the
+other generator. Integrate accepted lots in `design/art-direction-guide`, not
+`main`. Hold production publication until the entire artwork rollout is ready
+and the maintainer authorizes the combined merge.
+
 ## Reusable prompt and handoff
 
 Give each generator the same fields and reference image. Text-only fallback: name the B treatment and use the concrete style block; don't claim visual parity without testing.

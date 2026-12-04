@@ -1,6 +1,11 @@
 import { useId } from 'react';
 import type { Difficulty, DutyType } from '../content/types';
 import catastropheCover from '../assets/deltascape-v2-normal.webp';
+import alteRoiteCover from '../assets/deltascape-v1-normal.webp';
+import ifritCover from '../assets/bowl-of-embers-hard.webp';
+import titaniaCover from '../assets/dancing-plague-normal.webp';
+import halicarnassusCover from '../assets/deltascape-v3-normal.webp';
+import dunScaithCover from '../assets/dun-scaith-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -50,9 +55,18 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
   return known[dutyId] ?? `type-${type}`;
 }
 
+const dutyCovers = new Map<string, string>([
+  ['deltascape-v1:normal', alteRoiteCover],
+  ['deltascape-v2:normal', catastropheCover],
+  ['deltascape-v3:normal', halicarnassusCover],
+  ['dun-scaith:normal', dunScaithCover],
+  ['bowl-of-embers:hard', ifritCover],
+  ['dancing-plague:normal', titaniaCover],
+]);
+
 /** Only art explicitly assigned to the exact difficulty replaces default artwork. */
 export function dutyCoverFor(dutyId: string, difficulty: Difficulty): string | undefined {
-  return dutyId === 'deltascape-v2' && difficulty === 'normal' ? catastropheCover : undefined;
+  return dutyCovers.get(`${dutyId}:${difficulty}`);
 }
 
 interface Palette {
