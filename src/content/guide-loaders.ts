@@ -123,5 +123,10 @@ export const guideLoaders: readonly GuideLoader[] = [
   },
   { dutyId: 'dancing-plague', difficulty: 'normal', load: () => import('./guides/dancing-plague').then((m) => m.titaniaNormal) },
   { dutyId: 'dancing-plague', difficulty: 'extreme', load: () => import('./guides/dancing-plague').then((m) => m.titaniaEx) },
+  {
+    dutyId: 'crown-of-the-immaculate',
+    difficulty: 'normal',
+    load: () => import('./guides/crown-of-the-immaculate').then((m) => m.crownOfTheImmaculate),
+  },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

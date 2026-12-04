@@ -58,14 +58,14 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-12-03.
+Snapshot: 2026-12-04.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
 | Normal Raids | 36 | 24 | 0 | 12 |
-| Trials | 36 | 6 | 0 | 30 |
-| **Total** | **84** | **33** | **0** | **51** |
+| Trials | 36 | 5 | 1 | 30 |
+| **Total** | **84** | **32** | **1** | **51** |
 
 #### Alliance Raids (24 players)
 
@@ -204,14 +204,14 @@ Kugane Ohashi (Normal) is approved following ValerIA's independent moveset audit
 | Level | Duty | Boss | Status |
 | ---: | --- | --- | --- |
 | 73 | The Dancing Plague | Titania | Done |
-| 79 | The Crown of the Immaculate | Innocence | Not implemented |
+| 79 | The Crown of the Immaculate | Innocence | Pending review |
 | 80 | The Dying Gasp | Hades | Not implemented |
 | 80 | Cinder Drift | Ruby Weapon | Not implemented |
 | 80 | The Seat of Sacrifice | Warrior of Light | Not implemented |
 | 80 | Castrum Marinum | Emerald Weapon | Not implemented |
 | 80 | The Cloud Deck | Diamond Weapon | Not implemented |
 
-The Bowl of Embers (Hard), The Howling Eye (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. The Navel (Hard), A Relic Reborn: The Chimera, and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist. The Crown of the Immaculate and The Dying Gasp are catalog-only entries.
+The Bowl of Embers (Hard), The Howling Eye (Hard), and Thornmarch (Hard) are approved with complete Summary and Detailed coverage. The Navel (Hard), A Relic Reborn: The Chimera, and The Dancing Plague (Normal) are approved with complete Summary and partial Detailed coverage. Titania's Extreme variant is outside this checklist. The Crown of the Immaculate (Normal) is registered as Pending review with partial Summary and Detailed coverage following Astri's independent pre-card moveset audit (unconfirmed gaps and exact late order remain recorded in the moveset inventory). The Dying Gasp remains a catalog-only entry.
 
 ## Phase 3 — Breadth
 
