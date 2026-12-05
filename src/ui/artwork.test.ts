@@ -110,5 +110,13 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('chimera', 'normal')).toBeTruthy();
     expect(dutyCoverFor('battle-in-the-big-keep', 'normal')).toBeTruthy();
     expect(dutyCoverFor('thornmarch', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('world-of-darkness', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('world-of-darkness', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('orbonne-monastery', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('orbonne-monastery', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('emanation', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('emanation', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('uwu', 'ultimate')).toBeTruthy();
+    expect(dutyCoverFor('uwu', 'normal')).toBeUndefined();
   });
 });

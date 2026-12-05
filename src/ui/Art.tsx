@@ -61,6 +61,10 @@ import cockcrowCover from '../assets/battle-in-the-big-keep-normal.webp';
 import aetherchainCover from '../assets/asphodelos-1-normal.webp';
 import fourfoldShacklesCover from '../assets/asphodelos-1-savage.webp';
 import thunderRuneCover from '../assets/dancing-plague-extreme.webp';
+import cerberusCover from '../assets/world-of-darkness-normal.webp';
+import judgmentBladeCover from '../assets/orbonne-monastery-normal.webp';
+import divineDenialCover from '../assets/emanation-normal.webp';
+import infernalNailsCover from '../assets/uwu-ultimate.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -170,6 +174,10 @@ const dutyCovers = new Map<string, string>([
   ['asphodelos-1:normal', aetherchainCover],
   ['asphodelos-1:savage', fourfoldShacklesCover],
   ['dancing-plague:extreme', thunderRuneCover],
+  ['world-of-darkness:normal', cerberusCover],
+  ['orbonne-monastery:normal', judgmentBladeCover],
+  ['emanation:normal', divineDenialCover],
+  ['uwu:ultimate', infernalNailsCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
