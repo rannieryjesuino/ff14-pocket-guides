@@ -1,6 +1,6 @@
 # Duty Console art direction
 
-Use this workflow for **decorative art**, not instructional diagrams. The approved direction for guide covers is **B: graphic silhouette poster**. The selected UI ornament direction is **F2: faceted aether**. The home brief calls for a giant Mothercrystal-inspired focal subject; individual assets and production integration are not yet approved.
+Use this workflow for **decorative art**, not instructional diagrams. The approved direction for guide covers is **B: graphic silhouette poster**. The selected UI ornament direction is **F2: faceted aether**. The home uses a giant Mothercrystal-inspired background. The maintainer approved this visual rollout and its merge to `main` on 2026-12-05 after reviewing the preview with covers for all 65 registered guide variants. This approval does not change guide-content review or coverage status.
 
 ## Shared language
 
