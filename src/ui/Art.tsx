@@ -49,6 +49,9 @@ import livingLiquidCover from '../assets/alexander-3-normal.webp';
 import manipulatorCover from '../assets/alexander-4-normal.webp';
 import ratfinxCover from '../assets/alexander-5-normal.webp';
 import swindlerCover from '../assets/alexander-6-normal.webp';
+import bruteJusticeCover from '../assets/alexander-8-normal.webp';
+import fullMetalFaustCover from '../assets/alexander-9-normal.webp';
+import lamebrixCover from '../assets/alexander-10-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -146,6 +149,9 @@ const dutyCovers = new Map<string, string>([
   ['alexander-4:normal', manipulatorCover],
   ['alexander-5:normal', ratfinxCover],
   ['alexander-6:normal', swindlerCover],
+  ['alexander-8:normal', bruteJusticeCover],
+  ['alexander-9:normal', fullMetalFaustCover],
+  ['alexander-10:normal', lamebrixCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
