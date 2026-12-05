@@ -3109,11 +3109,63 @@ details.strategy-note p {
     url('../assets/mothercrystal.webp') 76% center / auto 100% no-repeat;
 }
 .console-dossier-cover { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 51%; }
-.duty-head-cover { left:auto; width:min(52%,570px); height:100%; object-fit:cover; object-position:50% 50%; }
-.duty-head:has(.duty-head-cover) { background:#151c31; }
+/* Panoramic artwork is isolated to duties with an exact-variant cover. */
+.duty-head--panoramic {
+  --duty-banner-height: clamp(150px, 25vh, 224px);
+  background: #101523;
+}
+.duty-head--panoramic .duty-head-art {
+  inset: 0 0 0 auto;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 57%;
+}
+.duty-head--panoramic::after {
+  background:
+    linear-gradient(90deg, #101523 22%, rgba(16, 21, 35, .96) 33%, rgba(16, 21, 35, .72) 44%, transparent 65%),
+    linear-gradient(0deg, rgba(9, 12, 22, .35), transparent 32%);
+}
+.duty-head--panoramic .duty-head-inner {
+  position: relative;
+  align-content: center;
+  min-height: var(--duty-banner-height);
+  padding: 16px clamp(12px, 2vw, 32px);
+}
+.duty-head--panoramic .duty-title-row,
+.duty-head--panoramic .duty-meta {
+  max-width: 47%;
+}
+.duty-head--panoramic .duty-title {
+  overflow-wrap: anywhere;
+}
+.duty-head--panoramic .duty-actions {
+  position: absolute;
+  inset: 12px 12px auto auto;
+}
+.duty-head--panoramic .duty-actions > * {
+  background-color: rgba(9, 12, 22, .74);
+}
 @media (max-width:800px) {
   .console-roulette-dossier { min-height:170px; background-position:center, center, 75% 51%; background-size:auto,auto,cover; }
-  .duty-head-cover { width:60%; }
+  .duty-head--panoramic {
+    --duty-banner-height: clamp(152px, 37vw, 208px);
+  }
+  .duty-head--panoramic .duty-head-art {
+    width: 100%;
+    object-position: center 46%;
+  }
+  .duty-head--panoramic::after {
+    background: linear-gradient(0deg, #101523 5%, rgba(16, 21, 35, .92) 24%, rgba(16, 21, 35, .56) 52%, transparent 87%);
+  }
+  .duty-head--panoramic .duty-head-inner {
+    align-content: end;
+    padding: 44px 12px 10px;
+  }
+  .duty-head--panoramic .duty-title-row,
+  .duty-head--panoramic .duty-meta {
+    max-width: none;
+  }
 }
 @media (forced-colors:active) {
   .console-home .console-frame::after { display:none; }

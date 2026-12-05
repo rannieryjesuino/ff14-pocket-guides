@@ -76,7 +76,7 @@ function DutyView({
 
   return (
     <div className={`duty${guideMeta ? ' duty-console' : ''}`}>
-      <header className="duty-head">
+      <header className={cover ? 'duty-head duty-head--panoramic' : 'duty-head'}>
         {cover ? <img className="duty-head-art duty-head-cover" src={cover} alt="" width={1200} height={800} /> : <DutyArt theme={artFor(duty.id, duty.type)} className="duty-head-art" />}
         <div className="duty-head-inner">
           <div className="duty-title-row">
