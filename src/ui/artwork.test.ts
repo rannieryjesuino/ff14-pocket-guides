@@ -73,5 +73,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('labyrinth-of-the-ancients', 'normal')).toBeTruthy();
     expect(dutyCoverFor('alexander-7', 'normal')).toBeTruthy();
     expect(dutyCoverFor('alexander-7', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('battle-on-the-big-bridge', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('battle-on-the-big-bridge', 'hard')).toBeUndefined();
+    expect(dutyCoverFor('chrysalis', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('chrysalis', 'hard')).toBeUndefined();
+    expect(dutyCoverFor('dragons-neck', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('dragons-neck', 'hard')).toBeUndefined();
   });
 });
