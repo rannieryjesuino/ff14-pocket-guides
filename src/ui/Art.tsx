@@ -58,6 +58,9 @@ import locksmithCover from '../assets/aurum-vale-normal.webp';
 import thornmarchCover from '../assets/thornmarch-hard.webp';
 import chimeraCover from '../assets/chimera-normal.webp';
 import cockcrowCover from '../assets/battle-in-the-big-keep-normal.webp';
+import aetherchainCover from '../assets/asphodelos-1-normal.webp';
+import fourfoldShacklesCover from '../assets/asphodelos-1-savage.webp';
+import thunderRuneCover from '../assets/dancing-plague-extreme.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -164,6 +167,9 @@ const dutyCovers = new Map<string, string>([
   ['thornmarch:hard', thornmarchCover],
   ['chimera:normal', chimeraCover],
   ['battle-in-the-big-keep:normal', cockcrowCover],
+  ['asphodelos-1:normal', aetherchainCover],
+  ['asphodelos-1:savage', fourfoldShacklesCover],
+  ['dancing-plague:extreme', thunderRuneCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

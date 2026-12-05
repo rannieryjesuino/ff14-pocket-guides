@@ -6,7 +6,12 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('bowl-of-embers', 'hard')).toBeTruthy();
     expect(dutyCoverFor('bowl-of-embers', 'normal')).toBeUndefined();
     expect(dutyCoverFor('dancing-plague', 'normal')).toBeTruthy();
-    expect(dutyCoverFor('dancing-plague', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('dancing-plague', 'extreme')).toBeTruthy();
+    expect(dutyCoverFor('dancing-plague', 'extreme')).not.toBe(dutyCoverFor('dancing-plague', 'normal'));
+    expect(dutyCoverFor('asphodelos-1', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('asphodelos-1', 'savage')).toBeTruthy();
+    expect(dutyCoverFor('asphodelos-1', 'savage')).not.toBe(dutyCoverFor('asphodelos-1', 'normal'));
+    expect(dutyCoverFor('asphodelos-1', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('deltascape-v1', 'normal')).toBeTruthy();
     expect(dutyCoverFor('deltascape-v1', 'savage')).toBeUndefined();
     expect(dutyCoverFor('deltascape-v3', 'normal')).toBeTruthy();
