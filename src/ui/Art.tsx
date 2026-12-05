@@ -43,6 +43,9 @@ import shanoaCover from '../assets/alexander-7-normal.webp';
 import frogSongCover from '../assets/battle-on-the-big-bridge-normal.webp';
 import nabrialesCover from '../assets/chrysalis-normal.webp';
 import ultrosTyphonCover from '../assets/dragons-neck-normal.webp';
+import oppressorsCover from '../assets/alexander-1-normal.webp';
+import gobwalkerCover from '../assets/alexander-2-normal.webp';
+import livingLiquidCover from '../assets/alexander-3-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -134,6 +137,9 @@ const dutyCovers = new Map<string, string>([
   ['battle-on-the-big-bridge:normal', frogSongCover],
   ['chrysalis:normal', nabrialesCover],
   ['dragons-neck:normal', ultrosTyphonCover],
+  ['alexander-1:normal', oppressorsCover],
+  ['alexander-2:normal', gobwalkerCover],
+  ['alexander-3:normal', livingLiquidCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

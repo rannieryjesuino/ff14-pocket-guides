@@ -79,5 +79,11 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('chrysalis', 'hard')).toBeUndefined();
     expect(dutyCoverFor('dragons-neck', 'normal')).toBeTruthy();
     expect(dutyCoverFor('dragons-neck', 'hard')).toBeUndefined();
+    expect(dutyCoverFor('alexander-1', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-1', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('alexander-2', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-2', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('alexander-3', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-3', 'savage')).toBeUndefined();
   });
 });
