@@ -97,5 +97,9 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('alexander-9', 'savage')).toBeUndefined();
     expect(dutyCoverFor('alexander-10', 'normal')).toBeTruthy();
     expect(dutyCoverFor('alexander-10', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('alexander-11', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('hydra', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('aurum-vale', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-11', 'savage')).toBeUndefined();
   });
 });
