@@ -1,5 +1,70 @@
 import { useId } from 'react';
-import type { DutyType } from '../content/types';
+import type { Difficulty, DutyType } from '../content/types';
+import catastropheCover from '../assets/deltascape-v2-normal.webp';
+import alteRoiteCover from '../assets/deltascape-v1-normal.webp';
+import ifritCover from '../assets/bowl-of-embers-hard.webp';
+import titaniaCover from '../assets/dancing-plague-normal.webp';
+import halicarnassusCover from '../assets/deltascape-v3-normal.webp';
+import dunScaithCover from '../assets/dun-scaith-normal.webp';
+import susanoCover from '../assets/pool-of-tribute-normal.webp';
+import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
+import shivaCover from '../assets/akh-afah-amphitheatre-hard.webp';
+import emeraldCover from '../assets/castrum-marinum-normal.webp';
+import voidArkCover from '../assets/void-ark-normal.webp';
+import ozmaCover from '../assets/weeping-city-normal.webp';
+import shinryuCover from '../assets/royal-menagerie-normal.webp';
+import tsukuyomiCover from '../assets/castrum-fluminis-normal.webp';
+import syrcusCover from '../assets/syrcus-tower-normal.webp';
+import rubyCover from '../assets/cinder-drift-normal.webp';
+import suzakuCover from '../assets/hells-kier-normal.webp';
+import byakkoCover from '../assets/jade-stoa-normal.webp';
+import innocenceCover from '../assets/crown-of-the-immaculate-normal.webp';
+import rathalosCover from '../assets/great-hunt-normal.webp';
+import hadesCover from '../assets/dying-gasp-normal.webp';
+import diamondCover from '../assets/cloud-deck-normal.webp';
+import constructSevenCover from '../assets/ridorana-lighthouse-normal.webp';
+import alexanderPrimeCover from '../assets/alexander-12-normal.webp';
+import warriorOfLightCover from '../assets/seat-of-sacrifice-normal.webp';
+import leviathanCover from '../assets/whorleater-hard.webp';
+import ramuhCover from '../assets/striking-tree-hard.webp';
+import ravanaCover from '../assets/thok-ast-thok-hard.webp';
+import bismarckCover from '../assets/limitless-blue-hard.webp';
+import thordanCover from '../assets/singularity-reactor-normal.webp';
+import nidhoggCover from '../assets/final-steps-of-faith-normal.webp';
+import garudaCover from '../assets/howling-eye-hard.webp';
+import titanCover from '../assets/navel-hard.webp';
+import sephirotCover from '../assets/containment-bay-s1t7-normal.webp';
+import seiryuCover from '../assets/wreath-of-snakes-normal.webp';
+import sophiaCover from '../assets/containment-bay-p1t6-normal.webp';
+import zurvanCover from '../assets/containment-bay-z1t9-normal.webp';
+import gilgameshCover from '../assets/kugane-ohashi-normal.webp';
+import phlegethonCover from '../assets/labyrinth-of-the-ancients-normal.webp';
+import shanoaCover from '../assets/alexander-7-normal.webp';
+import frogSongCover from '../assets/battle-on-the-big-bridge-normal.webp';
+import nabrialesCover from '../assets/chrysalis-normal.webp';
+import ultrosTyphonCover from '../assets/dragons-neck-normal.webp';
+import oppressorsCover from '../assets/alexander-1-normal.webp';
+import gobwalkerCover from '../assets/alexander-2-normal.webp';
+import livingLiquidCover from '../assets/alexander-3-normal.webp';
+import manipulatorCover from '../assets/alexander-4-normal.webp';
+import ratfinxCover from '../assets/alexander-5-normal.webp';
+import swindlerCover from '../assets/alexander-6-normal.webp';
+import bruteJusticeCover from '../assets/alexander-8-normal.webp';
+import fullMetalFaustCover from '../assets/alexander-9-normal.webp';
+import lamebrixCover from '../assets/alexander-10-normal.webp';
+import cruiseChaserCover from '../assets/alexander-11-normal.webp';
+import hydraCover from '../assets/hydra-normal.webp';
+import locksmithCover from '../assets/aurum-vale-normal.webp';
+import thornmarchCover from '../assets/thornmarch-hard.webp';
+import chimeraCover from '../assets/chimera-normal.webp';
+import cockcrowCover from '../assets/battle-in-the-big-keep-normal.webp';
+import aetherchainCover from '../assets/asphodelos-1-normal.webp';
+import fourfoldShacklesCover from '../assets/asphodelos-1-savage.webp';
+import thunderRuneCover from '../assets/dancing-plague-extreme.webp';
+import cerberusCover from '../assets/world-of-darkness-normal.webp';
+import judgmentBladeCover from '../assets/orbonne-monastery-normal.webp';
+import divineDenialCover from '../assets/emanation-normal.webp';
+import infernalNailsCover from '../assets/uwu-ultimate.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -47,6 +112,79 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
     uwu: 'uwu',
   };
   return known[dutyId] ?? `type-${type}`;
+}
+
+const dutyCovers = new Map<string, string>([
+  ['deltascape-v1:normal', alteRoiteCover],
+  ['deltascape-v2:normal', catastropheCover],
+  ['deltascape-v3:normal', halicarnassusCover],
+  ['dun-scaith:normal', dunScaithCover],
+  ['pool-of-tribute:normal', susanoCover],
+  ['royal-city-of-rabanastre:normal', rabanastreCover],
+  ['akh-afah-amphitheatre:hard', shivaCover],
+  ['castrum-marinum:normal', emeraldCover],
+  ['void-ark:normal', voidArkCover],
+  ['weeping-city:normal', ozmaCover],
+  ['royal-menagerie:normal', shinryuCover],
+  ['castrum-fluminis:normal', tsukuyomiCover],
+  ['syrcus-tower:normal', syrcusCover],
+  ['cinder-drift:normal', rubyCover],
+  ['hells-kier:normal', suzakuCover],
+  ['jade-stoa:normal', byakkoCover],
+  ['crown-of-the-immaculate:normal', innocenceCover],
+  ['great-hunt:normal', rathalosCover],
+  ['dying-gasp:normal', hadesCover],
+  ['cloud-deck:normal', diamondCover],
+  ['ridorana-lighthouse:normal', constructSevenCover],
+  ['alexander-12:normal', alexanderPrimeCover],
+  ['seat-of-sacrifice:normal', warriorOfLightCover],
+  ['whorleater:hard', leviathanCover],
+  ['striking-tree:hard', ramuhCover],
+  ['thok-ast-thok:hard', ravanaCover],
+  ['limitless-blue:hard', bismarckCover],
+  ['singularity-reactor:normal', thordanCover],
+  ['final-steps-of-faith:normal', nidhoggCover],
+  ['howling-eye:hard', garudaCover],
+  ['navel:hard', titanCover],
+  ['containment-bay-s1t7:normal', sephirotCover],
+  ['wreath-of-snakes:normal', seiryuCover],
+  ['containment-bay-p1t6:normal', sophiaCover],
+  ['containment-bay-z1t9:normal', zurvanCover],
+  ['kugane-ohashi:normal', gilgameshCover],
+  ['labyrinth-of-the-ancients:normal', phlegethonCover],
+  ['alexander-7:normal', shanoaCover],
+  ['battle-on-the-big-bridge:normal', frogSongCover],
+  ['chrysalis:normal', nabrialesCover],
+  ['dragons-neck:normal', ultrosTyphonCover],
+  ['alexander-1:normal', oppressorsCover],
+  ['alexander-2:normal', gobwalkerCover],
+  ['alexander-3:normal', livingLiquidCover],
+  ['alexander-4:normal', manipulatorCover],
+  ['alexander-5:normal', ratfinxCover],
+  ['alexander-6:normal', swindlerCover],
+  ['alexander-8:normal', bruteJusticeCover],
+  ['alexander-9:normal', fullMetalFaustCover],
+  ['alexander-10:normal', lamebrixCover],
+  ['alexander-11:normal', cruiseChaserCover],
+  ['hydra:normal', hydraCover],
+  ['aurum-vale:normal', locksmithCover],
+  ['thornmarch:hard', thornmarchCover],
+  ['chimera:normal', chimeraCover],
+  ['battle-in-the-big-keep:normal', cockcrowCover],
+  ['asphodelos-1:normal', aetherchainCover],
+  ['asphodelos-1:savage', fourfoldShacklesCover],
+  ['dancing-plague:extreme', thunderRuneCover],
+  ['world-of-darkness:normal', cerberusCover],
+  ['orbonne-monastery:normal', judgmentBladeCover],
+  ['emanation:normal', divineDenialCover],
+  ['uwu:ultimate', infernalNailsCover],
+  ['bowl-of-embers:hard', ifritCover],
+  ['dancing-plague:normal', titaniaCover],
+]);
+
+/** Only art explicitly assigned to the exact difficulty replaces default artwork. */
+export function dutyCoverFor(dutyId: string, difficulty: Difficulty): string | undefined {
+  return dutyCovers.get(`${dutyId}:${difficulty}`);
 }
 
 interface Palette {
