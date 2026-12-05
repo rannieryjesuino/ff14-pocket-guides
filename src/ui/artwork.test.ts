@@ -2,9 +2,22 @@ import { describe, expect, it } from 'vitest';
 import { dutyCoverFor } from './Art';
 
 describe('variant artwork', () => {
-  it('limits new covers to the exact variant they depict', () => {
+  it.each(['bowl-of-embers', 'navel', 'howling-eye'])('reuses the %s Hard cover for Normal', (dutyId) => {
+    const hard = dutyCoverFor(dutyId, 'hard');
+    expect(hard).toBeTruthy();
+    expect(dutyCoverFor(dutyId, 'normal')).toBe(hard);
+  });
+
+  it('does not borrow across duties or from any other difficulty', () => {
+    expect(dutyCoverFor('porta-decumana', 'normal')).toBeUndefined();
+    expect(dutyCoverFor('bowl-of-embers', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('bowl-of-embers', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('bowl-of-embers', 'ultimate')).toBeUndefined();
+    expect(dutyCoverFor('deltascape-v1', 'hard')).toBeUndefined();
+  });
+
+  it('preserves distinct covers by difficulty when available', () => {
     expect(dutyCoverFor('bowl-of-embers', 'hard')).toBeTruthy();
-    expect(dutyCoverFor('bowl-of-embers', 'normal')).toBeUndefined();
     expect(dutyCoverFor('dancing-plague', 'normal')).toBeTruthy();
     expect(dutyCoverFor('dancing-plague', 'extreme')).toBeTruthy();
     expect(dutyCoverFor('dancing-plague', 'extreme')).not.toBe(dutyCoverFor('dancing-plague', 'normal'));

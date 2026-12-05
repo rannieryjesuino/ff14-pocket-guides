@@ -182,9 +182,10 @@ const dutyCovers = new Map<string, string>([
   ['dancing-plague:normal', titaniaCover],
 ]);
 
-/** Only art explicitly assigned to the exact difficulty replaces default artwork. */
+/** Prefer exact art; only Normal may borrow its own duty's Hard cover. */
 export function dutyCoverFor(dutyId: string, difficulty: Difficulty): string | undefined {
-  return dutyCovers.get(`${dutyId}:${difficulty}`);
+  return dutyCovers.get(`${dutyId}:${difficulty}`)
+    ?? (difficulty === 'normal' ? dutyCovers.get(`${dutyId}:hard`) : undefined);
 }
 
 interface Palette {

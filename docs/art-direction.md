@@ -8,11 +8,13 @@ Clean Eorzean expedition archive: broad flat shadow masses, readable silhouettes
 
 ### Guide covers: silhouette poster (B)
 
+The site prefers a cover for the exact variant. A Normal variant with no cover can reuse the Hard artwork for the same duty as decoration; other difficulties do not borrow it. This does not add a guide or imply the same mechanics.
+
 Use the [approved Behemoth style reference](art-references/behemoth-b.webp) as the shared image input for ChatGPT and Antigravity (AGY) where supported. It anchors form and finish, **not** the composition, boss, or party. That reference loses the party at the bottom in a centered mobile crop: do not copy that layout.
 
 1. Identify exact duty, difficulty and encounter in the repository. Choose one verified signature mechanic; read the corresponding guide and moveset. If there is no clear mechanic for a cover, use the recognizable boss or arena instead. The final boss is not mandatory. Do not invent cues or consequences. A pose may be dramatized (crouching under O2's gold orbs is fine), but don't imply that it is a required action.
 2. Sketch one readable action first. Choose 2–3 foreground figures only when the scene needs a party; a cover does not need all eight players. Put a race cue and one large job cue on each, using the bank below. Keep the boss, mechanic and responders distinguishable. If a job prop reads like a mechanic marker, pick a different job.
-3. Draft wide, then test the actual current CSS crop. Start with a central safe band and test the 360 × 130 px mobile image slot and a representative desktop slot (currently 230 px tall; width varies). All critical cues must survive; decorative tips of silhouettes may crop. Avoid forcing art into active combat controls or replacing role tokens or diagrams.
+3. Draft wide, then check the artwork in the home dossier and in the direct guide banner at 360–390 px viewport width, plus the direct guide banner on a wide desktop. The home dossier and guide banner crop independently. Check the artwork under the guide's title scrim, not just as a flat centered crop. All critical cues must survive; decorative tips of silhouettes may crop. Avoid forcing art into active combat controls or replacing role tokens or diagrams.
 
 ### Home backgrounds: atmospheric and subordinate
 
