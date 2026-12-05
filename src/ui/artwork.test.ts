@@ -69,5 +69,9 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('containment-bay-p1t6', 'extreme')).toBeUndefined();
     expect(dutyCoverFor('containment-bay-z1t9', 'normal')).toBeTruthy();
     expect(dutyCoverFor('containment-bay-z1t9', 'extreme')).toBeUndefined();
+    expect(dutyCoverFor('kugane-ohashi', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('labyrinth-of-the-ancients', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-7', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('alexander-7', 'savage')).toBeUndefined();
   });
 });

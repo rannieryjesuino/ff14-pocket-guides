@@ -37,6 +37,9 @@ import sephirotCover from '../assets/containment-bay-s1t7-normal.webp';
 import seiryuCover from '../assets/wreath-of-snakes-normal.webp';
 import sophiaCover from '../assets/containment-bay-p1t6-normal.webp';
 import zurvanCover from '../assets/containment-bay-z1t9-normal.webp';
+import gilgameshCover from '../assets/kugane-ohashi-normal.webp';
+import phlegethonCover from '../assets/labyrinth-of-the-ancients-normal.webp';
+import shanoaCover from '../assets/alexander-7-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -122,6 +125,9 @@ const dutyCovers = new Map<string, string>([
   ['wreath-of-snakes:normal', seiryuCover],
   ['containment-bay-p1t6:normal', sophiaCover],
   ['containment-bay-z1t9:normal', zurvanCover],
+  ['kugane-ohashi:normal', gilgameshCover],
+  ['labyrinth-of-the-ancients:normal', phlegethonCover],
+  ['alexander-7:normal', shanoaCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
