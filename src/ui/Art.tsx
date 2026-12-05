@@ -46,6 +46,9 @@ import ultrosTyphonCover from '../assets/dragons-neck-normal.webp';
 import oppressorsCover from '../assets/alexander-1-normal.webp';
 import gobwalkerCover from '../assets/alexander-2-normal.webp';
 import livingLiquidCover from '../assets/alexander-3-normal.webp';
+import manipulatorCover from '../assets/alexander-4-normal.webp';
+import ratfinxCover from '../assets/alexander-5-normal.webp';
+import swindlerCover from '../assets/alexander-6-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -140,6 +143,9 @@ const dutyCovers = new Map<string, string>([
   ['alexander-1:normal', oppressorsCover],
   ['alexander-2:normal', gobwalkerCover],
   ['alexander-3:normal', livingLiquidCover],
+  ['alexander-4:normal', manipulatorCover],
+  ['alexander-5:normal', ratfinxCover],
+  ['alexander-6:normal', swindlerCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);
