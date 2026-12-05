@@ -55,6 +55,9 @@ import lamebrixCover from '../assets/alexander-10-normal.webp';
 import cruiseChaserCover from '../assets/alexander-11-normal.webp';
 import hydraCover from '../assets/hydra-normal.webp';
 import locksmithCover from '../assets/aurum-vale-normal.webp';
+import thornmarchCover from '../assets/thornmarch-hard.webp';
+import chimeraCover from '../assets/chimera-normal.webp';
+import cockcrowCover from '../assets/battle-in-the-big-keep-normal.webp';
 
 /**
  * Original vector artwork for exploration views (no third-party assets).
@@ -158,6 +161,9 @@ const dutyCovers = new Map<string, string>([
   ['alexander-11:normal', cruiseChaserCover],
   ['hydra:normal', hydraCover],
   ['aurum-vale:normal', locksmithCover],
+  ['thornmarch:hard', thornmarchCover],
+  ['chimera:normal', chimeraCover],
+  ['battle-in-the-big-keep:normal', cockcrowCover],
   ['bowl-of-embers:hard', ifritCover],
   ['dancing-plague:normal', titaniaCover],
 ]);

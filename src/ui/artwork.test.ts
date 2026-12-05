@@ -101,5 +101,9 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('hydra', 'normal')).toBeTruthy();
     expect(dutyCoverFor('aurum-vale', 'normal')).toBeTruthy();
     expect(dutyCoverFor('alexander-11', 'savage')).toBeUndefined();
+    expect(dutyCoverFor('thornmarch', 'hard')).toBeTruthy();
+    expect(dutyCoverFor('chimera', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('battle-in-the-big-keep', 'normal')).toBeTruthy();
+    expect(dutyCoverFor('thornmarch', 'extreme')).toBeUndefined();
   });
 });
