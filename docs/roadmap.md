@@ -1,6 +1,6 @@
 # Roulette guide coverage
 
-**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 1/23 approved.**
+**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 1/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
 
 | Expansion | Done | Pending review | Not implemented | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -9,7 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 1 | 0 | 22 | 23 |
-| **Total** | **85** | **0** | **22** | **107** |
+| [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
+| **Total** | **85** | **0** | **45** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -209,3 +210,45 @@ In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 Normal is already a
 | 90 | The Voidcast Dais | Not implemented |
 | 90 | The Abyssal Fracture | Not implemented |
 | 90 | The Gilded Araya | Not implemented |
+
+## Dawntrail
+
+Scope verified through [patch 7.58](https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081): 3 Alliance Raids, 12 Normal Raids and 8 Trials. Windurst was released in 7.5 and [entered the Alliance Raids roulette in 7.56](https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/). The regular version of [The Windward Wilds](https://na.finalfantasyxiv.com/lodestone/topics/detail/9d2cad7a1028016719060b5ae3caeb5e369c89e9/) is included.
+
+### Alliance Raids
+
+| Level | Series | Duty | Status |
+| ---: | --- | --- | --- |
+| 100 | Echoes of Vana'diel | Jeuno: The First Walk | Not implemented |
+| 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Not implemented |
+| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Not implemented |
+
+### Normal Raids
+
+| Level | Duty | Status |
+| ---: | --- | --- |
+| 100 | AAC Light-heavyweight M1 | Not implemented |
+| 100 | AAC Light-heavyweight M2 | Not implemented |
+| 100 | AAC Light-heavyweight M3 | Not implemented |
+| 100 | AAC Light-heavyweight M4 | Not implemented |
+| 100 | AAC Cruiserweight M1 | Not implemented |
+| 100 | AAC Cruiserweight M2 | Not implemented |
+| 100 | AAC Cruiserweight M3 | Not implemented |
+| 100 | AAC Cruiserweight M4 | Not implemented |
+| 100 | AAC Heavyweight M1 | Not implemented |
+| 100 | AAC Heavyweight M2 | Not implemented |
+| 100 | AAC Heavyweight M3 | Not implemented |
+| 100 | AAC Heavyweight M4 | Not implemented |
+
+### Trials
+
+| Level | Duty | Status |
+| ---: | --- | --- |
+| 93 | Worqor Lar Dor | Not implemented |
+| 99 | Everkeep | Not implemented |
+| 100 | The Interphos | Not implemented |
+| 100 | Recollection | Not implemented |
+| 100 | The Ageless Necropolis | Not implemented |
+| 100 | The Windward Wilds | Not implemented |
+| 100 | Hell on Rails | Not implemented |
+| 100 | The Unmaking | Not implemented |
