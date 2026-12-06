@@ -33,7 +33,8 @@ npm run preview  # serve the production build
 - [UX guidelines](docs/ux-guidelines.md)
 - [Architecture](docs/architecture.md)
 - [Content production and validation](docs/content-guidelines.md)
-- [Roadmap and MVP acceptance](docs/roadmap.md)
+- [Guide coverage by expansion](docs/roadmap.md)
+- [Product milestones and MVP acceptance](docs/product-acceptance.md)
 - [MVP implementation notes](docs/implementation.md)
 - [Agent instructions](AGENTS.md)
 

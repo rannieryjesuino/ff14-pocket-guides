@@ -49,4 +49,4 @@ The primary promise is rapid recognition and correct action: avoid deaths, massi
 
 No backend, database, login, autonomous generation, cross-device sync or heavy test suite for MVP. No requirement to implement every duty or every advanced strategy before launch. User-controlled local progress is not live game integration.
 
-See [UX guidelines](ux-guidelines.md), [architecture](architecture.md), [content guidelines](content-guidelines.md) and [roadmap](roadmap.md).
+See [UX guidelines](ux-guidelines.md), [architecture](architecture.md), [content guidelines](content-guidelines.md), the [coverage tracker](roadmap.md) and [MVP acceptance criteria](product-acceptance.md).
