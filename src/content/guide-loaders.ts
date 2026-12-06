@@ -12,6 +12,9 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'edens-gate-sepulture', difficulty: 'normal', load: () => import('./guides/edens-gate-sepulture').then((m) => m.edensGateSepulture) },
+  { dutyId: 'edens-verse-fulmination', difficulty: 'normal', load: () => import('./guides/edens-verse-fulmination').then((m) => m.edensVerseFulmination) },
+  { dutyId: 'edens-verse-furor', difficulty: 'normal', load: () => import('./guides/edens-verse-furor').then((m) => m.edensVerseFuror) },
   { dutyId: 'alphascape-v2', difficulty: 'normal', load: () => import('./guides/alphascape-v2').then((m) => m.alphascapeV2) },
   { dutyId: 'alphascape-v3', difficulty: 'normal', load: () => import('./guides/alphascape-v3').then((m) => m.alphascapeV3) },
   { dutyId: 'alphascape-v4', difficulty: 'normal', load: () => import('./guides/alphascape-v4').then((m) => m.alphascapeV4) },
@@ -35,6 +38,21 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'edens-gate-inundation',
     difficulty: 'normal',
     load: () => import('./guides/edens-gate-inundation').then((m) => m.edensGateInundation),
+  },
+  {
+    dutyId: 'edens-verse-iconoclasm',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-verse-iconoclasm').then((m) => m.edensVerseIconoclasm),
+  },
+  {
+    dutyId: 'edens-verse-refulgence',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-verse-refulgence').then((m) => m.edensVerseRefulgence),
+  },
+  {
+    dutyId: 'edens-promise-umbra',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-promise-umbra').then((m) => m.edensPromiseUmbra),
   },
   { dutyId: 'deltascape-v2', difficulty: 'normal', load: () => import('./guides/deltascape-v2').then((m) => m.deltascapeV2) },
   { dutyId: 'deltascape-v3', difficulty: 'normal', load: () => import('./guides/deltascape-v3').then((m) => m.deltascapeV3) },

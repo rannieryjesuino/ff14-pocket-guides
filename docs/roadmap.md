@@ -63,9 +63,9 @@ Snapshot: 2026-12-06.
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
-| Normal Raids | 36 | 9 | 0 | 27 |
+| Normal Raids | 36 | 3 | 0 | 33 |
 | Trials | 36 | 0 | 0 | 36 |
-| **Total** | **84** | **12** | **0** | **72** |
+| **Total** | **84** | **6** | **0** | **78** |
 
 #### Alliance Raids (24 players)
 
@@ -121,17 +121,17 @@ O2 and O3 are approved by Astri with partial Summary and Detailed coverage. O2's
 | 80 | E1 | Eden's Gate: Resurrection | Done |
 | 80 | E2 | Eden's Gate: Descent | Done |
 | 80 | E3 | Eden's Gate: Inundation | Done |
-| 80 | E4 | Eden's Gate: Sepulture | Not implemented |
-| 80 | E5 | Eden's Verse: Fulmination | Not implemented |
-| 80 | E6 | Eden's Verse: Furor | Not implemented |
-| 80 | E7 | Eden's Verse: Iconoclasm | Not implemented |
-| 80 | E8 | Eden's Verse: Refulgence | Not implemented |
-| 80 | E9 | Eden's Promise: Umbra | Not implemented |
+| 80 | E4 | Eden's Gate: Sepulture | Done |
+| 80 | E5 | Eden's Verse: Fulmination | Done |
+| 80 | E6 | Eden's Verse: Furor | Done |
+| 80 | E7 | Eden's Verse: Iconoclasm | Done |
+| 80 | E8 | Eden's Verse: Refulgence | Done |
+| 80 | E9 | Eden's Promise: Umbra | Done |
 | 80 | E10 | Eden's Promise: Litany | Not implemented |
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O12 and E1–E3 are Done, and E4–E12 are not implemented. O10–O12 and E1–E3 were approved by Ranniery with partial Summary and Detailed coverage; unresolved mechanics and source gaps remain listed in each guide. O4–O9 were approved by Ranniery with partial Summary and Detailed coverage; the individual guides preserve the unresolved sources and late-fight details. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O12 and E1–E9 are Done, and E10–E12 are not implemented. E4–E9 were approved by Ranniery with partial Summary and Detailed coverage; the moveset inventories retain gaps such as Titan’s uncharted patterns, Ramuh’s Ixion lanes, Furor’s later overlaps and late-fight source gaps. O10–O12 and E1–E3 were approved by Ranniery with partial Summary and Detailed coverage; unresolved mechanics and source gaps remain listed in each guide. O4–O9 were approved by Ranniery with partial Summary and Detailed coverage; the individual guides preserve the unresolved sources and late-fight details. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 
