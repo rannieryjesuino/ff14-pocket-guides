@@ -62,10 +62,10 @@ Snapshot: 2026-12-06.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
-| Alliance Raids | 12 | 3 | 0 | 9 |
-| Normal Raids | 36 | 3 | 0 | 33 |
+| Alliance Raids | 12 | 0 | 0 | 12 |
+| Normal Raids | 36 | 0 | 0 | 36 |
 | Trials | 36 | 0 | 0 | 36 |
-| **Total** | **84** | **6** | **0** | **78** |
+| **Total** | **84** | **0** | **0** | **84** |
 
 #### Alliance Raids (24 players)
 
@@ -80,11 +80,13 @@ Snapshot: 2026-12-06.
 | 70 | Return to Ivalice | The Royal City of Rabanastre | Done |
 | 70 | Return to Ivalice | The Ridorana Lighthouse | Done |
 | 70 | Return to Ivalice | The Orbonne Monastery | Done |
-| 80 | YoRHa: Dark Apocalypse | The Copied Factory | Not implemented |
-| 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Not implemented |
-| 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Not implemented |
+| 80 | YoRHa: Dark Apocalypse | The Copied Factory | Done |
+| 80 | YoRHa: Dark Apocalypse | The Puppets' Bunker | Done |
+| 80 | YoRHa: Dark Apocalypse | The Tower at Paradigm's Breach | Done |
 
 Nine Alliance Raid guides are approved. Syrcus Tower has complete Summary and Detailed coverage. The Labyrinth of the Ancients has four encounters with partial Summary and Detailed coverage. The World of Darkness and Dun Scaith have complete Summary and partial Detailed coverage. The Void Ark and The Weeping City of Mhach have complete Summary and partial Detailed coverage for all bosses plus approved partial interludes (Forward Port Ventilator and Headstone). The Royal City of Rabanastre is approved with partial Summary and Detailed coverage for its four bosses. The Ridorana Lighthouse and The Orbonne Monastery are approved. Detailed coverage remains partial for all eight bosses. Summary gaps remain for Yiazmat (Wind Azer Explosion and Face Off) and Ultima (Holy, the Dominions’ Bombardment and Ray of Light, and the exact relationship of Aspersory, Materialize, and Prevailing Current to the moving ewers).
+
+The three YoRHa guides were approved by Ranniery. Coverage is tracked by encounter; documented gaps and diagram limitations remain visible in each guide and moveset.
 
 #### Normal Raids (8 players)
 
@@ -127,11 +129,11 @@ O2 and O3 are approved by Astri with partial Summary and Detailed coverage. O2's
 | 80 | E7 | Eden's Verse: Iconoclasm | Done |
 | 80 | E8 | Eden's Verse: Refulgence | Done |
 | 80 | E9 | Eden's Promise: Umbra | Done |
-| 80 | E10 | Eden's Promise: Litany | Not implemented |
-| 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
-| 80 | E12 | Eden's Promise: Eternity | Not implemented |
+| 80 | E10 | Eden's Promise: Litany | Done |
+| 80 | E11 | Eden's Promise: Anamorphosis | Done |
+| 80 | E12 | Eden's Promise: Eternity | Done |
 
-All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O12 and E1–E9 are Done, and E10–E12 are not implemented. E4–E9 were approved by Ranniery with partial Summary and Detailed coverage; the moveset inventories retain gaps such as Titan’s uncharted patterns, Ramuh’s Ixion lanes, Furor’s later overlaps and late-fight source gaps. O10–O12 and E1–E3 were approved by Ranniery with partial Summary and Detailed coverage; unresolved mechanics and source gaps remain listed in each guide. O4–O9 were approved by Ranniery with partial Summary and Detailed coverage; the individual guides preserve the unresolved sources and late-fight details. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O12 and E1–E12 are Done. E10–E12 were approved by Ranniery with partial Summary and Detailed coverage; the moveset inventories retain uncharted attacks, overlaps, and source gaps. E4–E9 were approved by Ranniery with partial Summary and Detailed coverage; the moveset inventories retain gaps such as Titan’s uncharted patterns, Ramuh’s Ixion lanes, Furor’s later overlaps and late-fight source gaps. O10–O12 and E1–E3 were approved by Ranniery with partial Summary and Detailed coverage; unresolved mechanics and source gaps remain listed in each guide. O4–O9 were approved by Ranniery with partial Summary and Detailed coverage; the individual guides preserve the unresolved sources and late-fight details. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 
