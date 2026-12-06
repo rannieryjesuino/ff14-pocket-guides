@@ -11,6 +11,12 @@ import chadarnookCover from '../assets/sigmascape-v2-normal.webp';
 import guardianCover from '../assets/sigmascape-v3-normal.webp';
 import kefkaCover from '../assets/sigmascape-v4-normal.webp';
 import chaosCover from '../assets/alphascape-v1-normal.webp';
+import midgardsormrCover from '../assets/alphascape-v2-normal.webp';
+import omegaCover from '../assets/alphascape-v3-normal.webp';
+import omegaPairCover from '../assets/alphascape-v4-normal.webp';
+import edenPrimeCover from '../assets/edens-gate-resurrection-normal.webp';
+import voidwalkerCover from '../assets/edens-gate-descent-normal.webp';
+import leviathanEdenCover from '../assets/edens-gate-inundation-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -130,6 +136,12 @@ const dutyCovers = new Map<string, string>([
   ['sigmascape-v3:normal', guardianCover],
   ['sigmascape-v4:normal', kefkaCover],
   ['alphascape-v1:normal', chaosCover],
+  ['alphascape-v2:normal', midgardsormrCover],
+  ['alphascape-v3:normal', omegaCover],
+  ['alphascape-v4:normal', omegaPairCover],
+  ['edens-gate-resurrection:normal', edenPrimeCover],
+  ['edens-gate-descent:normal', voidwalkerCover],
+  ['edens-gate-inundation:normal', leviathanEdenCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

@@ -1,0 +1,232 @@
+import type { Moveset } from '../moveset';
+
+const researchedOn = '2026-12-06';
+const timeline = 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/05-shb/raid/e3n.txt';
+const triggers = 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/05-shb/raid/e3n.ts';
+const jpGuide = 'https://ff14a.net/raids-edens-gate-3';
+const consoleWiki = 'https://ffxiv.consolegameswiki.com/wiki/Eden%27s_Gate:_Inundation';
+const gamerEscape = 'https://ffxiv.gamerescape.com/wiki/Eden%27s_Gate:_Inundation';
+const fandom = 'https://finalfantasy.fandom.com/wiki/Eden%27s_Gate:_Inundation';
+const lodestone501 = 'https://na.finalfantasyxiv.com/lodestone/topics/detail/80445702aebf22a9a5a32ff2fd1b69dcdaf6ac06';
+
+export const edensGateInundationMoveset: Moveset = {
+  dutyId: 'edens-gate-inundation',
+  difficulty: 'normal',
+  researchedOn,
+  sources: [
+    { title: 'Cactbot Normal combat-log timeline', url: timeline, supports: 'Action names and observed relative encounter order, not exact in-game timings.', accessed: researchedOn },
+    { title: 'Cactbot Normal log triggers', url: triggers, supports: 'Normal action IDs, marker distinctions and player reactions.', accessed: researchedOn },
+    { title: 'FF14 攻略:ark Normal guide', url: jpGuide, supports: 'Independent Normal visual cues, sequences and mechanics.', accessed: researchedOn },
+    {
+      title: "FFXIV Console Games Wiki — Eden's Gate: Inundation",
+      url: consoleWiki,
+      supports: "Normal arena fall-off hazard, Tidal Roar, Rip Current, Temporary Current, Drenching Pulse, Freak Wave, Tidal Wave, Undersea Quake, Crashing Pulse, Tsunami waters debuffs, Maelstrom, and Spinning Dive (retrieved via search summaries).",
+      accessed: researchedOn,
+    },
+    {
+      title: "Gamer Escape — Eden's Gate: Inundation",
+      url: gamerEscape,
+      supports: "Normal encounter overview, dual-head auto-attacks, Tidal Roar, Rip Current, Temporary Current, Drenching Pulse, Freak Wave, Tidal Wave, Undersea Quake, Crashing Pulse, Tsunami debuffs (Surging/Smothering/Swirling/Splashing Waters), Maelstrom puddles, and Spinning Dive (retrieved via search summaries).",
+      accessed: researchedOn,
+    },
+    {
+      title: "Final Fantasy Wiki — Eden's Gate: Inundation",
+      url: fandom,
+      supports: "Normal duty overview (Leviathan), arena fall-off, dual-head tank attacks, Undersea Quake platform destruction/reformation, Maelstrom/Spinning Dive, and Normal-vs-Savage exclusions (retrieved via search summaries).",
+      accessed: researchedOn,
+    },
+    {
+      title: 'FINAL FANTASY XIV Official Lodestone — Patch 5.01 Notes',
+      url: lodestone501,
+      supports: "Official Patch 5.01 duty identification only: Eden's Gate: Inundation (Normal, Lv. 80, average item level 425, 8 players).",
+      accessed: researchedOn,
+    },
+  ],
+  sourceGap: 'No synced current-patch gameplay or direct combat logs inspected. Exact platform-reformation triggers, timing and range measurements, Rip Current secondary status, possible Vulnerability Up triggers and Maelstrom Heavy/Esuna interactions remain unverified. No hard enrage or adds are documented in the audited Normal sequence.',
+  audit: { on: researchedOn, by: 'Astri', method: 'fresh-session', encounters: ['leviathan'], added: 7, notes: 'Added seven missing resolution/platform/late-pattern entries; matched all four Tsunami solutions to Normal triggers and fixed Killer Wave and knockback distinctions.' },
+  encounters: [
+    {
+      encounterId: 'leviathan',
+      entries: [
+        { kind: 'transition', name: 'Paired late Temporary Currents', effect: 'On the split platform, two diagonal attacks can follow each other; change ends on your own side as the safe end changes.', sources: [timeline, jpGuide, consoleWiki], covers: 'temporary-current-paired' },
+        { kind: 'arena', name: 'Split side-strip platform', effect: 'When glowing heads close toward the center, Undersea Quake removes the middle (3FCF); use the side strips, distributing support.', sources: [timeline, triggers, jpGuide], covers: 'undersea-quake-middle' },
+        { kind: 'arena', name: 'Center-strip platform', effect: 'When the glowing heads swing outward, Undersea Quake removes both outer strips (3FD0); stay in the middle until they return.', sources: [timeline, triggers, jpGuide], covers: 'undersea-quake-sides' },
+        { kind: 'cast', name: 'Splashing Tsunami and Swirling Tsunami', effect: 'After the stack, marked Splashing circles spread while allies avoid the separate Swirling player-centered donut; then handle the second knockback.', sources: [timeline, triggers, jpGuide], covers: 'tsunami' },
+        { kind: 'cast', name: 'Smothering Tsunami', effect: 'Resolves as a shareable stack marker after the first Surging knockback, before the spread and donut.', sources: [timeline, triggers, jpGuide], covers: 'tsunami' },
+        { kind: 'cast', name: 'Surging Tsunami', effect: 'The marked players each originate a knockback, one before and one after the stack and spread/donut effects; aim the safe landing from each origin.', sources: [timeline, triggers, jpGuide], covers: 'tsunami' },
+        { kind: 'cast', name: 'Monster Wave', effect: 'Ground circles resolve after Drenching Pulse or Crashing Pulse; move out before reacting to the paired spread or stack.', sources: [timeline, jpGuide], covers: 'drenching-pulse' },
+        {
+          kind: 'arena',
+          name: 'Open square platform edge',
+          effect: 'Square platform with unguarded outer edges; walking or being knocked off kills players, though fallen party members can be resurrected after a short delay.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          lethal: true,
+          covers: 'tidal-wave',
+        },
+        {
+          kind: 'cast',
+          name: 'Dual-head auto-attacks (unnamed)',
+          effect: "Leviathan's two heads continuously strike both the main tank and off-tank with auto-attacks throughout the encounter.",
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'rip-current',
+        },
+        {
+          kind: 'cast',
+          name: 'Tidal Roar',
+          effect: 'Unavoidable arena-wide magical damage hitting the entire party; requires healing and mitigation. Also reported as the raidwide attack after Maelstrom in Normal.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'tidal-roar',
+        },
+        {
+          kind: 'cast',
+          name: 'Rip Current',
+          effect: 'Single-hit linear tankbuster tethered/targeted on the main enmity target (main tank), firing a straight-line blast of water across the platform; the tank mitigates and aims it away from the party. Sources distinguish Normal (single hit, no Magic Vulnerability Up swap) from Savage, though exact debuff absence needs raw log/e3n.txt audit.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'rip-current',
+        },
+        {
+          kind: 'cast',
+          name: 'Temporary Current',
+          effect: "Leviathan sways its body and charges one head to fire an extremely wide diagonal linear AoE across a large portion of the platform from a front corner; move to the safe corner/side to avoid damage. Later phases can chain two currents while the center is absent.",
+          sources: [consoleWiki, gamerEscape, fandom],
+          lethal: true,
+          covers: 'temporary-current',
+        },
+        {
+          kind: 'cast',
+          name: 'Drenching Pulse',
+          effect: 'Ground AoEs resolve as Monster Wave, followed by Freak Wave spreads. Move off the baited circles and then separate to avoid overlapping spread markers.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'drenching-pulse',
+        },
+        {
+          kind: 'cast',
+          name: 'Freak Wave',
+          effect: 'Follow-up circular spread AoEs targeting players immediately after Drenching Pulse, requiring players to separate so circles do not overlap. Cactbot identifies the Normal spread resolution as Freak Wave (3FCB).',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'drenching-pulse',
+        },
+        {
+          kind: 'cast',
+          name: 'Tidal Wave',
+          effect: "Spawns a large water spout/wall on an outer edge (documented as east or west; whether north/south can occur in Normal is unverified) and unleashes a heavy directional knockback across the platform; stand close to the spout so the push lands safely on the platform, or use knockback immunity (Arm's Length / Surecast).",
+          sources: [consoleWiki, gamerEscape, fandom],
+          lethal: true,
+          covers: 'tidal-wave',
+        },
+        {
+          kind: 'cast',
+          name: 'Undersea Quake',
+          effect: "Leviathan's heads glow blue and slam into the arena, destroying either the outer flanks (move to the center) or the middle section (move to the left/right outer strips). Players standing on collapsing sections die.",
+          sources: [consoleWiki, gamerEscape, fandom],
+          lethal: true,
+          covers: 'undersea-quake-sides',
+        },
+        {
+          kind: 'arena',
+          name: 'Destroyed platform sections (shrunk / split arena)',
+          effect: 'Undersea Quake temporarily removes either the left and right flanks (leaving a central strip) or the middle (splitting the arena into two isolated side strips), introducing interior drop-off edges and restricting movement space until the platform reforms.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          lethal: true,
+          covers: 'undersea-quake-sides',
+        },
+        {
+          kind: 'transition',
+          name: 'Platform reformation',
+          effect: 'Destroyed sections of the platform are restored to the full square arena after the restricted-platform sequence; exact timing and trigger relative to Temporary Current, Tsunami, and Maelstrom require e3n.txt verification.',
+          sources: [consoleWiki, fandom],
+        },
+        {
+          kind: 'cast',
+          name: 'Crashing Pulse',
+          effect: 'Places ground-targeted AoE circles under players (typically on the reduced platform after Undersea Quake), followed immediately by a party stack marker; bait puddles cleanly and then group together to share the stack damage. The Normal timeline records Crashing Pulse (3FC9), Monster Wave (3FCA), then Killer Wave (3FCC).',
+          sources: [consoleWiki, gamerEscape],
+          covers: 'crashing-pulse',
+        },
+        {
+          kind: 'cast',
+          name: 'Killer Wave',
+          effect: 'Normal stack hit after Crashing Pulse and Monster Wave; group on the marked target once the baited circles resolve.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'crashing-pulse',
+        },
+        {
+          kind: 'cast',
+          name: 'Tsunami',
+          effect: 'Arena-wide attack and phase mechanic that applies four water-themed debuffs (Surging Waters, Smothering Waters, Swirling Waters, Splashing Waters) to party members to resolve sequentially. Normal resolves Surging knockback, Smothering stack, Splashing spreads and Swirling donut together, then a second Surging.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'debuff',
+          name: 'Surging Waters',
+          effect: 'Tsunami debuff (Gamer Escape notes 1 tank and 1 DPS with staggered timers); on expiration, triggers a knockback centered on the affected player, requiring careful positioning so players are not pushed off the platform.',
+          sources: [consoleWiki, gamerEscape],
+          lethal: true,
+          covers: 'tsunami',
+        },
+        {
+          kind: 'debuff',
+          name: 'Smothering Waters',
+          effect: 'Tsunami debuff (Gamer Escape notes a healer); on expiration, resolves as a delayed stack marker requiring party members to group together to share damage.',
+          sources: [consoleWiki, gamerEscape],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'debuff',
+          name: 'Swirling Waters',
+          effect: 'Tsunami debuff (Gamer Escape notes a DPS); on expiration, resolves as a donut AoE (safe inside or far outside the ring), requiring positioning so the ring avoids teammates.',
+          sources: [consoleWiki, gamerEscape],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'debuff',
+          name: 'Splashing Waters',
+          effect: 'Tsunami debuff applied to multiple players (Gamer Escape notes multiple DPS, a tank, and a healer); on expiration, resolves as individual circular spread AoEs requiring players to separate.',
+          sources: [consoleWiki, gamerEscape],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'transition',
+          name: 'Maelstrom (untargetable dive phase)',
+          effect: 'Leviathan becomes untargetable and submerges, spawning expanding water puddles on the floor and blue water portals at arena edges for line-dive attacks before returning with a raidwide attack.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'maelstrom',
+        },
+        {
+          kind: 'arena',
+          name: 'Maelstrom expanding water puddles',
+          effect: 'Swirling water puddles spawn across the platform during Maelstrom and rapidly expand into large circular floor hazards; avoid standing in them while dodging dives.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'maelstrom',
+        },
+        {
+          kind: 'debuff',
+          name: 'Heavy / Dropsy (Maelstrom puddle debuff — exact Normal status unverified)',
+          effect: 'The Normal wiki reports Dropsy from the expanding pools. Other status/cleansability is not established; avoid pools regardless.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'maelstrom',
+        },
+        {
+          kind: 'cast',
+          name: 'Spinning Dive',
+          effect: 'During Maelstrom, blue water portals appear at the platform edges telegraphing straight-line/half-arena charges by Leviathan across the platform; move to the unoccupied side/quadrant while avoiding puddles. The Normal timeline shows two Spinning Dives in each Maelstrom phase.',
+          sources: [consoleWiki, gamerEscape, fandom],
+          covers: 'maelstrom',
+        },
+        {
+          kind: 'debuff',
+          name: 'Vulnerability Up',
+          effect: 'Avoidable attacks such as Spinning Dive can apply Vulnerability Up; exact Normal casts that inflict Vulnerability Up require raw log/e3n.txt verification.',
+          sources: [gamerEscape, fandom],
+        },
+        {
+          kind: 'transition',
+          name: 'Late-fight mechanic loop',
+          effect: 'After Tsunami and Maelstrom, Normal can repeat core mechanics including the split-platform sequence; timing is not claimed.',
+          sources: [consoleWiki, gamerEscape],
+        },
+      ],
+    },
+  ],
+};

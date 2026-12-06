@@ -12,12 +12,30 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'alphascape-v2', difficulty: 'normal', load: () => import('./guides/alphascape-v2').then((m) => m.alphascapeV2) },
+  { dutyId: 'alphascape-v3', difficulty: 'normal', load: () => import('./guides/alphascape-v3').then((m) => m.alphascapeV3) },
+  { dutyId: 'alphascape-v4', difficulty: 'normal', load: () => import('./guides/alphascape-v4').then((m) => m.alphascapeV4) },
   { dutyId: 'deltascape-v4', difficulty: 'normal', load: () => import('./guides/deltascape-v4').then((m) => m.deltascapeV4) },
   { dutyId: 'sigmascape-v1', difficulty: 'normal', load: () => import('./guides/sigmascape-v1').then((m) => m.sigmascapeV1) },
   { dutyId: 'sigmascape-v2', difficulty: 'normal', load: () => import('./guides/sigmascape-v2').then((m) => m.sigmascapeV2) },
   { dutyId: 'sigmascape-v3', difficulty: 'normal', load: () => import('./guides/sigmascape-v3').then((m) => m.sigmascapeV3) },
   { dutyId: 'sigmascape-v4', difficulty: 'normal', load: () => import('./guides/sigmascape-v4').then((m) => m.sigmascapeV4) },
   { dutyId: 'alphascape-v1', difficulty: 'normal', load: () => import('./guides/alphascape-v1').then((m) => m.alphascapeV1) },
+  {
+    dutyId: 'edens-gate-resurrection',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-gate-resurrection').then((m) => m.edensGateResurrection),
+  },
+  {
+    dutyId: 'edens-gate-descent',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-gate-descent').then((m) => m.edensGateDescent),
+  },
+  {
+    dutyId: 'edens-gate-inundation',
+    difficulty: 'normal',
+    load: () => import('./guides/edens-gate-inundation').then((m) => m.edensGateInundation),
+  },
   { dutyId: 'deltascape-v2', difficulty: 'normal', load: () => import('./guides/deltascape-v2').then((m) => m.deltascapeV2) },
   { dutyId: 'deltascape-v3', difficulty: 'normal', load: () => import('./guides/deltascape-v3').then((m) => m.deltascapeV3) },
   { dutyId: 'deltascape-v1', difficulty: 'normal', load: () => import('./guides/deltascape-v1').then((m) => m.deltascapeV1) },
