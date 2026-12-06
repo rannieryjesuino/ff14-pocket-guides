@@ -12,6 +12,9 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'the-abyssal-fracture', difficulty: 'normal', load: () => import('./guides/the-abyssal-fracture').then((m) => m.abyssalFracture) },
+  { dutyId: 'the-gilded-araya', difficulty: 'normal', load: () => import('./guides/the-gilded-araya').then((m) => m.gildedAraya) },
+  { dutyId: 'asphodelos-2', difficulty: 'normal', load: () => import('./guides/asphodelos-2').then((m) => m.asphodelos2) },
   { dutyId: 'storms-crown', difficulty: 'normal', load: () => import('./guides/storms-crown').then((m) => m.stormsCrown) },
   { dutyId: 'mount-ordeals', difficulty: 'normal', load: () => import('./guides/mount-ordeals').then((m) => m.mountOrdeals) },
   { dutyId: 'the-voidcast-dais', difficulty: 'normal', load: () => import('./guides/the-voidcast-dais').then((m) => m.voidcastDais) },
@@ -109,6 +112,17 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'the-tower-at-paradigms-breach',
     difficulty: 'normal',
     load: () => import('./guides/the-tower-at-paradigms-breach').then((m) => m.theTowerAtParadigmsBreach),
+  },
+  { dutyId: 'aglaia', difficulty: 'normal', load: () => import('./guides/aglaia').then((m) => m.aglaia) },
+  {
+    dutyId: 'euphrosyne',
+    difficulty: 'normal',
+    load: () => import('./guides/euphrosyne').then((m) => m.euphrosyne),
+  },
+  {
+    dutyId: 'thaleia',
+    difficulty: 'normal',
+    load: () => import('./guides/thaleia').then((m) => m.thaleia),
   },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },

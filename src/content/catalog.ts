@@ -555,6 +555,59 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'aglaia',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Byregot', "Rhalgr's Emissary", 'Rhalgr', 'Lion of Aglaia', 'Lioness of Aglaia', 'Azeyma', "Nald'thal"],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Aglaia',
+        level: 90,
+        itemLevel: 565,
+        partySize: 24,
+        patch: '6.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'euphrosyne',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Nophica', 'Althyk', 'Nymeia', 'Halone', 'Menphina'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Euphrosyne',
+        level: 90,
+        itemLevel: 595,
+        partySize: 24,
+        patch: '6.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'thaleia',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Thaliak', 'Llymlaen', 'Oschon', 'Eulogia'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Thaleia',
+        level: 90,
+        itemLevel: 625,
+        partySize: 24,
+        patch: '6.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Alexander: Gordias) ──
   {
@@ -928,6 +981,10 @@ export const duties: Duty[] = [
   { id: 'mount-ordeals', type: 'trial', expansion: 'ew', bosses: ['Rubicante'], variants: [{ difficulty: 'normal', name: 'Mount Ordeals', level: 90, partySize: 8, patch: '6.3', roulettes: ['trials'] }] },
 
   { id: 'the-voidcast-dais', type: 'trial', expansion: 'ew', bosses: ['Golbez'], variants: [{ difficulty: 'normal', name: 'The Voidcast Dais', level: 90, partySize: 8, patch: '6.4', roulettes: ['trials'] }] },
+
+  { id: 'the-abyssal-fracture', type: 'trial', expansion: 'ew', bosses: ['Zeromus'], variants: [{ difficulty: 'normal', name: 'The Abyssal Fracture', level: 90, partySize: 8, patch: '6.5', roulettes: ['trials'] }] },
+
+  { id: 'the-gilded-araya', type: 'trial', expansion: 'ew', bosses: ['Asura'], variants: [{ difficulty: 'normal', name: 'The Gilded Araya', level: 90, partySize: 8, patch: '6.55', roulettes: ['trials'] }] },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
