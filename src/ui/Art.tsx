@@ -29,6 +29,18 @@ import paradigmsBreachCover from '../assets/the-tower-at-paradigms-breach-normal
 import shadowkeeperCover from '../assets/edens-promise-litany-normal.webp';
 import fatebreakerCover from '../assets/edens-promise-anamorphosis-normal.webp';
 import edensPromiseCover from '../assets/edens-promise-eternity-normal.webp';
+import theDarkInsideEndwalkerCover from '../assets/the-dark-inside-normal.webp';
+import theMothercrystalEndwalkerCover from '../assets/the-mothercrystal-normal.webp';
+import theFinalDayEndwalkerCover from '../assets/the-final-day-normal.webp';
+import stormsCrownEndwalkerCover from '../assets/storms-crown-normal.webp';
+import mountOrdealsEndwalkerCover from '../assets/mount-ordeals-normal.webp';
+import theVoidcastDaisEndwalkerCover from '../assets/the-voidcast-dais-normal.webp';
+import aglaiaEndwalkerCover from '../assets/aglaia-normal.webp';
+import euphrosyneEndwalkerCover from '../assets/euphrosyne-normal.webp';
+import thaleiaEndwalkerCover from '../assets/thaleia-normal.webp';
+import theAbyssalFractureEndwalkerCover from '../assets/the-abyssal-fracture-normal.webp';
+import theGildedArayaEndwalkerCover from '../assets/the-gilded-araya-normal.webp';
+import asphodelos2EndwalkerCover from '../assets/asphodelos-2-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -166,6 +178,18 @@ const dutyCovers = new Map<string, string>([
   ['edens-promise-litany:normal', shadowkeeperCover],
   ['edens-promise-anamorphosis:normal', fatebreakerCover],
   ['edens-promise-eternity:normal', edensPromiseCover],
+  ['the-dark-inside:normal', theDarkInsideEndwalkerCover],
+  ['the-mothercrystal:normal', theMothercrystalEndwalkerCover],
+  ['the-final-day:normal', theFinalDayEndwalkerCover],
+  ['storms-crown:normal', stormsCrownEndwalkerCover],
+  ['mount-ordeals:normal', mountOrdealsEndwalkerCover],
+  ['the-voidcast-dais:normal', theVoidcastDaisEndwalkerCover],
+  ['aglaia:normal', aglaiaEndwalkerCover],
+  ['euphrosyne:normal', euphrosyneEndwalkerCover],
+  ['thaleia:normal', thaleiaEndwalkerCover],
+  ['the-abyssal-fracture:normal', theAbyssalFractureEndwalkerCover],
+  ['the-gilded-araya:normal', theGildedArayaEndwalkerCover],
+  ['asphodelos-2:normal', asphodelos2EndwalkerCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

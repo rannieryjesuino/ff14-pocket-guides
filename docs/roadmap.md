@@ -171,11 +171,11 @@ Use the [guide registry](../src/content/guide-loaders.ts), [catalog](../src/cont
 
 ## Endwalker
 
-In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 and P2 Normal are approved; P1 Savage exists but is not counted. P2 covers selected mechanics in Summary only. The Gilded Araya is included from patch 6.55. [Official 6.55 patch notes](https://na.finalfantasyxiv.com/lodestone/topics/detail/8e7360878c6a7c3209614b36a801a783f74ff21d).
+In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 and P2 Normal are approved; P2 was reviewed by Astri and approved by Ranniery. P1 Savage exists but is not counted. P2 covers selected mechanics in Summary only. The Gilded Araya is included from patch 6.55. [Official 6.55 patch notes](https://na.finalfantasyxiv.com/lodestone/topics/detail/8e7360878c6a7c3209614b36a801a783f74ff21d).
 
 ### Alliance Raids
 
-Aglaia, Euphrosyne and Thaleia are approved by Astri. All three retain encounter-level coverage gaps; Euphrosyne has no Detailed coverage and its two transit encounters have no cards.
+Aglaia, Euphrosyne and Thaleia were reviewed by Astri and approved by Ranniery. All three retain encounter-level coverage gaps; Euphrosyne has no Detailed coverage and its two transit encounters have no cards.
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
@@ -202,7 +202,7 @@ Aglaia, Euphrosyne and Thaleia are approved by Astri. All three retain encounter
 
 ### Trials
 
-All eight Endwalker Normal Trials are approved by Astri. The Abyssal Fracture and The Gilded Araya cover selected mechanics in Summary; Detailed is not yet authored. The Mothercrystal has complete Summary and partial Detailed coverage; The Dark Inside and The Final Day retain partial Summary and Detailed coverage. Storm's Crown, Mount Ordeals and The Voidcast Dais cover selected mechanics in Summary; Detailed is not yet authored. See each moveset for gaps and uncertainty.
+All eight Endwalker Normal Trials were reviewed by Astri and approved by Ranniery. The Abyssal Fracture and The Gilded Araya cover selected mechanics in Summary; Detailed is not yet authored. The Mothercrystal has complete Summary and partial Detailed coverage; The Dark Inside and The Final Day retain partial Summary and Detailed coverage. Storm's Crown, Mount Ordeals and The Voidcast Dais cover selected mechanics in Summary; Detailed is not yet authored. See each moveset for gaps and uncertainty.
 
 | Level | Duty | Status |
 | ---: | --- | --- |

@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial P2 Normal guide based on documentary sources and an independent pre-card audit; no footage, combat log or in-game verification. Flood layout and later combinations remain inventory gaps.' },
   encounters: [{ id: 'hippokampos', name: 'Hippokampos', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'For Spoken Cataract, stand behind the head cleave and beside the body line. Pair for Predatory Sight; watch the detached head’s delayed half and separate the tank flare from the line stack.',
