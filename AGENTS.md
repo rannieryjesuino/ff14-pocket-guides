@@ -10,7 +10,8 @@ This repository is FF14 Pocket Guides, an unofficial FFXIV visual companion. The
 - [Art direction and generation](docs/art-direction.md) (when working on decorative artwork)
 - [Architecture](docs/architecture.md)
 - [Content guidelines](docs/content-guidelines.md)
-- [Roadmap](docs/roadmap.md)
+- [Guide coverage by expansion](docs/roadmap.md)
+- [Product milestones and MVP acceptance](docs/product-acceptance.md)
 - [MVP v1 retrospective](docs/mvp-v1-retrospective.md) (historical context for the approved v2 refinements)
 
 These documents are the current source of truth. Distinguish approved requirements from proposed implementation details. If instructions conflict or the requested change materially alters scope, explain and ask the maintainer. Update relevant documentation when a new decision is approved.
