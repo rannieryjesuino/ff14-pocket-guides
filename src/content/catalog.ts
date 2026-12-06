@@ -672,8 +672,71 @@ export const duties: Duty[] = [
   { id: 'sigmascape-v2', type: 'normal-raid', expansion: 'sb', bosses: ['Chadarnook'], variants: [{ difficulty: 'normal', name: 'Sigmascape V2.0', shortName: 'O6N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
   { id: 'sigmascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ['Guardian'], variants: [{ difficulty: 'normal', name: 'Sigmascape V3.0', shortName: 'O7N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
   { id: 'sigmascape-v4', type: 'normal-raid', expansion: 'sb', bosses: ['Kefka'], variants: [{ difficulty: 'normal', name: 'Sigmascape V4.0', shortName: 'O8N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
+  { id: 'alphascape-v2', type: 'normal-raid', expansion: 'sb', bosses: ["Midgardsormr"], variants: [{ difficulty: 'normal', name: 'Alphascape V2.0', shortName: 'O10N', level: 70, itemLevel: 355, partySize: 8, patch: '4.4', roulettes: ['normal-raids'] }] },
+  { id: 'alphascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ["Omega"], variants: [{ difficulty: 'normal', name: 'Alphascape V3.0', shortName: 'O11N', level: 70, itemLevel: 355, partySize: 8, patch: '4.4', roulettes: ['normal-raids'] }] },
+  { id: 'alphascape-v4', type: 'normal-raid', expansion: 'sb', bosses: ["Omega-M & Omega-F"], variants: [{ difficulty: 'normal', name: 'Alphascape V4.0', shortName: 'O12N', level: 70, itemLevel: 355, partySize: 8, patch: '4.4', roulettes: ['normal-raids'] }] },
   { id: 'alphascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Chaos'], variants: [{ difficulty: 'normal', name: 'Alphascape V1.0', shortName: 'O9N', level: 70, itemLevel: 355, partySize: 8, patch: '4.4', roulettes: ['normal-raids'] }] },
   { id: 'deltascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ['Halicarnassus'], variants: [{ difficulty: 'normal', name: 'Deltascape V3.0', shortName: 'O3N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+
+  // ── Normal raids (Eden's Gate) ──
+  {
+    id: 'edens-gate-resurrection',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Eden Prime'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Gate: Resurrection",
+        shortName: 'E1N',
+        level: 80,
+        itemLevel: 425,
+        partySize: 8,
+        patch: '5.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Eden's Gate) ──
+  {
+    id: 'edens-gate-descent',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Voidwalker'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Gate: Descent",
+        shortName: 'E2N',
+        level: 80,
+        itemLevel: 425,
+        partySize: 8,
+        patch: '5.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Eden's Gate) ──
+  {
+    id: 'edens-gate-inundation',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Leviathan'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Gate: Inundation",
+        shortName: 'E3N',
+        level: 80,
+        itemLevel: 425,
+        partySize: 8,
+        patch: '5.01',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(

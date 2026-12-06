@@ -138,3 +138,8 @@ it.each(['deltascape-v4', 'sigmascape-v1', 'sigmascape-v2', 'sigmascape-v3', 'si
   expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
   expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
 });
+
+it.each(['alphascape-v2', 'alphascape-v3', 'alphascape-v4', 'edens-gate-resurrection', 'edens-gate-descent', 'edens-gate-inundation'])('uses the exact Normal Omega/Eden cover for %s', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});

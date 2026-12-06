@@ -1,6 +1,12 @@
+import { alphascapeV2Moveset } from './alphascape-v2';
+import { alphascapeV3Moveset } from './alphascape-v3';
+import { alphascapeV4Moveset } from './alphascape-v4';
 import { sigmascapeV3Moveset } from './sigmascape-v3';
 import { sigmascapeV4Moveset } from './sigmascape-v4';
 import { alphascapeV1Moveset } from './alphascape-v1';
+import { edensGateResurrectionMoveset } from './edens-gate-resurrection';
+import { edensGateDescentMoveset } from './edens-gate-descent';
+import { edensGateInundationMoveset } from './edens-gate-inundation';
 import { deltascapeV4Moveset } from './deltascape-v4';
 import { sigmascapeV1Moveset } from './sigmascape-v1';
 import { sigmascapeV2Moveset } from './sigmascape-v2';
@@ -66,9 +72,15 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  alphascapeV2Moveset,
+  alphascapeV3Moveset,
+  alphascapeV4Moveset,
   sigmascapeV3Moveset,
   sigmascapeV4Moveset,
   alphascapeV1Moveset,
+  edensGateResurrectionMoveset,
+  edensGateDescentMoveset,
+  edensGateInundationMoveset,
   deltascapeV4Moveset,
   sigmascapeV1Moveset,
   sigmascapeV2Moveset,
