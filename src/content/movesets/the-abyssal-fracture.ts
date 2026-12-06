@@ -1,0 +1,50 @@
+import type { Moveset } from '../moveset';
+const wiki = 'https://ffxiv.consolegameswiki.com/wiki/The_Abyssal_Fracture';
+const estnn = 'https://estnn.com/ffxiv-the-abyssal-fracture-guide/';
+const official = 'https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/dd8721dfa4b/';
+const date = '2026-12-06';
+export const abyssalFractureMoveset: Moveset = {
+  dutyId: 'the-abyssal-fracture', difficulty: 'normal', researchedOn: date,
+  sources: [
+    { title: 'FFXIV Wiki — The Abyssal Fracture', url: wiki, accessed: date, supports: 'Normal encounter abilities and statuses.' },
+    { title: 'ESTNN — The Abyssal Fracture Normal', url: estnn, accessed: date, supports: 'Normal encounter mechanics and responses.' },
+    { title: 'Lodestone — The Abyssal Fracture', url: official, accessed: date, supports: 'Official duty metadata.' },
+  ],
+  sourceGap: 'Written accounts only; no direct fight footage, log or in-game verification. Sources differ on Sable Thread hit count and Doom duration; later timings are not independently established.',
+  audit: { on: date, by: '/root/audit_abyssal (GPT-6.1 Terra high)', method: 'subagent', encounters: ['zeromus'], added: 5, notes: 'Added Akh Rhai, Flesh Wound, Bury, Roar and Primal Roar; corrected Big Crunch. Written Normal sources only; no direct footage or log.' },
+  encounters: [{ encounterId: 'zeromus', entries: [
+    { kind: 'arena', name: 'Open edge', effect: 'Players can fall from the platform and die.', sources: [wiki], lethal: true },
+    { kind: 'cast', name: 'Abyssal Nox', effect: 'Party falls to 1 HP and receives Doom while rays mark exploding circles.', sources: [wiki, estnn], lethal: true, covers: 'nox' },
+    { kind: 'debuff', name: 'Doom', effect: 'Heal each affected player to full before the status expires.', sources: [wiki, estnn], lethal: true, covers: 'nox' },
+    { kind: 'cast', name: 'Sable Thread', effect: 'A repeated line stack targets the party; the wiki says the closest two players take more damage.', sources: [wiki, estnn], covers: 'sable' },
+    { kind: 'cast', name: 'Visceral Whirl', effect: 'Perpendicular claw lines leave triangular safe regions.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Dark Matter', effect: 'A tank receives a heavy area tankbuster.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Flare', effect: 'The party shares a tower, followed by radial lines from the fireball.', sources: [wiki, estnn], covers: 'flare' },
+    { kind: 'cast', name: 'Nox', effect: 'Two players bait repeated chasing circles away from others; the name is given by the wiki.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Void Bio', effect: 'Poison bubbles move across the arena, leaving gaps to dodge through.', sources: [wiki, estnn] },
+    { kind: 'add', name: 'Toxic Bubbles', effect: 'Moving poison orbs overlap a later Visceral Whirl; the name is given by the wiki.', sources: [wiki, estnn] },
+    { kind: 'debuff', name: 'Pollen', effect: 'Contact with poison bubbles applies damage over time.', sources: [wiki] },
+    { kind: 'cast', name: 'Big Bang', effect: 'Baited and random circles precede party damage, debuffs and a transition.', sources: [wiki, estnn] },
+    { kind: 'debuff', name: 'Big Bounce', effect: 'Some players take damage over time after Big Bang.', sources: [wiki] },
+    { kind: 'debuff', name: 'Acceleration Bomb', effect: 'Stop moving and using actions when the timer expires.', sources: [wiki, estnn] },
+    { kind: 'debuff', name: 'Beckoning Dark / The Dark Beckons', effect: 'A party stack resolves after the bomb.', sources: [wiki, estnn] },
+    { kind: 'debuff', name: 'Divisive Dark / The Dark Divides', effect: 'Everyone spreads after the stack.', sources: [wiki, estnn] },
+    { kind: 'debuff', name: 'HP Penalty', effect: 'Maximum HP is reduced after Big Bang.', sources: [wiki] },
+    { kind: 'cast', name: 'Meteor Impact', effect: 'Each player stretches a central meteor tether and separates their line from others.', sources: [wiki, estnn], lethal: true, covers: 'meteor-impact' },
+    { kind: 'debuff', name: 'Blunt Resistance Down', effect: 'Meteor Impact applies a resistance penalty.', sources: [wiki] },
+    { kind: 'cast', name: 'Black Hole / Fractured Eventide', effect: 'An expanding corner black hole overlaps a rotating beam; stay out and follow behind the beam.', sources: [wiki, estnn], lethal: true },
+    { kind: 'cast', name: 'Void Meteor', effect: 'Proximity impacts leave meteors; later stretched tether lines must avoid them before they explode.', sources: [wiki, estnn] },
+    { kind: 'arena', name: 'Cracked meteors', effect: 'Tether lines crossing meteors cause explosions; the meteors later detonate.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Big Crunch', effect: 'Circles precede raidwide damage and an arena transition; HP Penalty is removed and Big Bounce damage follows.', sources: [wiki] },
+    { kind: 'cast', name: 'Rend the Rift', effect: 'Arena hazards and baited attacks appear in the later phase.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Nostalgia', effect: 'Repeated party-wide damage requires healing.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Flow of the Abyss', effect: 'A fissure lane overlaps baited persistent player circles.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Chasmic Nails', effect: 'Sequential cones resolve; move into a cleared area.', sources: [wiki, estnn] },
+    { kind: 'cast', name: 'Akh Rhai', effect: 'Player markers leave persistent ground areas during Flow of the Abyss.', sources: [wiki] },
+    { kind: 'debuff', name: 'Flesh Wound', effect: 'Chasmic Nails can apply a damage-over-time status removable with Esuna.', sources: [wiki] },
+    { kind: 'cast', name: 'Bury', effect: 'A component of Nostalgia dealing party damage.', sources: [wiki] },
+    { kind: 'cast', name: 'Roar', effect: 'A component of Nostalgia dealing party damage.', sources: [wiki] },
+    { kind: 'cast', name: 'Primal Roar', effect: 'A component of Nostalgia dealing party damage.', sources: [wiki] },
+    { kind: 'transition', name: 'Later repeats', effect: 'Mechanics recur in later combinations.', sources: [wiki] },
+  ] }],
+};

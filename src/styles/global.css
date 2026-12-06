@@ -1261,6 +1261,7 @@ select,
   display: none;
 }
 .boss-chip {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
