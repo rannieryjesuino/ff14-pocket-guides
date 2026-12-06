@@ -58,14 +58,14 @@ Status definitions (reuse the existing content model; do not introduce a separat
 
 Source of truth: [registered guides](../src/content/index.ts), their validation and encounter coverage metadata, and the [catalog](../src/content/catalog.ts). Update this checklist and the totals when a guide is added, its coverage changes or the maintainer approves it. Do not infer approval from implementation or catalog presence. Follow the mandatory [guide-approval skill](../.agents/skills/guide-approval/SKILL.md): update Pending review during implementation, then synchronize approved guide metadata and Done rows/totals on the PR head before an authorized merge.
 
-Snapshot: 2026-12-04.
+Snapshot: 2026-12-06.
 
 | Roulette | Total | Not implemented | Pending review | Done |
 | --- | ---: | ---: | ---: | ---: |
 | Alliance Raids | 12 | 3 | 0 | 9 |
-| Normal Raids | 36 | 21 | 0 | 15 |
+| Normal Raids | 36 | 15 | 0 | 21 |
 | Trials | 36 | 0 | 0 | 36 |
-| **Total** | **84** | **24** | **0** | **60** |
+| **Total** | **84** | **18** | **0** | **66** |
 
 #### Alliance Raids (24 players)
 
@@ -109,12 +109,12 @@ O2 and O3 are approved by Astri with partial Summary and Detailed coverage. O2's
 | 70 | O1 | Deltascape V1.0 | Done |
 | 70 | O2 | Deltascape V2.0 | Done |
 | 70 | O3 | Deltascape V3.0 | Done |
-| 70 | O4 | Deltascape V4.0 | Not implemented |
-| 70 | O5 | Sigmascape V1.0 | Not implemented |
-| 70 | O6 | Sigmascape V2.0 | Not implemented |
-| 70 | O7 | Sigmascape V3.0 | Not implemented |
-| 70 | O8 | Sigmascape V4.0 | Not implemented |
-| 70 | O9 | Alphascape V1.0 | Not implemented |
+| 70 | O4 | Deltascape V4.0 | Done |
+| 70 | O5 | Sigmascape V1.0 | Done |
+| 70 | O6 | Sigmascape V2.0 | Done |
+| 70 | O7 | Sigmascape V3.0 | Done |
+| 70 | O8 | Sigmascape V4.0 | Done |
+| 70 | O9 | Alphascape V1.0 | Done |
 | 70 | O10 | Alphascape V2.0 | Not implemented |
 | 70 | O11 | Alphascape V3.0 | Not implemented |
 | 70 | O12 | Alphascape V4.0 | Not implemented |
@@ -131,7 +131,7 @@ O2 and O3 are approved by Astri with partial Summary and Detailed coverage. O2's
 | 80 | E11 | Eden's Promise: Anamorphosis | Not implemented |
 | 80 | E12 | Eden's Promise: Eternity | Not implemented |
 
-All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O3 are Done and 21 are not implemented. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
+All 12 Alexander normal raid guides (A1–A12 across Gordias, Midas, and The Creator) are approved (**Done**) with complete Summary coverage (A2, A3, A6, A8, and A12 have complete Detailed phase coverage; A1, A4, A5 Ratfinx, A7, A9, A10, and A11 have partial Detailed phase timing). Of the 24 Omega and Eden normal raids in scope, O1–O9 are Done and 15 are not implemented. O4–O9 were approved by Ranniery with partial Summary and Detailed coverage; the individual guides preserve the unresolved sources and late-fight details. The existing Asphodelos guide is Lv. 90 and is outside this checklist.
 
 #### Trials (8 players)
 

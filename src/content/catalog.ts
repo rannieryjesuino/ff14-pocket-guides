@@ -667,6 +667,12 @@ export const duties: Duty[] = [
 
   { id: 'deltascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Alte Roite'], variants: [{ difficulty: 'normal', name: 'Deltascape V1.0', shortName: 'O1N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
   { id: 'deltascape-v2', type: 'normal-raid', expansion: 'sb', bosses: ['Catastrophe'], variants: [{ difficulty: 'normal', name: 'Deltascape V2.0', shortName: 'O2N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+  { id: 'deltascape-v4', type: 'normal-raid', expansion: 'sb', bosses: ['Exdeath'], variants: [{ difficulty: 'normal', name: 'Deltascape V4.0', shortName: 'O4N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
+  { id: 'sigmascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Phantom Train'], variants: [{ difficulty: 'normal', name: 'Sigmascape V1.0', shortName: 'O5N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
+  { id: 'sigmascape-v2', type: 'normal-raid', expansion: 'sb', bosses: ['Chadarnook'], variants: [{ difficulty: 'normal', name: 'Sigmascape V2.0', shortName: 'O6N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
+  { id: 'sigmascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ['Guardian'], variants: [{ difficulty: 'normal', name: 'Sigmascape V3.0', shortName: 'O7N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
+  { id: 'sigmascape-v4', type: 'normal-raid', expansion: 'sb', bosses: ['Kefka'], variants: [{ difficulty: 'normal', name: 'Sigmascape V4.0', shortName: 'O8N', level: 70, itemLevel: 325, partySize: 8, patch: '4.2', roulettes: ['normal-raids'] }] },
+  { id: 'alphascape-v1', type: 'normal-raid', expansion: 'sb', bosses: ['Chaos'], variants: [{ difficulty: 'normal', name: 'Alphascape V1.0', shortName: 'O9N', level: 70, itemLevel: 355, partySize: 8, patch: '4.4', roulettes: ['normal-raids'] }] },
   { id: 'deltascape-v3', type: 'normal-raid', expansion: 'sb', bosses: ['Halicarnassus'], variants: [{ difficulty: 'normal', name: 'Deltascape V3.0', shortName: 'O3N', level: 70, itemLevel: 295, partySize: 8, patch: '4.01', roulettes: ['normal-raids'] }] },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──

@@ -133,3 +133,8 @@ describe('variant artwork', () => {
     expect(dutyCoverFor('uwu', 'normal')).toBeUndefined();
   });
 });
+
+it.each(['deltascape-v4', 'sigmascape-v1', 'sigmascape-v2', 'sigmascape-v3', 'sigmascape-v4', 'alphascape-v1'])('uses the exact Normal Omega cover for %s', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});
