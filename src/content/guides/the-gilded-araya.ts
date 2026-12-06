@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'circle', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial Normal guide based on written sources and an independent pre-card inventory audit. No direct video, log or in-game verification. Later variants and other attacks remain uncovered.' },
   encounters: [{ id: 'asura', name: 'Asura', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Find the gaps between Asuri Chakra rings. For Iconography, resolve the boss attack, then read the larger repeat from the giant clone; later locate the clone again after it moves.',

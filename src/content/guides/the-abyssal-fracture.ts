@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial Normal guide from documentary sources and an independent pre-card inventory audit. No fight footage, raw log or in-game verification. Many later attacks and overlaps remain inventory gaps.' },
   encounters: [{ id: 'zeromus', name: 'Zeromus', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Heal Abyssal Nox Doom to full while avoiding the rays. Share the line stack and Flare tower. For Meteor Impact, stretch your tether and separate your line from the others.',

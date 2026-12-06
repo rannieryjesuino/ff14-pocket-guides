@@ -11,7 +11,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null,
+    status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null,
     researchedOn: inventory.researchedOn,
     notes: 'Partial Normal guide. Independent inventory audit precedes cards; written sources only, with no direct footage, combat log or in-game verification. Many mechanics and late overlaps remain uncovered in the inventory.',
   },

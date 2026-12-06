@@ -63,7 +63,7 @@ const guide: Guide = {
   sources: inventory.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'Astri',
+    reviewedBy: 'Ranniery',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: inventory.researchedOn,

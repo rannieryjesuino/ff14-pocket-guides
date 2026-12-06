@@ -670,7 +670,7 @@ const guide: Guide = {
   sources: theDarkInsideMoveset.sources,
   validation: {
     status: 'approved',
-    reviewedBy: 'Astri',
+    reviewedBy: 'Ranniery',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: '2026-12-06',

@@ -153,3 +153,9 @@ it.each(['the-copied-factory', 'the-puppets-bunker', 'the-tower-at-paradigms-bre
   expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
   expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
 });
+
+it.each(['the-dark-inside', 'the-mothercrystal', 'the-final-day', 'storms-crown', 'mount-ordeals', 'the-voidcast-dais', 'aglaia', 'euphrosyne', 'thaleia', 'the-abyssal-fracture', 'the-gilded-araya', 'asphodelos-2'])('uses the approved Normal Endwalker cover for %s only', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'extreme')).toBeUndefined();
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});

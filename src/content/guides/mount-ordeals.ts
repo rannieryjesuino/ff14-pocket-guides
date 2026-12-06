@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'circle', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial Normal guide based on written sources and an independent pre-card inventory audit. No direct footage, combat log or in-game verification. Several mechanics remain uncovered.' },
   encounters: [{ id: 'rubicante', name: 'Rubicante', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Trace the fuse after any ring rotation and move before Penance roots you. Defeat the adds before the gauge fills. Later, move into Flamerake’s first cleared line and avoid Soulscald’s returning lanes.',

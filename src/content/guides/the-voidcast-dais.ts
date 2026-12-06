@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial Normal guide from written sources and an independent pre-card inventory audit. No direct combat footage, log or in-game verification. Several opening and late mechanics remain uncovered.' },
   encounters: [{ id: 'golbez', name: 'Golbez', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Watch where Golbez faces for Crescent Blade. After empowerment, leave the following point-blank attack, then handle the markers. Position for the tower knockback, dodge the orb lanes in their spawn order, and split for the healer line stacks.',
