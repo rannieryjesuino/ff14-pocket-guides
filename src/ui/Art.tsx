@@ -5,6 +5,12 @@ import alteRoiteCover from '../assets/deltascape-v1-normal.webp';
 import ifritCover from '../assets/bowl-of-embers-hard.webp';
 import titaniaCover from '../assets/dancing-plague-normal.webp';
 import halicarnassusCover from '../assets/deltascape-v3-normal.webp';
+import exdeathCover from '../assets/deltascape-v4-normal.webp';
+import phantomTrainCover from '../assets/sigmascape-v1-normal.webp';
+import chadarnookCover from '../assets/sigmascape-v2-normal.webp';
+import guardianCover from '../assets/sigmascape-v3-normal.webp';
+import kefkaCover from '../assets/sigmascape-v4-normal.webp';
+import chaosCover from '../assets/alphascape-v1-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -118,6 +124,12 @@ const dutyCovers = new Map<string, string>([
   ['deltascape-v1:normal', alteRoiteCover],
   ['deltascape-v2:normal', catastropheCover],
   ['deltascape-v3:normal', halicarnassusCover],
+  ['deltascape-v4:normal', exdeathCover],
+  ['sigmascape-v1:normal', phantomTrainCover],
+  ['sigmascape-v2:normal', chadarnookCover],
+  ['sigmascape-v3:normal', guardianCover],
+  ['sigmascape-v4:normal', kefkaCover],
+  ['alphascape-v1:normal', chaosCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

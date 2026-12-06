@@ -1,0 +1,292 @@
+import type { Moveset } from '../moveset';
+
+const researchedOn = '2026-12-05';
+const wiki = 'https://ffxiv.consolegameswiki.com/wiki/Alphascape_V1.0';
+const escape = 'https://ffxiv.gamerescape.com/wiki/Alphascape_V1.0';
+const fandom = 'https://finalfantasy.fandom.com/wiki/Alphascape_V1.0';
+const cactbotTxt = 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/04-sb/raid/o9n.txt';
+const cactbotTs = 'https://raw.githubusercontent.com/OverlayPlugin/cactbot/main/ui/raidboss/data/04-sb/raid/o9n.ts';
+
+// Independently audited by Astri (fresh-session) on 2026-12-05 before cards.
+// Do not cite absolute timestamps from cactbot (offsets are artificial).
+// No in-game or current-patch verification has been performed.
+export const alphascapeV1Moveset: Moveset = {
+  dutyId: 'alphascape-v1',
+  difficulty: 'normal',
+  researchedOn,
+  sources: [
+    {
+      title: 'Console Games Wiki — Alphascape V1.0',
+      url: wiki,
+      supports: 'Normal arena layout, opening Damning Edict branch trigger, Chaotic Dispersion, Possible Phase #1 (Tsunami & Earthquake), Possible Phase #2 (Inferno & Cyclone), Entropy, Dynamic Fluid, Dark Crystal / Dark Aether / Soul of Chaos, Fiendish Orbs, and Knock Down.',
+      accessed: researchedOn,
+    },
+    {
+      title: 'Gamer Escape — Alphascape V1.0',
+      url: escape,
+      supports: 'Normal duty metadata (Lv. 70, iLvl 355, Patch 4.4), enemy list (Chaos, Chaosphere, Dark Crystal), and indexed encounter overview.',
+      accessed: researchedOn,
+    },
+    {
+      title: 'Final Fantasy Wiki — Alphascape V1.0',
+      url: fandom,
+      supports: 'Duty overview and Chaos action names; search snippets also reference Savage actions so Normal-only details were verified against wiki and cactbot.',
+      accessed: researchedOn,
+    },
+    {
+      title: 'cactbot — Alphascape V1.0 (o9n.txt)',
+      url: cactbotTxt,
+      supports: 'Normal encounter action structure, Implosions, Big Bang, Bowels of Agony, Stray Spray/Stray Flames resolutions, Inferno/Blaze pre-5.4 naming, and post-crystal elemental pair switch (artificial offsets not used as timestamps).',
+      accessed: researchedOn,
+    },
+    {
+      title: 'cactbot — Alphascape V1.0 triggers (o9n.ts)',
+      url: cactbotTs,
+      supports: 'Normal action IDs for Cyclone knockback (316D), Earthquake knockback (3148), Fiendish Orbs tank tethers (315C) vs. lines (315B), Chaosphere (3155/3156), and Knock Down variants.',
+      accessed: researchedOn,
+    },
+  ],
+  sourceGap:
+    'No in-game or current-patch verification or video playback was performed. Cactbot timeline offsets are artificial and cannot establish absolute timings or exact late-fight repetition order. Chaosphere (Normal action 3155/3156) is not proven to be a targetable add and its exact Normal tell/response remains unverified; whether Chaotic Dispersion applies any debuff in Normal, whether Headwind/Tailwind appear in Normal (no Normal evidence found; withheld from guide), and whether a separate hard boss enrage exists beyond Dark Aether / Soul of Chaos remain unverified.',
+  audit: {
+    on: '2026-12-05',
+    by: 'Astri',
+    method: 'fresh-session',
+    encounters: ['chaos'],
+    added: 6,
+    notes: 'Audited against Console Games Wiki and cactbot o9n data before cards. Confirmed Longitudinal/Latitudinal Implosion, Big Bang, Bowels of Agony (1 HP drop; tanks+healers donut stack, DPS spread), Stray Spray/Stray Flames resolutions including interlude, split Knock Down + Big Bang (Tsunami/Cyclone healer proximity vs. Earthquake/Inferno two stacks + persistent circles), separated Cyclone knockback (316D) from Earthquake knockback (3148), split Fiendish Orbs (315C tank tethers vs. 315B lines), consolidated Blaze into Inferno (pre-5.4 rename), and noted post-crystal swap to the other elemental pair. Chaosphere (3155/3156), Headwind/Tailwind, and exact late repeat order/timings remain open gaps; cactbot offsets are artificial and no in-game or current-patch check was run.',
+  },
+  encounters: [
+    {
+      encounterId: 'chaos',
+      entries: [
+        {
+          kind: 'arena',
+          name: 'Open square arena edge',
+          effect: 'Square platform with unguarded edges; falling off kills players, though party members can resurrect them after a short delay.',
+          sources: [wiki],
+          lethal: true,
+          covers: 'cyclone',
+        },
+        {
+          kind: 'cast',
+          name: 'Chaotic Dispersion',
+          effect: 'Heavy single-target tankbuster on the main tank requiring mitigation; Console Games Wiki distinguishes Normal mitigation from Savage Physical Vulnerability Up tank swap, though whether any debuff applies in Normal remains unverified.',
+          sources: [wiki, escape, fandom],
+          covers: 'chaotic-dispersion',
+        },
+        {
+          kind: 'cast',
+          name: 'Damning Edict',
+          effect: 'Wide 180-degree frontal cone AoE; move behind Chaos to avoid. Whether Chaos uses Damning Edict early after the opening tankbuster also signals which elemental pair occurs first.',
+          sources: [wiki, escape, fandom, cactbotTxt],
+          covers: 'damning-edict',
+        },
+        {
+          kind: 'transition',
+          name: 'Elemental phase branching (Tsunami & Earthquake vs Inferno & Cyclone)',
+          effect: 'Fight branches into Possible Phase #1 (Tsunami & Earthquake, when Damning Edict is used early) or Possible Phase #2 (Inferno & Cyclone, when Damning Edict is not used early), then switches to the other elemental pair after the Dark Crystal.',
+          sources: [wiki, escape, fandom, cactbotTxt],
+          covers: 'damning-edict',
+        },
+        {
+          kind: 'cast',
+          name: 'Longitudinal Implosion',
+          effect: 'Two opposite 90-degree cone AoEs hit front and back first, then immediately hit the flanks; stand on the flanks first, then move front or back.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'implosions',
+        },
+        {
+          kind: 'cast',
+          name: 'Latitudinal Implosion',
+          effect: 'Two opposite 90-degree cone AoEs hit the flanks first, then immediately hit front and back; stand front or back first, then move to the flanks.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'implosions',
+        },
+        {
+          kind: 'cast',
+          name: 'Tsunami',
+          effect: 'Unavoidable raidwide damage that inflicts Dynamic Fluid and floods the east and west sides of the arena.',
+          sources: [wiki, escape, cactbotTxt],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'arena',
+          name: 'Tsunami flooded arena edges',
+          effect: 'East and west sides of the arena flood during Tsunami, restricting safe footing to a narrow central lane down the middle.',
+          sources: [wiki],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'debuff',
+          name: 'Dynamic Fluid',
+          effect: 'Applied during Tsunami (tanks/healers first, then DPS) and during the Bowels of Agony interlude (tanks and healers); expires into Stray Spray donut AoEs so affected players stack tightly together inside each other’s safe centers.',
+          sources: [wiki, escape, cactbotTxt, cactbotTs],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'cast',
+          name: 'Stray Spray',
+          effect: 'Donut AoE resolution of Dynamic Fluid during Tsunami and the Bowels of Agony interlude; affected players stack tightly together so everyone stands inside the safe centers.',
+          sources: [cactbotTxt, cactbotTs],
+          covers: 'tsunami',
+        },
+        {
+          kind: 'cast',
+          name: 'Earthquake',
+          effect: 'Unavoidable raidwide damage that makes the southern portion of the arena temporarily inaccessible for the mini-phase.',
+          sources: [wiki, fandom, cactbotTxt],
+          covers: 'earthquake',
+        },
+        {
+          kind: 'arena',
+          name: 'Earthquake inaccessible southern floor',
+          effect: 'Southern side of the arena becomes inaccessible/hazardous for the duration of the Earthquake mini-phase.',
+          sources: [wiki],
+          covers: 'earthquake',
+        },
+        {
+          kind: 'cast',
+          name: 'Earthquake north-to-south knockback (3148)',
+          effect: 'Unavoidable knockback from the north edge pushing players southward toward the Earthquake hazard (cactbot trigger 3148); stand near the northern edge so the push stops clear of the southern hazard.',
+          sources: [wiki, cactbotTs],
+          covers: 'earthquake',
+        },
+        {
+          kind: 'cast',
+          name: 'Inferno',
+          effect: 'Unavoidable raidwide damage (formerly named Blaze prior to Patch 5.4) that blasts the outer arena with fire and leaves a single circular safe spot in the center.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'inferno',
+        },
+        {
+          kind: 'arena',
+          name: 'Inferno outer fire / central safe circle',
+          effect: 'Outer arena is engulfed in fire during Inferno; players must remain inside the single central safe circle for the duration.',
+          sources: [wiki],
+          covers: 'inferno',
+        },
+        {
+          kind: 'cast',
+          name: 'Entropy',
+          effect: 'Marks four random players then the remaining four in Inferno, and DPS during the Bowels of Agony interlude; expires into Stray Flames circular AoEs that must be spread without overlapping.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'inferno',
+        },
+        {
+          kind: 'cast',
+          name: 'Stray Flames',
+          effect: 'Circular AoE resolution of Entropy during Inferno (two waves of four inside the center circle) and the Bowels of Agony interlude (DPS spread apart); spread so circles do not overlap.',
+          sources: [cactbotTxt, cactbotTs],
+          covers: 'inferno',
+        },
+        {
+          kind: 'cast',
+          name: 'Cyclone',
+          effect: 'Restores the arena to normal and creates a central circular telegraph that becomes a raging tornado dealing unavoidable raidwide damage; stay outside the center.',
+          sources: [wiki, escape, cactbotTxt],
+          covers: 'cyclone',
+        },
+        {
+          kind: 'arena',
+          name: 'Cyclone central tornado',
+          effect: 'Raging tornado occupies the center of the arena during Cyclone; avoid standing in the central circle.',
+          sources: [wiki],
+          covers: 'cyclone',
+        },
+        {
+          kind: 'cast',
+          name: 'Cyclone center-to-corners knockback (316D)',
+          effect: 'Knockback from the central tornado during Cyclone (cactbot trigger 316D) pushing players outward; position near the tornado angled toward a corner (or use knockback immunity) to avoid being pushed off the open square arena edge.',
+          sources: [wiki, cactbotTs],
+          lethal: true,
+          covers: 'cyclone',
+        },
+        {
+          kind: 'add',
+          name: 'Fiendish Orbs — tank tethers (Tsunami / Cyclone, 315C)',
+          effect: 'Untargetable orbs during Tsunami and Cyclone (cactbot 315C) tether to players for heavy hits; tanks intercept the tethers and take the damage away from the party.',
+          sources: [wiki, cactbotTs],
+          covers: 'fiendish-orbs-tethers',
+        },
+        {
+          kind: 'add',
+          name: 'Fiendish Orbs — line AoEs (Earthquake / Inferno, 315B)',
+          effect: 'Untargetable orbs during Earthquake and Inferno (cactbot 315B) fire straight-line AoEs across the arena; move into open gaps between lines.',
+          sources: [wiki, cactbotTs],
+          covers: 'fiendish-orbs-lines',
+        },
+        {
+          kind: 'cast',
+          name: 'Knock Down — healer proximity (Tsunami / Cyclone)',
+          effect: 'Healers receive proximity markers during Tsunami (drop at north/south ends of the center lane) and Cyclone (drop in corners far from the party); move away to reduce damage and leave room for Big Bang.',
+          sources: [wiki, escape, cactbotTxt, cactbotTs],
+          covers: 'knock-down-proximity',
+        },
+        {
+          kind: 'cast',
+          name: 'Knock Down — two stack groups (Earthquake / Inferno)',
+          effect: 'Two stack markers appear during Earthquake and Inferno; split into two groups to share damage, then move clear of the resulting Big Bang circles.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'knock-down-stacks',
+        },
+        {
+          kind: 'cast',
+          name: 'Big Bang',
+          effect: 'Follows Knock Down by placing persistent damaging circles where Knock Down resolved; move out of the persistent circles.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          covers: 'knock-down-proximity',
+        },
+        {
+          kind: 'cast',
+          name: 'Bowels of Agony',
+          effect: 'Interlude cast that reduces the entire party to 1 HP; tanks and healers stack together for the Dynamic Fluid / Stray Spray donut while DPS spread for Entropy / Stray Flames, and healers restore the party.',
+          sources: [wiki, cactbotTxt, cactbotTs],
+          lethal: true,
+          covers: 'bowels-of-agony',
+        },
+        {
+          kind: 'transition',
+          name: 'Dark Crystal intermission',
+          effect: 'Chaos leaps away and becomes untargetable while a targetable Dark Crystal spawns in the center and a Dark Aether Duty Gauge begins filling to 100.',
+          sources: [wiki, escape, cactbotTxt],
+          covers: 'dark-crystal',
+        },
+        {
+          kind: 'add',
+          name: 'Dark Crystal',
+          effect: 'Targetable center add during the intermission DPS check; must be destroyed before Chaos reaches 100 Dark Aether to prevent a wipe.',
+          sources: [wiki, escape, cactbotTxt],
+          lethal: true,
+          covers: 'dark-crystal',
+        },
+        {
+          kind: 'enrage',
+          name: 'Soul of Chaos (Dark Aether gauge check)',
+          effect: 'Cast at the end of the Dark Crystal intermission, dealing raidwide damage proportional to Chaos’s Dark Aether gauge and wiping the party if the gauge reaches 100. Whether a separate hard boss enrage exists later in Normal is unverified.',
+          sources: [wiki, fandom, cactbotTxt],
+          lethal: true,
+          covers: 'dark-crystal',
+        },
+        {
+          kind: 'cast',
+          name: 'Chaosphere (3155 / 3156)',
+          effect: 'Normal-mode action (cactbot 3155/3156); not proven to be a targetable add in Normal. Exact visual tell and required player response remain unverified.',
+          sources: [escape, cactbotTxt, cactbotTs],
+        },
+        {
+          kind: 'transition',
+          name: 'Post-intermission return and late phase loop',
+          effect: 'After Soul of Chaos, Chaos returns and switches to the other elemental pair (Tsunami & Earthquake vs. Inferno & Cyclone). Exact late-fight repeat order and absolute timings are unverified (cactbot offsets are artificial).',
+          sources: [wiki, cactbotTxt],
+        },
+        {
+          kind: 'debuff',
+          name: 'Headwind / Tailwind (unconfirmed in Normal)',
+          effect: 'Wind-phase knockback debuffs appeared in mixed O9N/O9S search summaries, with no Normal-mode evidence found during independent audit; withheld from guide cards.',
+          sources: [wiki],
+        },
+      ],
+    },
+  ],
+};
