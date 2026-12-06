@@ -986,13 +986,17 @@ export const duties: Duty[] = [
 
   { id: 'the-gilded-araya', type: 'trial', expansion: 'ew', bosses: ['Asura'], variants: [{ difficulty: 'normal', name: 'The Gilded Araya', level: 90, partySize: 8, patch: '6.55', roulettes: ['trials'] }] },
 
+  { id: 'abyssos-6', type: 'normal-raid', expansion: 'ew', bosses: ['Hegemone'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Sixth Circle', shortName: 'P6N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
+  { id: 'abyssos-7', type: 'normal-raid', expansion: 'ew', bosses: ['Agdistis'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Seventh Circle', shortName: 'P7N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
       ['asphodelos-1', 'First', 'P1', 565, 570],
       ['asphodelos-2', 'Second', 'P2', undefined, undefined],
-      ['asphodelos-3', 'Third', 'P3', undefined, undefined],
-      ['asphodelos-4', 'Fourth', 'P4', undefined, undefined],
+      ['asphodelos-3', 'Third', 'P3', 565, undefined],
+      ['asphodelos-4', 'Fourth', 'P4', 565, undefined],
     ] as const
   ).map(
     ([id, ordinal, short, ilN, ilS]): Duty => ({
@@ -1023,6 +1027,26 @@ export const duties: Duty[] = [
       ],
     }),
   ),
+
+  // ── Normal raids (Pandæmonium: Abyssos) ──
+  {
+    id: 'abyssos-5',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Proto-Carbuncle'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Abyssos: The Fifth Circle',
+        shortName: 'P5N',
+        level: 90,
+        itemLevel: 585,
+        partySize: 8,
+        patch: '6.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
 
   // ── Ultimate ──
   ...(

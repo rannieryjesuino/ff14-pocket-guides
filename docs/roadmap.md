@@ -1,6 +1,6 @@
 # Roulette guide coverage
 
-**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 13/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
+**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 18/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
 
 | Expansion | Done | Pending review | Not implemented | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -8,9 +8,9 @@
 | [Heavensward](#heavensward) | 22 | 0 | 0 | 22 |
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
-| [Endwalker](#endwalker) | 13 | 0 | 10 | 23 |
+| [Endwalker](#endwalker) | 18 | 0 | 5 | 23 |
 | [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
-| **Total** | **97** | **0** | **33** | **130** |
+| **Total** | **102** | **0** | **28** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -185,15 +185,17 @@ Aglaia, Euphrosyne and Thaleia were reviewed by Astri and approved by Ranniery. 
 
 ### Normal Raids
 
+P3–P7 Normal are approved by Astri with selective Summary coverage and no Detailed coverage. The individual inventories retain gaps, including P7’s arena-break, knockback and late combinations. P8 was not part of this approval.
+
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |
 | 90 | P1 | Asphodelos: The First Circle | Done |
 | 90 | P2 | Asphodelos: The Second Circle | Done |
-| 90 | P3 | Asphodelos: The Third Circle | Not implemented |
-| 90 | P4 | Asphodelos: The Fourth Circle | Not implemented |
-| 90 | P5 | Abyssos: The Fifth Circle | Not implemented |
-| 90 | P6 | Abyssos: The Sixth Circle | Not implemented |
-| 90 | P7 | Abyssos: The Seventh Circle | Not implemented |
+| 90 | P3 | Asphodelos: The Third Circle | Done |
+| 90 | P4 | Asphodelos: The Fourth Circle | Done |
+| 90 | P5 | Abyssos: The Fifth Circle | Done |
+| 90 | P6 | Abyssos: The Sixth Circle | Done |
+| 90 | P7 | Abyssos: The Seventh Circle | Done |
 | 90 | P8 | Abyssos: The Eighth Circle | Not implemented |
 | 90 | P9 | Anabaseios: The Ninth Circle | Not implemented |
 | 90 | P10 | Anabaseios: The Tenth Circle | Not implemented |

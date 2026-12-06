@@ -12,9 +12,14 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'abyssos-6', difficulty: 'normal', load: () => import('./guides/abyssos-6').then((m) => m.abyssos6) },
+  { dutyId: 'abyssos-7', difficulty: 'normal', load: () => import('./guides/abyssos-7').then((m) => m.abyssos7) },
   { dutyId: 'the-abyssal-fracture', difficulty: 'normal', load: () => import('./guides/the-abyssal-fracture').then((m) => m.abyssalFracture) },
   { dutyId: 'the-gilded-araya', difficulty: 'normal', load: () => import('./guides/the-gilded-araya').then((m) => m.gildedAraya) },
   { dutyId: 'asphodelos-2', difficulty: 'normal', load: () => import('./guides/asphodelos-2').then((m) => m.asphodelos2) },
+  { dutyId: 'asphodelos-3', difficulty: 'normal', load: () => import('./guides/asphodelos-3').then((m) => m.asphodelos3) },
+  { dutyId: 'asphodelos-4', difficulty: 'normal', load: () => import('./guides/asphodelos-4').then((m) => m.asphodelos4) },
+  { dutyId: 'abyssos-5', difficulty: 'normal', load: () => import('./guides/abyssos-5').then((m) => m.abyssos5) },
   { dutyId: 'storms-crown', difficulty: 'normal', load: () => import('./guides/storms-crown').then((m) => m.stormsCrown) },
   { dutyId: 'mount-ordeals', difficulty: 'normal', load: () => import('./guides/mount-ordeals').then((m) => m.mountOrdeals) },
   { dutyId: 'the-voidcast-dais', difficulty: 'normal', load: () => import('./guides/the-voidcast-dais').then((m) => m.voidcastDais) },
