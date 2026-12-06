@@ -23,6 +23,12 @@ import raktapaksaCover from '../assets/edens-verse-furor-normal.webp';
 import idolOfDarknessCover from '../assets/edens-verse-iconoclasm-normal.webp';
 import edenShivaCover from '../assets/edens-verse-refulgence-normal.webp';
 import edenCloudOfDarknessCover from '../assets/edens-promise-umbra-normal.webp';
+import copiedFactoryCover from '../assets/the-copied-factory-normal.webp';
+import puppetsBunkerCover from '../assets/the-puppets-bunker-normal.webp';
+import paradigmsBreachCover from '../assets/the-tower-at-paradigms-breach-normal.webp';
+import shadowkeeperCover from '../assets/edens-promise-litany-normal.webp';
+import fatebreakerCover from '../assets/edens-promise-anamorphosis-normal.webp';
+import edensPromiseCover from '../assets/edens-promise-eternity-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -154,6 +160,12 @@ const dutyCovers = new Map<string, string>([
   ['edens-verse-iconoclasm:normal', idolOfDarknessCover],
   ['edens-verse-refulgence:normal', edenShivaCover],
   ['edens-promise-umbra:normal', edenCloudOfDarknessCover],
+  ['the-copied-factory:normal', copiedFactoryCover],
+  ['the-puppets-bunker:normal', puppetsBunkerCover],
+  ['the-tower-at-paradigms-breach:normal', paradigmsBreachCover],
+  ['edens-promise-litany:normal', shadowkeeperCover],
+  ['edens-promise-anamorphosis:normal', fatebreakerCover],
+  ['edens-promise-eternity:normal', edensPromiseCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

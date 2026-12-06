@@ -1,3 +1,6 @@
+import { edensPromiseLitanyMoveset } from './edens-promise-litany';
+import { edensPromiseAnamorphosisMoveset } from './edens-promise-anamorphosis';
+import { edensPromiseEternityMoveset } from './edens-promise-eternity';
 import { edensGateSepultureMoveset } from './edens-gate-sepulture';
 import { edensVerseFulminationMoveset } from './edens-verse-fulmination';
 import { edensVerseFurorMoveset } from './edens-verse-furor';
@@ -53,6 +56,9 @@ import { howlingEyeMoveset } from './howling-eye';
 import { labyrinthOfTheAncientsMoveset } from './labyrinth-of-the-ancients';
 import { navelMoveset } from './navel';
 import { orbonneMonasteryMoveset } from './orbonne-monastery';
+import { theCopiedFactoryMoveset } from './the-copied-factory';
+import { thePuppetsBunkerMoveset } from './the-puppets-bunker';
+import { theTowerAtParadigmsBreachMoveset } from './the-tower-at-paradigms-breach';
 import { ridoranaLighthouseMoveset } from './ridorana-lighthouse';
 import { royalCityOfRabanastreMoveset } from './royal-city-of-rabanastre';
 import { syrcusTowerMoveset } from './syrcus-tower';
@@ -78,6 +84,9 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  edensPromiseLitanyMoveset,
+  edensPromiseAnamorphosisMoveset,
+  edensPromiseEternityMoveset,
   edensGateSepultureMoveset,
   edensVerseFulminationMoveset,
   edensVerseFurorMoveset,
@@ -121,6 +130,9 @@ export const movesets: Moveset[] = [
   royalCityOfRabanastreMoveset,
   ridoranaLighthouseMoveset,
   orbonneMonasteryMoveset,
+  theCopiedFactoryMoveset,
+  thePuppetsBunkerMoveset,
+  theTowerAtParadigmsBreachMoveset,
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,

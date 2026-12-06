@@ -148,3 +148,8 @@ it.each(['edens-gate-sepulture', 'edens-verse-fulmination', 'edens-verse-furor',
   expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
   expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
 });
+
+it.each(['the-copied-factory', 'the-puppets-bunker', 'the-tower-at-paradigms-breach', 'edens-promise-litany', 'edens-promise-anamorphosis', 'edens-promise-eternity'])('uses the exact Normal YoRHa or Eden finale cover for %s', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});

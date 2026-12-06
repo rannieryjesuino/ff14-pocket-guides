@@ -49,6 +49,9 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/edens-verse-refulgence').then((m) => m.edensVerseRefulgence),
   },
+  { dutyId: 'edens-promise-litany', difficulty: 'normal', load: () => import('./guides/edens-promise-litany').then((m) => m.edensPromiseLitany) },
+  { dutyId: 'edens-promise-anamorphosis', difficulty: 'normal', load: () => import('./guides/edens-promise-anamorphosis').then((m) => m.edensPromiseAnamorphosis) },
+  { dutyId: 'edens-promise-eternity', difficulty: 'normal', load: () => import('./guides/edens-promise-eternity').then((m) => m.edensPromiseEternity) },
   {
     dutyId: 'edens-promise-umbra',
     difficulty: 'normal',
@@ -88,6 +91,21 @@ export const guideLoaders: readonly GuideLoader[] = [
     dutyId: 'orbonne-monastery',
     difficulty: 'normal',
     load: () => import('./guides/orbonne-monastery').then((m) => m.orbonneMonastery),
+  },
+  {
+    dutyId: 'the-copied-factory',
+    difficulty: 'normal',
+    load: () => import('./guides/the-copied-factory').then((m) => m.theCopiedFactory),
+  },
+  {
+    dutyId: 'the-puppets-bunker',
+    difficulty: 'normal',
+    load: () => import('./guides/the-puppets-bunker').then((m) => m.thePuppetsBunker),
+  },
+  {
+    dutyId: 'the-tower-at-paradigms-breach',
+    difficulty: 'normal',
+    load: () => import('./guides/the-tower-at-paradigms-breach').then((m) => m.theTowerAtParadigmsBreach),
   },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },

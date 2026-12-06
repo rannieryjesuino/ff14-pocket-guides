@@ -442,6 +442,70 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'the-copied-factory',
+    type: 'alliance-raid',
+    expansion: 'shb',
+    bosses: ['Serial-jointed Command Model', 'Hobbes', 'Engels', '9S-operated Walking Fortress'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Copied Factory',
+        shortName: 'CF',
+        level: 80,
+        itemLevel: 435,
+        partySize: 24,
+        patch: '5.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'the-puppets-bunker',
+    type: 'alliance-raid',
+    expansion: 'shb',
+    bosses: [
+      '813P-operated Aegis Unit',
+      'Light Artillery Units',
+      '724P-operated Superior Flight Unit (A-lpha)',
+      '767P-operated Superior Flight Unit (B-eta)',
+      '772P-operated Superior Flight Unit (C-hi)',
+      '905P-operated Heavy Artillery Unit',
+      'The Compound',
+      'Compound 2P',
+    ],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "The Puppets' Bunker",
+        shortName: 'Puppets Bunker',
+        level: 80,
+        itemLevel: 465,
+        partySize: 24,
+        patch: '5.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'the-tower-at-paradigms-breach',
+    type: 'alliance-raid',
+    expansion: 'shb',
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "The Tower at Paradigm's Breach",
+        shortName: "Paradigm's Breach",
+        level: 80,
+        itemLevel: 495,
+        partySize: 24,
+        patch: '5.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Alexander: Gordias) ──
   {
@@ -803,6 +867,12 @@ export const duties: Duty[] = [
       },
     ],
   },
+
+  { id: 'edens-promise-litany', type: 'normal-raid', expansion: 'shb', bosses: ['Shadowkeeper'], variants: [{ difficulty: 'normal', name: "Eden's Promise: Litany", shortName: 'E10N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
+
+  { id: 'edens-promise-anamorphosis', type: 'normal-raid', expansion: 'shb', bosses: ['Fatebreaker'], variants: [{ difficulty: 'normal', name: "Eden's Promise: Anamorphosis", shortName: 'E11N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
+
+  { id: 'edens-promise-eternity', type: 'normal-raid', expansion: 'shb', bosses: ["Eden's Promise"], variants: [{ difficulty: 'normal', name: "Eden's Promise: Eternity", shortName: 'E12N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
