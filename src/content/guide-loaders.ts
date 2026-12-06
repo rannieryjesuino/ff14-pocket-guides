@@ -12,6 +12,9 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'storms-crown', difficulty: 'normal', load: () => import('./guides/storms-crown').then((m) => m.stormsCrown) },
+  { dutyId: 'mount-ordeals', difficulty: 'normal', load: () => import('./guides/mount-ordeals').then((m) => m.mountOrdeals) },
+  { dutyId: 'the-voidcast-dais', difficulty: 'normal', load: () => import('./guides/the-voidcast-dais').then((m) => m.voidcastDais) },
   { dutyId: 'edens-gate-sepulture', difficulty: 'normal', load: () => import('./guides/edens-gate-sepulture').then((m) => m.edensGateSepulture) },
   { dutyId: 'edens-verse-fulmination', difficulty: 'normal', load: () => import('./guides/edens-verse-fulmination').then((m) => m.edensVerseFulmination) },
   { dutyId: 'edens-verse-furor', difficulty: 'normal', load: () => import('./guides/edens-verse-furor').then((m) => m.edensVerseFuror) },
@@ -200,5 +203,16 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/castrum-marinum').then((m) => m.castrumMarinum),
   },
+  {
+    dutyId: 'the-dark-inside',
+    difficulty: 'normal',
+    load: () => import('./guides/the-dark-inside').then((m) => m.theDarkInside),
+  },
+  {
+    dutyId: 'the-mothercrystal',
+    difficulty: 'normal',
+    load: () => import('./guides/the-mothercrystal').then((m) => m.theMothercrystal),
+  },
+  { dutyId: 'the-final-day', difficulty: 'normal', load: () => import('./guides/the-final-day').then((m) => m.theFinalDay) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

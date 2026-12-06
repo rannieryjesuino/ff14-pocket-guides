@@ -1,3 +1,6 @@
+import { stormsCrownMoveset } from './storms-crown';
+import { mountOrdealsMoveset } from './mount-ordeals';
+import { voidcastDaisMoveset } from './the-voidcast-dais';
 import { edensPromiseLitanyMoveset } from './edens-promise-litany';
 import { edensPromiseAnamorphosisMoveset } from './edens-promise-anamorphosis';
 import { edensPromiseEternityMoveset } from './edens-promise-eternity';
@@ -37,6 +40,9 @@ import { dyingGaspMoveset } from './dying-gasp';
 import { cinderDriftMoveset } from './cinder-drift';
 import { cloudDeckMoveset } from './cloud-deck';
 import { castrumMarinumMoveset } from './castrum-marinum';
+import { theDarkInsideMoveset } from './the-dark-inside';
+import { theMothercrystalMoveset } from './the-mothercrystal';
+import { theFinalDayMoveset } from './the-final-day';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -84,6 +90,9 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  stormsCrownMoveset,
+  mountOrdealsMoveset,
+  voidcastDaisMoveset,
   edensPromiseLitanyMoveset,
   edensPromiseAnamorphosisMoveset,
   edensPromiseEternityMoveset,
@@ -165,6 +174,9 @@ export const movesets: Moveset[] = [
   cinderDriftMoveset,
   cloudDeckMoveset,
   castrumMarinumMoveset,
+  theDarkInsideMoveset,
+  theMothercrystalMoveset,
+  theFinalDayMoveset,
 ];
 
 /**
