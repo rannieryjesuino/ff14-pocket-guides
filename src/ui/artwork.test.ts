@@ -143,3 +143,8 @@ it.each(['alphascape-v2', 'alphascape-v3', 'alphascape-v4', 'edens-gate-resurrec
   expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
   expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
 });
+
+it.each(['edens-gate-sepulture', 'edens-verse-fulmination', 'edens-verse-furor', 'edens-verse-iconoclasm', 'edens-verse-refulgence', 'edens-promise-umbra'])('uses the exact Normal Eden cover for %s', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});

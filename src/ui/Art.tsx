@@ -17,6 +17,12 @@ import omegaPairCover from '../assets/alphascape-v4-normal.webp';
 import edenPrimeCover from '../assets/edens-gate-resurrection-normal.webp';
 import voidwalkerCover from '../assets/edens-gate-descent-normal.webp';
 import leviathanEdenCover from '../assets/edens-gate-inundation-normal.webp';
+import edenTitanCover from '../assets/edens-gate-sepulture-normal.webp';
+import edenRamuhCover from '../assets/edens-verse-fulmination-normal.webp';
+import raktapaksaCover from '../assets/edens-verse-furor-normal.webp';
+import idolOfDarknessCover from '../assets/edens-verse-iconoclasm-normal.webp';
+import edenShivaCover from '../assets/edens-verse-refulgence-normal.webp';
+import edenCloudOfDarknessCover from '../assets/edens-promise-umbra-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -142,6 +148,12 @@ const dutyCovers = new Map<string, string>([
   ['edens-gate-resurrection:normal', edenPrimeCover],
   ['edens-gate-descent:normal', voidwalkerCover],
   ['edens-gate-inundation:normal', leviathanEdenCover],
+  ['edens-gate-sepulture:normal', edenTitanCover],
+  ['edens-verse-fulmination:normal', edenRamuhCover],
+  ['edens-verse-furor:normal', raktapaksaCover],
+  ['edens-verse-iconoclasm:normal', idolOfDarknessCover],
+  ['edens-verse-refulgence:normal', edenShivaCover],
+  ['edens-promise-umbra:normal', edenCloudOfDarknessCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

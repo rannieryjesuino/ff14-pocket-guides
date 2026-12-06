@@ -738,6 +738,72 @@ export const duties: Duty[] = [
     ],
   },
 
+  { id: 'edens-gate-sepulture', type: 'normal-raid', expansion: 'shb', bosses: ['Titan'], variants: [{ difficulty: 'normal', name: "Eden's Gate: Sepulture", shortName: 'E4N', level: 80, itemLevel: 425, partySize: 8, patch: '5.01', roulettes: ['normal-raids'] }] },
+
+  { id: 'edens-verse-fulmination', type: 'normal-raid', expansion: 'shb', bosses: ['Ramuh'], variants: [{ difficulty: 'normal', name: "Eden's Verse: Fulmination", shortName: 'E5N', level: 80, itemLevel: 455, partySize: 8, patch: '5.2', roulettes: ['normal-raids'] }] },
+
+  { id: 'edens-verse-furor', type: 'normal-raid', expansion: 'shb', bosses: ['Garuda', 'Ifrit', 'Raktapaksa'], variants: [{ difficulty: 'normal', name: "Eden's Verse: Furor", shortName: 'E6N', level: 80, itemLevel: 455, partySize: 8, patch: '5.2', roulettes: ['normal-raids'] }] },
+
+  // ── Normal raids (Eden's Verse) ──
+  {
+    id: 'edens-verse-iconoclasm',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Idol of Darkness'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Verse: Iconoclasm",
+        shortName: 'E7N',
+        level: 80,
+        itemLevel: 455,
+        partySize: 8,
+        patch: '5.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Eden's Verse) ──
+  {
+    id: 'edens-verse-refulgence',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Shiva'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Verse: Refulgence",
+        shortName: 'E8N',
+        level: 80,
+        itemLevel: 455,
+        partySize: 8,
+        patch: '5.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  // ── Normal raids (Eden's Promise) ──
+  {
+    id: 'edens-promise-umbra',
+    type: 'normal-raid',
+    expansion: 'shb',
+    bosses: ['Cloud of Darkness'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "Eden's Promise: Umbra",
+        shortName: 'E9N',
+        level: 80,
+        itemLevel: 485,
+        partySize: 8,
+        patch: '5.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
