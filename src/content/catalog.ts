@@ -312,6 +312,55 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'the-dark-inside',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['Zodiark'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Dark Inside',
+        level: 83,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
+    id: 'the-mothercrystal',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['Hydaelyn'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Mothercrystal',
+        level: 89,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
+    id: 'the-final-day',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['The Endsinger'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Final Day',
+        level: 90,
+        itemLevel: 540,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {
@@ -873,6 +922,12 @@ export const duties: Duty[] = [
   { id: 'edens-promise-anamorphosis', type: 'normal-raid', expansion: 'shb', bosses: ['Fatebreaker'], variants: [{ difficulty: 'normal', name: "Eden's Promise: Anamorphosis", shortName: 'E11N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
 
   { id: 'edens-promise-eternity', type: 'normal-raid', expansion: 'shb', bosses: ["Eden's Promise"], variants: [{ difficulty: 'normal', name: "Eden's Promise: Eternity", shortName: 'E12N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
+
+  { id: 'storms-crown', type: 'trial', expansion: 'ew', bosses: ['Barbariccia'], variants: [{ difficulty: 'normal', name: "Storm's Crown", level: 90, partySize: 8, patch: '6.2', roulettes: ['trials'] }] },
+
+  { id: 'mount-ordeals', type: 'trial', expansion: 'ew', bosses: ['Rubicante'], variants: [{ difficulty: 'normal', name: 'Mount Ordeals', level: 90, partySize: 8, patch: '6.3', roulettes: ['trials'] }] },
+
+  { id: 'the-voidcast-dais', type: 'trial', expansion: 'ew', bosses: ['Golbez'], variants: [{ difficulty: 'normal', name: 'The Voidcast Dais', level: 90, partySize: 8, patch: '6.4', roulettes: ['trials'] }] },
 
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(

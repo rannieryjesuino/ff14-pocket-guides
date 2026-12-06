@@ -1,6 +1,6 @@
 # Roulette guide coverage
 
-**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 1/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
+**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 7/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
 
 | Expansion | Done | Pending review | Not implemented | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -8,9 +8,9 @@
 | [Heavensward](#heavensward) | 22 | 0 | 0 | 22 |
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
-| [Endwalker](#endwalker) | 1 | 0 | 22 | 23 |
+| [Endwalker](#endwalker) | 7 | 0 | 16 | 23 |
 | [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
-| **Total** | **85** | **0** | **45** | **130** |
+| **Total** | **91** | **0** | **39** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -200,14 +200,16 @@ In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 Normal is already a
 
 ### Trials
 
+Six Normal Trials are approved by Astri. The Mothercrystal has complete Summary and partial Detailed coverage; The Dark Inside and The Final Day retain partial Summary and Detailed coverage. Storm's Crown, Mount Ordeals and The Voidcast Dais cover selected mechanics in Summary; Detailed is not yet authored. See each moveset for gaps and uncertainty.
+
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 83 | The Dark Inside | Not implemented |
-| 89 | The Mothercrystal | Not implemented |
-| 90 | The Final Day | Not implemented |
-| 90 | Storm's Crown | Not implemented |
-| 90 | Mount Ordeals | Not implemented |
-| 90 | The Voidcast Dais | Not implemented |
+| 83 | The Dark Inside | Done |
+| 89 | The Mothercrystal | Done |
+| 90 | The Final Day | Done |
+| 90 | Storm's Crown | Done |
+| 90 | Mount Ordeals | Done |
+| 90 | The Voidcast Dais | Done |
 | 90 | The Abyssal Fracture | Not implemented |
 | 90 | The Gilded Araya | Not implemented |
 
