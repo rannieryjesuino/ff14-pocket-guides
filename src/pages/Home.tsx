@@ -9,6 +9,7 @@ import { CoverageBadge, coverageText, typeIcon } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { SearchBox } from '../ui/Search';
+import { normalRaidSeries, normalRaidSeriesFor, normalRaidTurn } from './normalRaidSeries';
 
 type Category = DutyType | 'roulette';
 const categories: { id: Category; label: string }[] = [
@@ -24,16 +25,24 @@ export function Home() {
   const favorites = useStore((s) => s.favorites);
   const recent = useStore((s) => s.recent);
   const rows = duties.flatMap((duty) => duty.variants.map((variant) => ({ duty, variant, key: variantKey(duty.id, variant.difficulty) })))
-    .filter(({ duty }) => duty.type === category)
-    .sort((a, b) => Number(b.key === 'deltascape-v1:normal') - Number(a.key === 'deltascape-v1:normal'));
-  const seriesName = (id: string) => id.startsWith('alexander-') ? 'Alexander' : id.startsWith('deltascape-') ? 'Omega · Deltascape' : id.startsWith('asphodelos-') ? 'Pandæmonium · Asphodelos' : undefined;
+    .filter(({ duty }) => duty.type === category);
+  const seriesRank = new Map<string, number>(normalRaidSeries.map(([, name], index) => [name, index]));
   const groups = rows.reduce<{ name?: string; rows: typeof rows }[]>((all, item) => {
-    const name = seriesName(item.duty.id);
+    const name = category === 'normal-raid' ? normalRaidSeriesFor(item.duty.id) : undefined;
     const existing = name && all.find((group) => group.name === name);
     if (existing) existing.rows.push(item);
     else all.push({ name, rows: [item] });
     return all;
   }, []);
+  const rank = (name?: string) => (name ? seriesRank.get(name) : undefined) ?? normalRaidSeries.length;
+  groups.sort((a, b) => rank(a.name) - rank(b.name));
+  for (const group of groups) {
+    if (!group.name) continue;
+    group.rows.sort((a, b) =>
+      normalRaidTurn(a.variant.shortName) - normalRaidTurn(b.variant.shortName)
+      || Number(b.variant.difficulty === 'normal') - Number(a.variant.difficulty === 'normal'),
+    );
+  }
   const row = rows.find((r) => r.key === selected) ?? rows[0];
   const meta = row && getGuideMeta(row.duty.id, row.variant.difficulty);
   const coverage = guideCoverage(meta);
@@ -48,7 +57,8 @@ export function Home() {
           if (!group.name) return entries;
           const name = group.name;
           const open = openSeries.includes(name);
-          return <section className="console-series" key={name}><button className="console-series-toggle" aria-expanded={open} onClick={() => setOpenSeries((current) => open ? current.filter((item) => item !== name) : [...current, name])}><span>{open ? '▾' : '▸'} {name}</span><small>{group.rows.length} {group.rows.length === 1 ? 'duty' : 'duties'}</small></button>{open && entries}</section>;
+          const dutyCount = new Set(group.rows.map((entry) => entry.duty.id)).size;
+          return <section className="console-series" key={name}><button className="console-series-toggle" aria-expanded={open} onClick={() => setOpenSeries((current) => open ? current.filter((item) => item !== name) : [...current, name])}><span>{open ? '▾' : '▸'} {name}</span><small>{dutyCount} {dutyCount === 1 ? 'duty' : 'duties'}</small></button>{open && entries}</section>;
         })}</div>}
       </section>
       <section className={`console-dossier${category === 'roulette' ? ' console-roulette-dossier' : ''}`} aria-label="Selected duty">{category === 'roulette' ? <div className="console-dossier-body"><span className="console-kicker">DUTY ROULETTE</span><h2>Choose a roulette</h2><p>Select a roulette to browse its eligible duties.</p></div> : row && <><div className="console-art">{cover ? <img className="console-dossier-cover" src={cover} alt="" width={1200} height={800} /> : <><DutyArt theme={artFor(row.duty.id, row.duty.type)} /><span className="console-art-mark" aria-hidden="true">✧</span></>}</div><div className="console-dossier-body"><span className="console-kicker">DUTY DOSSIER · {t(`type.${row.duty.type}`)}</span><h2>{row.variant.name}</h2><p>{meta?.encounters.map((e) => e.name).join(' · ') || 'Duty information'}</p><div className="console-facts"><div><small>DIFFICULTY</small><strong>{t(`difficulty.${row.variant.difficulty}`)}</strong></div><div><small>PARTY</small><strong>{t('duty.players', { n: row.variant.partySize })}</strong></div><div><small>LEVEL</small><strong>{row.variant.level}</strong></div></div><p><CoverageBadge level={coverage.level} /> {meta && <small>{coverageText(coverage)}</small>}</p><a className="console-open" href={href.duty(row.duty.id, row.variant.difficulty)}>{meta ? 'Open guide' : 'View duty'} <span>→</span></a></div></>}</section>
