@@ -12,6 +12,22 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'anabaseios-12', difficulty: 'normal', load: () => import('./guides/anabaseios-12').then((m) => m.anabaseios12) },
+  { dutyId: 'abyssos-6', difficulty: 'normal', load: () => import('./guides/abyssos-6').then((m) => m.abyssos6) },
+  { dutyId: 'abyssos-7', difficulty: 'normal', load: () => import('./guides/abyssos-7').then((m) => m.abyssos7) },
+  { dutyId: 'abyssos-8', difficulty: 'normal', load: () => import('./guides/abyssos-8').then((m) => m.abyssos8) },
+  { dutyId: 'anabaseios-10', difficulty: 'normal', load: () => import('./guides/anabaseios-10').then((m) => m.anabaseios10) },
+  { dutyId: 'the-abyssal-fracture', difficulty: 'normal', load: () => import('./guides/the-abyssal-fracture').then((m) => m.abyssalFracture) },
+  { dutyId: 'the-gilded-araya', difficulty: 'normal', load: () => import('./guides/the-gilded-araya').then((m) => m.gildedAraya) },
+  { dutyId: 'asphodelos-2', difficulty: 'normal', load: () => import('./guides/asphodelos-2').then((m) => m.asphodelos2) },
+  { dutyId: 'asphodelos-3', difficulty: 'normal', load: () => import('./guides/asphodelos-3').then((m) => m.asphodelos3) },
+  { dutyId: 'asphodelos-4', difficulty: 'normal', load: () => import('./guides/asphodelos-4').then((m) => m.asphodelos4) },
+  { dutyId: 'abyssos-5', difficulty: 'normal', load: () => import('./guides/abyssos-5').then((m) => m.abyssos5) },
+  { dutyId: 'anabaseios-9', difficulty: 'normal', load: () => import('./guides/anabaseios-9').then((m) => m.anabaseios9) },
+  { dutyId: 'anabaseios-11', difficulty: 'normal', load: () => import('./guides/anabaseios-11').then((m) => m.anabaseios11) },
+  { dutyId: 'storms-crown', difficulty: 'normal', load: () => import('./guides/storms-crown').then((m) => m.stormsCrown) },
+  { dutyId: 'mount-ordeals', difficulty: 'normal', load: () => import('./guides/mount-ordeals').then((m) => m.mountOrdeals) },
+  { dutyId: 'the-voidcast-dais', difficulty: 'normal', load: () => import('./guides/the-voidcast-dais').then((m) => m.voidcastDais) },
   { dutyId: 'edens-gate-sepulture', difficulty: 'normal', load: () => import('./guides/edens-gate-sepulture').then((m) => m.edensGateSepulture) },
   { dutyId: 'edens-verse-fulmination', difficulty: 'normal', load: () => import('./guides/edens-verse-fulmination').then((m) => m.edensVerseFulmination) },
   { dutyId: 'edens-verse-furor', difficulty: 'normal', load: () => import('./guides/edens-verse-furor').then((m) => m.edensVerseFuror) },
@@ -107,6 +123,17 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/the-tower-at-paradigms-breach').then((m) => m.theTowerAtParadigmsBreach),
   },
+  { dutyId: 'aglaia', difficulty: 'normal', load: () => import('./guides/aglaia').then((m) => m.aglaia) },
+  {
+    dutyId: 'euphrosyne',
+    difficulty: 'normal',
+    load: () => import('./guides/euphrosyne').then((m) => m.euphrosyne),
+  },
+  {
+    dutyId: 'thaleia',
+    difficulty: 'normal',
+    load: () => import('./guides/thaleia').then((m) => m.thaleia),
+  },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },
   { dutyId: 'alexander-3', difficulty: 'normal', load: () => import('./guides/alexander-3').then((m) => m.alexander3) },
@@ -200,5 +227,16 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/castrum-marinum').then((m) => m.castrumMarinum),
   },
+  {
+    dutyId: 'the-dark-inside',
+    difficulty: 'normal',
+    load: () => import('./guides/the-dark-inside').then((m) => m.theDarkInside),
+  },
+  {
+    dutyId: 'the-mothercrystal',
+    difficulty: 'normal',
+    load: () => import('./guides/the-mothercrystal').then((m) => m.theMothercrystal),
+  },
+  { dutyId: 'the-final-day', difficulty: 'normal', load: () => import('./guides/the-final-day').then((m) => m.theFinalDay) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

@@ -29,6 +29,28 @@ import paradigmsBreachCover from '../assets/the-tower-at-paradigms-breach-normal
 import shadowkeeperCover from '../assets/edens-promise-litany-normal.webp';
 import fatebreakerCover from '../assets/edens-promise-anamorphosis-normal.webp';
 import edensPromiseCover from '../assets/edens-promise-eternity-normal.webp';
+import theDarkInsideEndwalkerCover from '../assets/the-dark-inside-normal.webp';
+import theMothercrystalEndwalkerCover from '../assets/the-mothercrystal-normal.webp';
+import theFinalDayEndwalkerCover from '../assets/the-final-day-normal.webp';
+import stormsCrownEndwalkerCover from '../assets/storms-crown-normal.webp';
+import mountOrdealsEndwalkerCover from '../assets/mount-ordeals-normal.webp';
+import theVoidcastDaisEndwalkerCover from '../assets/the-voidcast-dais-normal.webp';
+import aglaiaEndwalkerCover from '../assets/aglaia-normal.webp';
+import euphrosyneEndwalkerCover from '../assets/euphrosyne-normal.webp';
+import thaleiaEndwalkerCover from '../assets/thaleia-normal.webp';
+import theAbyssalFractureEndwalkerCover from '../assets/the-abyssal-fracture-normal.webp';
+import theGildedArayaEndwalkerCover from '../assets/the-gilded-araya-normal.webp';
+import asphodelos2EndwalkerCover from '../assets/asphodelos-2-normal.webp';
+import asphodelos3EwCover from '../assets/asphodelos-3-normal.webp';
+import asphodelos4EwCover from '../assets/asphodelos-4-normal.webp';
+import abyssos5EwCover from '../assets/abyssos-5-normal.webp';
+import abyssos6EwCover from '../assets/abyssos-6-normal.webp';
+import abyssos7EwCover from '../assets/abyssos-7-normal.webp';
+import abyssos8EwCover from '../assets/abyssos-8-normal.webp';
+import anabaseios9EwCover from '../assets/anabaseios-9-normal.webp';
+import anabaseios10EwCover from '../assets/anabaseios-10-normal.webp';
+import anabaseios11EwCover from '../assets/anabaseios-11-normal.webp';
+import anabaseios12EwCover from '../assets/anabaseios-12-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -166,6 +188,28 @@ const dutyCovers = new Map<string, string>([
   ['edens-promise-litany:normal', shadowkeeperCover],
   ['edens-promise-anamorphosis:normal', fatebreakerCover],
   ['edens-promise-eternity:normal', edensPromiseCover],
+  ['the-dark-inside:normal', theDarkInsideEndwalkerCover],
+  ['the-mothercrystal:normal', theMothercrystalEndwalkerCover],
+  ['the-final-day:normal', theFinalDayEndwalkerCover],
+  ['storms-crown:normal', stormsCrownEndwalkerCover],
+  ['mount-ordeals:normal', mountOrdealsEndwalkerCover],
+  ['the-voidcast-dais:normal', theVoidcastDaisEndwalkerCover],
+  ['aglaia:normal', aglaiaEndwalkerCover],
+  ['euphrosyne:normal', euphrosyneEndwalkerCover],
+  ['thaleia:normal', thaleiaEndwalkerCover],
+  ['the-abyssal-fracture:normal', theAbyssalFractureEndwalkerCover],
+  ['the-gilded-araya:normal', theGildedArayaEndwalkerCover],
+  ['asphodelos-2:normal', asphodelos2EndwalkerCover],
+  ['asphodelos-3:normal', asphodelos3EwCover],
+  ['asphodelos-4:normal', asphodelos4EwCover],
+  ['abyssos-5:normal', abyssos5EwCover],
+  ['abyssos-6:normal', abyssos6EwCover],
+  ['abyssos-7:normal', abyssos7EwCover],
+  ['abyssos-8:normal', abyssos8EwCover],
+  ['anabaseios-9:normal', anabaseios9EwCover],
+  ['anabaseios-10:normal', anabaseios10EwCover],
+  ['anabaseios-11:normal', anabaseios11EwCover],
+  ['anabaseios-12:normal', anabaseios12EwCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

@@ -1,6 +1,6 @@
 # Roulette guide coverage
 
-**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 1/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
+**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 23/23 approved. Dawntrail (7.0–7.58): 0/23 approved.**
 
 | Expansion | Done | Pending review | Not implemented | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -8,9 +8,9 @@
 | [Heavensward](#heavensward) | 22 | 0 | 0 | 22 |
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
-| [Endwalker](#endwalker) | 1 | 0 | 22 | 23 |
+| [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
 | [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
-| **Total** | **85** | **0** | **45** | **130** |
+| **Total** | **107** | **0** | **23** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -171,45 +171,53 @@ Use the [guide registry](../src/content/guide-loaders.ts), [catalog](../src/cont
 
 ## Endwalker
 
-In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 Normal is already approved; P1 Savage exists but is not counted. The Gilded Araya is included from patch 6.55. [Official 6.55 patch notes](https://na.finalfantasyxiv.com/lodestone/topics/detail/8e7360878c6a7c3209614b36a801a783f74ff21d).
+In scope: 8 Trials, 3 Alliance Raids and 12 Normal Raids. P1 and P2 Normal are approved; P2 was reviewed by Astri and approved by Ranniery. P1 Savage exists but is not counted. P2 covers selected mechanics in Summary only. The Gilded Araya is included from patch 6.55. [Official 6.55 patch notes](https://na.finalfantasyxiv.com/lodestone/topics/detail/8e7360878c6a7c3209614b36a801a783f74ff21d).
 
 ### Alliance Raids
 
+Aglaia, Euphrosyne and Thaleia were reviewed by Astri and approved by Ranniery. All three retain encounter-level coverage gaps; Euphrosyne has no Detailed coverage and its two transit encounters have no cards.
+
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
-| 90 | Myths of the Realm | Aglaia | Not implemented |
-| 90 | Myths of the Realm | Euphrosyne | Not implemented |
-| 90 | Myths of the Realm | Thaleia | Not implemented |
+| 90 | Myths of the Realm | Aglaia | Done |
+| 90 | Myths of the Realm | Euphrosyne | Done |
+| 90 | Myths of the Realm | Thaleia | Done |
 
 ### Normal Raids
+
+P9–P12 Normal were independently reviewed by Astri and approved by Ranniery. Each has selective Summary coverage; Detailed coverage is not authored.
+
+P3–P7 Normal were independently reviewed by Astri and approved by Ranniery with selective Summary coverage and no Detailed coverage. The individual inventories retain gaps, including P7’s arena-break, knockback and late combinations. P8 Normal was also independently reviewed by Astri and approved by Ranniery, with selective Summary coverage and no Detailed coverage. Blazing Footfalls and late overlaps remain documented gaps.
 
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |
 | 90 | P1 | Asphodelos: The First Circle | Done |
-| 90 | P2 | Asphodelos: The Second Circle | Not implemented |
-| 90 | P3 | Asphodelos: The Third Circle | Not implemented |
-| 90 | P4 | Asphodelos: The Fourth Circle | Not implemented |
-| 90 | P5 | Abyssos: The Fifth Circle | Not implemented |
-| 90 | P6 | Abyssos: The Sixth Circle | Not implemented |
-| 90 | P7 | Abyssos: The Seventh Circle | Not implemented |
-| 90 | P8 | Abyssos: The Eighth Circle | Not implemented |
-| 90 | P9 | Anabaseios: The Ninth Circle | Not implemented |
-| 90 | P10 | Anabaseios: The Tenth Circle | Not implemented |
-| 90 | P11 | Anabaseios: The Eleventh Circle | Not implemented |
-| 90 | P12 | Anabaseios: The Twelfth Circle | Not implemented |
+| 90 | P2 | Asphodelos: The Second Circle | Done |
+| 90 | P3 | Asphodelos: The Third Circle | Done |
+| 90 | P4 | Asphodelos: The Fourth Circle | Done |
+| 90 | P5 | Abyssos: The Fifth Circle | Done |
+| 90 | P6 | Abyssos: The Sixth Circle | Done |
+| 90 | P7 | Abyssos: The Seventh Circle | Done |
+| 90 | P8 | Abyssos: The Eighth Circle | Done |
+| 90 | P9 | Anabaseios: The Ninth Circle | Done |
+| 90 | P10 | Anabaseios: The Tenth Circle | Done |
+| 90 | P11 | Anabaseios: The Eleventh Circle | Done |
+| 90 | P12 | Anabaseios: The Twelfth Circle | Done |
 
 ### Trials
 
+All eight Endwalker Normal Trials were reviewed by Astri and approved by Ranniery. The Abyssal Fracture and The Gilded Araya cover selected mechanics in Summary; Detailed is not yet authored. The Mothercrystal has complete Summary and partial Detailed coverage; The Dark Inside and The Final Day retain partial Summary and Detailed coverage. Storm's Crown, Mount Ordeals and The Voidcast Dais cover selected mechanics in Summary; Detailed is not yet authored. See each moveset for gaps and uncertainty.
+
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 83 | The Dark Inside | Not implemented |
-| 89 | The Mothercrystal | Not implemented |
-| 90 | The Final Day | Not implemented |
-| 90 | Storm's Crown | Not implemented |
-| 90 | Mount Ordeals | Not implemented |
-| 90 | The Voidcast Dais | Not implemented |
-| 90 | The Abyssal Fracture | Not implemented |
-| 90 | The Gilded Araya | Not implemented |
+| 83 | The Dark Inside | Done |
+| 89 | The Mothercrystal | Done |
+| 90 | The Final Day | Done |
+| 90 | Storm's Crown | Done |
+| 90 | Mount Ordeals | Done |
+| 90 | The Voidcast Dais | Done |
+| 90 | The Abyssal Fracture | Done |
+| 90 | The Gilded Araya | Done |
 
 ## Dawntrail
 

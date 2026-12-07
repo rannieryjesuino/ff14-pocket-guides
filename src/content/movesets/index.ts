@@ -1,3 +1,19 @@
+import { stormsCrownMoveset } from './storms-crown';
+import { mountOrdealsMoveset } from './mount-ordeals';
+import { voidcastDaisMoveset } from './the-voidcast-dais';
+import { abyssalFractureMoveset } from './the-abyssal-fracture';
+import { gildedArayaMoveset } from './the-gilded-araya';
+import { asphodelos2Moveset } from './asphodelos-2';
+import { asphodelos3Moveset } from './asphodelos-3';
+import { asphodelos4Moveset } from './asphodelos-4';
+import { abyssos5Moveset } from './abyssos-5';
+import { anabaseios9Moveset } from './anabaseios-9';
+import { abyssos6Moveset } from './abyssos-6';
+import { abyssos7Moveset } from './abyssos-7';
+import { abyssos8Moveset } from './abyssos-8';
+import { anabaseios10Moveset } from './anabaseios-10';
+import { anabaseios11Moveset } from './anabaseios-11';
+import { anabaseios12Moveset } from './anabaseios-12';
 import { edensPromiseLitanyMoveset } from './edens-promise-litany';
 import { edensPromiseAnamorphosisMoveset } from './edens-promise-anamorphosis';
 import { edensPromiseEternityMoveset } from './edens-promise-eternity';
@@ -37,6 +53,9 @@ import { dyingGaspMoveset } from './dying-gasp';
 import { cinderDriftMoveset } from './cinder-drift';
 import { cloudDeckMoveset } from './cloud-deck';
 import { castrumMarinumMoveset } from './castrum-marinum';
+import { theDarkInsideMoveset } from './the-dark-inside';
+import { theMothercrystalMoveset } from './the-mothercrystal';
+import { theFinalDayMoveset } from './the-final-day';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -59,6 +78,9 @@ import { orbonneMonasteryMoveset } from './orbonne-monastery';
 import { theCopiedFactoryMoveset } from './the-copied-factory';
 import { thePuppetsBunkerMoveset } from './the-puppets-bunker';
 import { theTowerAtParadigmsBreachMoveset } from './the-tower-at-paradigms-breach';
+import { aglaiaMoveset } from './aglaia';
+import { euphrosyneMoveset } from './euphrosyne';
+import { thaleiaMoveset } from './thaleia';
 import { ridoranaLighthouseMoveset } from './ridorana-lighthouse';
 import { royalCityOfRabanastreMoveset } from './royal-city-of-rabanastre';
 import { syrcusTowerMoveset } from './syrcus-tower';
@@ -84,6 +106,22 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  abyssos6Moveset,
+  abyssos7Moveset,
+  abyssos8Moveset,
+  anabaseios10Moveset,
+  anabaseios11Moveset,
+  anabaseios12Moveset,
+  abyssalFractureMoveset,
+  gildedArayaMoveset,
+  asphodelos2Moveset,
+  asphodelos3Moveset,
+  asphodelos4Moveset,
+  abyssos5Moveset,
+  anabaseios9Moveset,
+  stormsCrownMoveset,
+  mountOrdealsMoveset,
+  voidcastDaisMoveset,
   edensPromiseLitanyMoveset,
   edensPromiseAnamorphosisMoveset,
   edensPromiseEternityMoveset,
@@ -133,6 +171,9 @@ export const movesets: Moveset[] = [
   theCopiedFactoryMoveset,
   thePuppetsBunkerMoveset,
   theTowerAtParadigmsBreachMoveset,
+  aglaiaMoveset,
+  euphrosyneMoveset,
+  thaleiaMoveset,
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,
@@ -165,6 +206,9 @@ export const movesets: Moveset[] = [
   cinderDriftMoveset,
   cloudDeckMoveset,
   castrumMarinumMoveset,
+  theDarkInsideMoveset,
+  theMothercrystalMoveset,
+  theFinalDayMoveset,
 ];
 
 /**

@@ -312,6 +312,55 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'the-dark-inside',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['Zodiark'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Dark Inside',
+        level: 83,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
+    id: 'the-mothercrystal',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['Hydaelyn'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Mothercrystal',
+        level: 89,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
+  {
+    id: 'the-final-day',
+    type: 'trial',
+    expansion: 'ew',
+    bosses: ['The Endsinger'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Final Day',
+        level: 90,
+        itemLevel: 540,
+        partySize: 8,
+        patch: '6.0',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {
@@ -502,6 +551,59 @@ export const duties: Duty[] = [
         itemLevel: 495,
         partySize: 24,
         patch: '5.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+  {
+    id: 'aglaia',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Byregot', "Rhalgr's Emissary", 'Rhalgr', 'Lion of Aglaia', 'Lioness of Aglaia', 'Azeyma', "Nald'thal"],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Aglaia',
+        level: 90,
+        itemLevel: 565,
+        partySize: 24,
+        patch: '6.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'euphrosyne',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Nophica', 'Althyk', 'Nymeia', 'Halone', 'Menphina'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Euphrosyne',
+        level: 90,
+        itemLevel: 595,
+        partySize: 24,
+        patch: '6.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'thaleia',
+    type: 'alliance-raid',
+    expansion: 'ew',
+    bosses: ['Thaliak', 'Llymlaen', 'Oschon', 'Eulogia'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Thaleia',
+        level: 90,
+        itemLevel: 625,
+        partySize: 24,
+        patch: '6.5',
         roulettes: ['alliance-raids'],
       },
     ],
@@ -874,13 +976,31 @@ export const duties: Duty[] = [
 
   { id: 'edens-promise-eternity', type: 'normal-raid', expansion: 'shb', bosses: ["Eden's Promise"], variants: [{ difficulty: 'normal', name: "Eden's Promise: Eternity", shortName: 'E12N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
 
+  { id: 'storms-crown', type: 'trial', expansion: 'ew', bosses: ['Barbariccia'], variants: [{ difficulty: 'normal', name: "Storm's Crown", level: 90, partySize: 8, patch: '6.2', roulettes: ['trials'] }] },
+
+  { id: 'mount-ordeals', type: 'trial', expansion: 'ew', bosses: ['Rubicante'], variants: [{ difficulty: 'normal', name: 'Mount Ordeals', level: 90, partySize: 8, patch: '6.3', roulettes: ['trials'] }] },
+
+  { id: 'the-voidcast-dais', type: 'trial', expansion: 'ew', bosses: ['Golbez'], variants: [{ difficulty: 'normal', name: 'The Voidcast Dais', level: 90, partySize: 8, patch: '6.4', roulettes: ['trials'] }] },
+
+  { id: 'the-abyssal-fracture', type: 'trial', expansion: 'ew', bosses: ['Zeromus'], variants: [{ difficulty: 'normal', name: 'The Abyssal Fracture', level: 90, partySize: 8, patch: '6.5', roulettes: ['trials'] }] },
+
+  { id: 'the-gilded-araya', type: 'trial', expansion: 'ew', bosses: ['Asura'], variants: [{ difficulty: 'normal', name: 'The Gilded Araya', level: 90, partySize: 8, patch: '6.55', roulettes: ['trials'] }] },
+
+  { id: 'abyssos-6', type: 'normal-raid', expansion: 'ew', bosses: ['Hegemone'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Sixth Circle', shortName: 'P6N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
+  { id: 'abyssos-7', type: 'normal-raid', expansion: 'ew', bosses: ['Agdistis'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Seventh Circle', shortName: 'P7N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
+  { id: 'abyssos-8', type: 'normal-raid', expansion: 'ew', bosses: ['Hephaistos'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Eighth Circle', shortName: 'P8N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
+  { id: 'anabaseios-12', type: 'normal-raid', expansion: 'ew', bosses: ['Athena'], variants: [{ difficulty: 'normal', name: 'Anabaseios: The Twelfth Circle', shortName: 'P12N', level: 90, itemLevel: 615, partySize: 8, patch: '6.4', roulettes: ['normal-raids'] }] },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
       ['asphodelos-1', 'First', 'P1', 565, 570],
       ['asphodelos-2', 'Second', 'P2', undefined, undefined],
-      ['asphodelos-3', 'Third', 'P3', undefined, undefined],
-      ['asphodelos-4', 'Fourth', 'P4', undefined, undefined],
+      ['asphodelos-3', 'Third', 'P3', 565, undefined],
+      ['asphodelos-4', 'Fourth', 'P4', 565, undefined],
     ] as const
   ).map(
     ([id, ordinal, short, ilN, ilS]): Duty => ({
@@ -911,6 +1031,72 @@ export const duties: Duty[] = [
       ],
     }),
   ),
+
+  // ── Normal raids (Pandæmonium: Abyssos) ──
+  {
+    id: 'abyssos-5',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Proto-Carbuncle'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Abyssos: The Fifth Circle',
+        shortName: 'P5N',
+        level: 90,
+        itemLevel: 585,
+        partySize: 8,
+        patch: '6.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'anabaseios-11',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Themis'],
+    variants: [{ difficulty: 'normal', name: 'Anabaseios: The Eleventh Circle', shortName: 'P11N', level: 90, itemLevel: 615, partySize: 8, patch: '6.4', roulettes: ['normal-raids'] }],
+  },
+
+  // ── Normal raids (Pandæmonium: Anabaseios) ──
+  {
+    id: 'anabaseios-9',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Kokytos'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Anabaseios: The Ninth Circle',
+        shortName: 'P9N',
+        level: 90,
+        itemLevel: 615,
+        partySize: 8,
+        patch: '6.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'anabaseios-10',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Pandæmonium'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Anabaseios: The Tenth Circle',
+        shortName: 'P10N',
+        level: 90,
+        itemLevel: 615,
+        partySize: 8,
+        patch: '6.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
 
   // ── Ultimate ──
   ...(
