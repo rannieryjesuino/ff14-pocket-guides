@@ -29,7 +29,7 @@ export const everkeepMoveset: Moveset = {
     { name: 'Transformation', kind: 'transition', effect: 'At approximately 30% health the boss transforms, restores its health and starts phase two with a checkpoint.', sources: [wiki, icy] },
     { name: 'Smiting Circuit', kind: 'cast', effect: 'Blade positions indicate either point-blank or donut damage.', sources: [wiki, icy], covers: 'smiting-circuit' },
     { name: 'Dawn of an Age', kind: 'transition', effect: 'Party-wide damage changes the arena into a central 4-by-4 platform with four surrounding platforms.', sources: [wiki, icy] },
-    { name: 'Distorted arena edge', kind: 'arena', effect: 'Players can fall off the central platform in the distorted phase.', sources: [wiki, icy], lethal: true, covers: 'stay-platform' },
+    { name: 'Distorted arena edge', kind: 'arena', effect: 'Players can fall off the central platform in the distorted phase.', sources: [wiki, icy], lethal: true },
     { name: 'Vollok', kind: 'cast', effect: 'Blades mark tile explosions on the central or surrounding platforms.', sources: [wiki, icy] },
     { name: 'Bitter Reaping', kind: 'cast', effect: 'Tankbuster targets both tanks.', sources: [wiki, icy], covers: 'platform-sync' },
     { name: 'Sync', kind: 'cast', effect: 'Outside platform blade patterns resolve on matching tiles of the central platform.', sources: [wiki, icy], covers: 'platform-sync' },
