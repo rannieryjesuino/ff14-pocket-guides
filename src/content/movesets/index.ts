@@ -9,6 +9,7 @@ import { asphodelos4Moveset } from './asphodelos-4';
 import { abyssos5Moveset } from './abyssos-5';
 import { abyssos6Moveset } from './abyssos-6';
 import { abyssos7Moveset } from './abyssos-7';
+import { abyssos8Moveset } from './abyssos-8';
 import { edensPromiseLitanyMoveset } from './edens-promise-litany';
 import { edensPromiseAnamorphosisMoveset } from './edens-promise-anamorphosis';
 import { edensPromiseEternityMoveset } from './edens-promise-eternity';
@@ -103,6 +104,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 export const movesets: Moveset[] = [
   abyssos6Moveset,
   abyssos7Moveset,
+  abyssos8Moveset,
   abyssalFractureMoveset,
   gildedArayaMoveset,
   asphodelos2Moveset,
