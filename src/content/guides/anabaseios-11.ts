@@ -10,7 +10,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+    status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'P11 Normal partial Summary draft; Detailed chronology is not authored. The moveset was independently audited by Astri before cards. Shadowed Messengers has a schematic diagram; exact clone count and safe geometry remain unverified.',
   },
   encounters: [{

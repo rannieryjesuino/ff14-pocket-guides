@@ -13,7 +13,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+    status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'P12 Normal partial Summary draft; Detailed chronology is not authored. The moveset was independently audited by Astri before cards. Arena and player placements are schematic where the Normal sources do not establish exact geometry.',
   },
   encounters: [{

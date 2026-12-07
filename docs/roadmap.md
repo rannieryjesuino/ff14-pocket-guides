@@ -185,9 +185,9 @@ Aglaia, Euphrosyne and Thaleia were reviewed by Astri and approved by Ranniery. 
 
 ### Normal Raids
 
-P9–P12 Normal are independently approved by Astri. Each has selective Summary coverage; Detailed coverage is not authored.
+P9–P12 Normal were independently reviewed by Astri and approved by Ranniery. Each has selective Summary coverage; Detailed coverage is not authored.
 
-P3–P7 Normal are approved by Astri with selective Summary coverage and no Detailed coverage. The individual inventories retain gaps, including P7’s arena-break, knockback and late combinations. P8 Normal is now also approved by Astri, with selective Summary coverage and no Detailed coverage. Blazing Footfalls and late overlaps remain documented gaps.
+P3–P7 Normal were independently reviewed by Astri and approved by Ranniery with selective Summary coverage and no Detailed coverage. The individual inventories retain gaps, including P7’s arena-break, knockback and late combinations. P8 Normal was also independently reviewed by Astri and approved by Ranniery, with selective Summary coverage and no Detailed coverage. Blazing Footfalls and late overlaps remain documented gaps.
 
 | Level | ID | Duty | Status |
 | ---: | --- | --- | --- |

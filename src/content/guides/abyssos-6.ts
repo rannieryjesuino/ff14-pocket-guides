@@ -9,7 +9,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial P6 Normal guide from written sources and an independent pre-card audit. No footage, combat log or in-game verification. Polyominoid Sigma and later overlaps remain gaps.' },
   encounters: [{ id: 'hegemone', name: 'Hegemone', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read Hegemone’s hands for Choros Ixou. Face outward before Transmission resolves, and separate tankbusters and player circles.',
