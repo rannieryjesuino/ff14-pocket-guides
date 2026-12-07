@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atStepVec } from '../diagram/geometry';
 import {
   duties,
   getDuty,
@@ -18,6 +19,118 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+
+describe('M1 floor and resolve positions', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-light-heavyweight-m1')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  const tile = ([x, y]: [number, number]) => [Math.floor((x + 50) / 25), Math.floor((y + 50) / 25)];
+  const same = (a: number[], b: number[]) => a[0] === b[0] && a[1] === b[1];
+  const party = (id: string) => diagram(id).entities.filter((e) => e.kind === 'player');
+  it('keeps all players off each illustrated Mouser pair and broken tile', () => {
+    const d = diagram('mouser');
+    expect(party('mouser')).toHaveLength(8);
+    for (const step of [1, 3]) {
+      const hits = d.effects.filter((e) => e.kind === 'line' && e.resolve === step);
+      expect(hits).toHaveLength(2);
+      for (const p of party('mouser')) {
+        const pos = atStepVec(p.pos, step);
+        expect(Math.abs(pos[0])).toBeLessThan(50); expect(Math.abs(pos[1])).toBeLessThan(50);
+        for (const hit of hits) {
+          if (hit.kind !== 'line' || typeof hit.from === 'string') throw new Error('Expected fixed tile hit');
+          expect(Math.abs(pos[0] - hit.from[0]) >= hit.width / 2 || pos[1] >= -25).toBe(true);
+        }
+        if (step === 3) expect(same(tile(pos), [0, 0])).toBe(false);
+      }
+    }
+  });
+  it('lands the selected player on a previously intact tile, then marks it damaged', () => {
+    const d = diagram('elevate');
+    const target = d.entities.find((e) => e.id === 't1');
+    if (!target) throw new Error('Missing target');
+    const start = atStepVec(target.pos, 0); const end = atStepVec(target.pos, 1);
+    const cracked = d.custom?.params?.cracked as number[][][];
+    expect(Math.hypot(end[0] - start[0], end[1] - start[1])).toBe(25);
+    expect(cracked[0]!.some((t) => same(t, tile(end)))).toBe(false);
+    expect(cracked[1]!.some((t) => same(t, tile(end)))).toBe(true);
+  });
+  it('keeps knockback landings on the board and away from shown gaps', () => {
+    for (const p of party('shockwave')) {
+      const start = atStepVec(p.pos, 0); const end = atStepVec(p.pos, 1);
+      expect(Math.hypot(...end)).toBeGreaterThan(Math.hypot(...start));
+      expect(Math.abs(end[0])).toBeLessThan(50); expect(Math.abs(end[1])).toBeLessThan(50);
+      expect([[3, 0], [0, 3]].some((gap) => same(gap, tile(end)))).toBe(false);
+      expect(end[0] * start[1] - end[1] * start[0]).toBeCloseTo(0);
+    }
+  });
+  it('places the party outside each resolving half-cleave', () => {
+    const d = diagram('one-two-paw');
+    expect(d.custom?.params?.clawOrder).toBe(true);
+    for (const p of party('one-two-paw')) {
+      expect(atStepVec(p.pos, 1)[0]).toBeLessThan(0);
+      expect(atStepVec(p.pos, 2)[0]).toBeGreaterThan(0);
+    }
+  });
+  it('spreads all eight markers without overlapping at resolution', () => {
+    const ps = party('grimalkin-gale').map((p) => atStepVec(p.pos, 1));
+    expect(ps).toHaveLength(8);
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      expect(Math.hypot(ps[i]![0] - ps[j]![0], ps[i]![1] - ps[j]![1])).toBeGreaterThan(12);
+    }
+  });
+});
+
+
+describe('Unmaking diagram semantics', () => {
+  const guide = guides.find((g) => g.dutyId === 'the-unmaking')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps the entire party outside the illustrated gate explosion at resolution', () => {
+    const d = diagram('naught-grows');
+    const circle = d.effects.find((e) => e.kind === 'circle');
+    expect(circle).toMatchObject({ kind: 'circle', at: 'gate', resolve: 1 });
+    if (!circle || circle.kind !== 'circle') throw new Error('Missing gate circle');
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 1);
+      expect(Math.hypot(x, y + 50)).toBeGreaterThan(circle.r);
+      expect(Math.hypot(x, y)).toBeLessThan(50);
+    }
+  });
+  it('marks both tanks and places the party away from their shown danger areas', () => {
+    const d = diagram('deep-freeze');
+    const markers = d.effects.filter((e) => e.kind === 'marker');
+    expect(markers.map((m) => m.kind === 'marker' && m.on).sort()).toEqual(['t1', 't2']);
+    const tanks = d.entities.filter((e) => e.kind === 'player' && e.role === 'tank');
+    const others = d.entities.filter((e) => e.kind === 'player' && e.role !== 'tank');
+    for (const t of tanks) for (const p of others) {
+      const [tx, ty] = atStepVec(t.pos, 1); const [x, y] = atStepVec(p.pos, 1);
+      expect(Math.hypot(tx - x, ty - y)).toBeGreaterThan(12);
+    }
+  });
+});
+
+
+describe('Hell on Rails diagram semantics', () => {
+  const guide = guides.find((g) => g.dutyId === 'hell-on-rails')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps every player behind the front two rows after the pull', () => {
+    const d = diagram('windpipe');
+    expect(d.effects).toContainEqual(expect.objectContaining({ kind: 'line', width: 100, length: 33.33, resolve: 2 }));
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 2);
+      expect(y).toBeGreaterThan(-50 + 33.33);
+      expect(Math.abs(x)).toBeLessThan(50);
+      expect(Math.abs(y)).toBeLessThan(50);
+    }
+  });
+  it('places all eight players in the shared tower at resolution', () => {
+    const d = diagram('derailment-siege');
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 1);
+      expect(Math.hypot(x, y + 20)).toBeLessThan(21);
+    }
+    expect(d.entities.filter((e) => e.kind === 'player')).toHaveLength(8);
+  });
+});
+
 
 describe('content validation', () => {
   it('has no reference, coverage or diagram errors', () => {
@@ -87,6 +200,9 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-light-heavyweight-m1:normal',
+        'the-unmaking:normal',
+        'hell-on-rails:normal',
         'worqor-lar-dor:normal',
         'everkeep:normal',
         'jeuno-the-first-walk:normal',

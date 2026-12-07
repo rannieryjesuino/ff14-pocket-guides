@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 0 | 9 | 14 | 23 |
-| **Total** | **107** | **9** | **14** | **130** |
+| [Dawntrail](#dawntrail) | 0 | 12 | 11 | 23 |
+| **Total** | **107** | **12** | **11** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -257,7 +257,7 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 100 | AAC Light-heavyweight M1 | Not implemented |
+| 100 | AAC Light-heavyweight M1 | Pending review |
 | 100 | AAC Light-heavyweight M2 | Not implemented |
 | 100 | AAC Light-heavyweight M3 | Not implemented |
 | 100 | AAC Light-heavyweight M4 | Not implemented |
@@ -280,5 +280,5 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 | 100 | Recollection | Pending review |
 | 100 | The Ageless Necropolis | Pending review |
 | 100 | The Windward Wilds | Pending review |
-| 100 | Hell on Rails | Not implemented |
-| 100 | The Unmaking | Not implemented |
+| 100 | Hell on Rails | Pending review |
+| 100 | The Unmaking | Pending review |

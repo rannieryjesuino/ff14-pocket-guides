@@ -1,3 +1,12 @@
+import recollectionNormal from '../assets/recollection-normal.webp';
+import theAgelessNecropolisNormal from '../assets/the-ageless-necropolis-normal.webp';
+import theWindwardWildsNormal from '../assets/the-windward-wilds-normal.webp';
+import worqorLarDorNormal from '../assets/worqor-lar-dor-normal.webp';
+import everkeepNormal from '../assets/everkeep-normal.webp';
+import theInterphosNormal from '../assets/the-interphos-normal.webp';
+import jeunoTheFirstWalkNormal from '../assets/jeuno-the-first-walk-normal.webp';
+import sanDoriaTheSecondWalkNormal from '../assets/san-doria-the-second-walk-normal.webp';
+import windurstTheThirdWalkNormal from '../assets/windurst-the-third-walk-normal.webp';
 import { useId } from 'react';
 import type { Difficulty, DutyType } from '../content/types';
 import catastropheCover from '../assets/deltascape-v2-normal.webp';
@@ -161,6 +170,15 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
 }
 
 const dutyCovers = new Map<string, string>([
+  ['recollection:normal', recollectionNormal],
+  ['the-ageless-necropolis:normal', theAgelessNecropolisNormal],
+  ['the-windward-wilds:normal', theWindwardWildsNormal],
+  ['worqor-lar-dor:normal', worqorLarDorNormal],
+  ['everkeep:normal', everkeepNormal],
+  ['the-interphos:normal', theInterphosNormal],
+  ['jeuno-the-first-walk:normal', jeunoTheFirstWalkNormal],
+  ['san-doria-the-second-walk:normal', sanDoriaTheSecondWalkNormal],
+  ['windurst-the-third-walk:normal', windurstTheThirdWalkNormal],
   ['deltascape-v1:normal', alteRoiteCover],
   ['deltascape-v2:normal', catastropheCover],
   ['deltascape-v3:normal', halicarnassusCover],

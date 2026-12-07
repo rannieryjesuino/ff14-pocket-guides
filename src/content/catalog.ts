@@ -41,6 +41,9 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'aac-light-heavyweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Black Cat'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M1', shortName: 'M1N', level: 100, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
+  { id: 'the-unmaking', type: 'trial', expansion: 'dt', bosses: ['Enuo'], variants: [{ difficulty: 'normal', name: 'The Unmaking', level: 100, partySize: 8, patch: '7.5', roulettes: ['trials'] }] },
+  { id: 'hell-on-rails', type: 'trial', expansion: 'dt', bosses: ['Doomtrain'], variants: [{ difficulty: 'normal', name: 'Hell on Rails', level: 100, partySize: 8, patch: '7.4', roulettes: ['trials'] }] },
   { id: 'the-interphos', type: 'trial', expansion: 'dt', bosses: ['Queen Eternal'], variants: [{ difficulty: 'normal', name: 'The Interphos', level: 100, itemLevel: 670, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   { id: 'worqor-lar-dor', type: 'trial', expansion: 'dt', bosses: ['Valigarmanda'], variants: [{ difficulty: 'normal', name: 'Worqor Lar Dor', level: 93, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   { id: 'everkeep', type: 'trial', expansion: 'dt', bosses: ['Zoraal Ja'], variants: [{ difficulty: 'normal', name: 'Everkeep', level: 99, itemLevel: 680, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
