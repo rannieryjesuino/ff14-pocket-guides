@@ -6,7 +6,7 @@ const icy = 'https://www.icy-veins.com/ffxiv/worqor-lar-dor-trial-guide';
 const thonky = 'https://www.thonky.com/final-fantasy-xiv/duties/worqor-lar-dor';
 const gamerescape = 'https://gamerescape.com/2024/07/09/ffxiv-dawntrail-guide-level-93-trial/';
 
-// Inventory checkpoint: no cards or audit have been authored yet.
+// Inventory checkpoint: no cards have been authored yet.
 export const worqorLarDorMoveset: Moveset = {
   dutyId: 'worqor-lar-dor',
   difficulty: 'normal',
@@ -19,6 +19,7 @@ export const worqorLarDorMoveset: Moveset = {
     { title: 'Gamer Escape — Level 93 Trial', url: gamerescape, supports: 'Normal encounter phases, ice blocks and later feather variation.', accessed: researchedOn },
   ],
   sourceGap: 'The listed guides differ on Blighted Bolt targeting, beacon names, and Eruption target count; verify with Normal footage before diagrams. Exact enrage outside the beacon gauge and all damage thresholds are unverified.',
+  audit: { on: '2026-12-07', by: 'Codex independent audit subagent /root/blind_audit', method: 'subagent', encounters: ['valigarmanda'], added: 0, notes: 'Six-feather repeat, targetable ice block and Ruin Foretold initial damage/untargetability not confirmed by audit sources; no omissions questioned; no firsthand gameplay observation.' },
   encounters: [{ encounterId: 'valigarmanda', entries: [
     { name: 'Deadly arena edge', kind: 'arena', effect: 'Players can fall from the elevated platform.', sources: [wiki, icy], lethal: true },
     { name: 'Strangling Coil', kind: 'cast', effect: 'A spinning wind tell precedes a donut attack; the middle is safe.', sources: [wiki, icy, thonky] },
