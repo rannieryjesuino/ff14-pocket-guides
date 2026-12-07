@@ -978,6 +978,7 @@ export const duties: Duty[] = [
 
   { id: 'storms-crown', type: 'trial', expansion: 'ew', bosses: ['Barbariccia'], variants: [{ difficulty: 'normal', name: "Storm's Crown", level: 90, partySize: 8, patch: '6.2', roulettes: ['trials'] }] },
 
+  { id: 'hell-on-rails', type: 'trial', expansion: 'dt', bosses: ['Doomtrain'], variants: [{ difficulty: 'normal', name: 'Hell on Rails', level: 100, partySize: 8, patch: '7.4', roulettes: ['trials'] }] },
   { id: 'mount-ordeals', type: 'trial', expansion: 'ew', bosses: ['Rubicante'], variants: [{ difficulty: 'normal', name: 'Mount Ordeals', level: 90, partySize: 8, patch: '6.3', roulettes: ['trials'] }] },
 
   { id: 'the-voidcast-dais', type: 'trial', expansion: 'ew', bosses: ['Golbez'], variants: [{ difficulty: 'normal', name: 'The Voidcast Dais', level: 90, partySize: 8, patch: '6.4', roulettes: ['trials'] }] },

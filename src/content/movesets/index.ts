@@ -1,3 +1,4 @@
+import { hellOnRailsMoveset } from './hell-on-rails';
 import { stormsCrownMoveset } from './storms-crown';
 import { mountOrdealsMoveset } from './mount-ordeals';
 import { voidcastDaisMoveset } from './the-voidcast-dais';
@@ -106,6 +107,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  hellOnRailsMoveset,
   abyssos6Moveset,
   abyssos7Moveset,
   abyssos8Moveset,

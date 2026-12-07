@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atStepVec } from '../diagram/geometry';
 import {
   duties,
   getDuty,
@@ -17,6 +18,29 @@ import { resolveMechanic, strategyFor, summaryMechanics } from './resolve';
 import type { Guide } from './types';
 
 const guides = await loadAllGuides();
+
+describe('Hell on Rails diagram semantics', () => {
+  const guide = guides.find((g) => g.dutyId === 'hell-on-rails')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps every player behind the front two rows after the pull', () => {
+    const d = diagram('windpipe');
+    expect(d.effects).toContainEqual(expect.objectContaining({ kind: 'line', width: 100, length: 33.33, resolve: 2 }));
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 2);
+      expect(y).toBeGreaterThan(-50 + 33.33);
+      expect(Math.abs(x)).toBeLessThan(50);
+      expect(Math.abs(y)).toBeLessThan(50);
+    }
+  });
+  it('places all eight players in the shared tower at resolution', () => {
+    const d = diagram('derailment-siege');
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 1);
+      expect(Math.hypot(x, y + 20)).toBeLessThan(21);
+    }
+    expect(d.entities.filter((e) => e.kind === 'player')).toHaveLength(8);
+  });
+});
 
 describe('content validation', () => {
   it('has no reference, coverage or diagram errors', () => {
@@ -79,6 +103,7 @@ describe('content validation', () => {
         'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
         'mount-ordeals:normal',
+        'hell-on-rails:normal',
         'navel:hard',
         'orbonne-monastery:normal',
         'the-abyssal-fracture:normal',
