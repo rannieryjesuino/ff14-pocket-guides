@@ -41,6 +41,26 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  // Dawntrail Trials (verified Normal variants)
+  { id: 'recollection', type: 'trial', expansion: 'dt', bosses: ['Zelenia'], variants: [{ difficulty: 'normal', name: 'Recollection', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['trials'] }] },
+  { id: 'the-ageless-necropolis', type: 'trial', expansion: 'dt', bosses: ['Necron'], variants: [{ difficulty: 'normal', name: 'The Ageless Necropolis', level: 100, itemLevel: 725, partySize: 8, patch: '7.3', roulettes: ['trials'] }] },
+  {
+    id: 'the-windward-wilds',
+    type: 'trial',
+    expansion: 'dt',
+    bosses: ['Guardian Arkveld'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Windward Wilds',
+        level: 100,
+        itemLevel: 725,
+        partySize: 8,
+        patch: '7.35',
+        roulettes: ['trials'],
+      },
+    ],
+  },
   // ── A Realm Reborn dungeons (Leveling) ──
   dungeon('sastasha', 'Sastasha', 15, ['leveling']),
   dungeon('tam-tara-deepcroft', 'The Tam-Tara Deepcroft', 16, ['leveling']),

@@ -1,3 +1,6 @@
+import { theWindwardWildsMoveset } from './the-windward-wilds';
+import { theAgelessNecropolisMoveset } from './the-ageless-necropolis';
+import { recollectionMoveset } from './recollection';
 import { stormsCrownMoveset } from './storms-crown';
 import { mountOrdealsMoveset } from './mount-ordeals';
 import { voidcastDaisMoveset } from './the-voidcast-dais';
@@ -106,6 +109,9 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  theWindwardWildsMoveset,
+  theAgelessNecropolisMoveset,
+  recollectionMoveset,
   abyssos6Moveset,
   abyssos7Moveset,
   abyssos8Moveset,

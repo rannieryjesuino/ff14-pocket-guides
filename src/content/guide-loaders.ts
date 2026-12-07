@@ -12,6 +12,9 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'the-windward-wilds', difficulty: 'normal', load: () => import('./guides/the-windward-wilds').then((m) => m.theWindwardWilds) },
+  { dutyId: 'the-ageless-necropolis', difficulty: 'normal', load: () => import('./guides/the-ageless-necropolis').then((m) => m.theAgelessNecropolis) },
+  { dutyId: 'recollection', difficulty: 'normal', load: () => import('./guides/recollection').then((m) => m.recollection) },
   { dutyId: 'anabaseios-12', difficulty: 'normal', load: () => import('./guides/anabaseios-12').then((m) => m.anabaseios12) },
   { dutyId: 'abyssos-6', difficulty: 'normal', load: () => import('./guides/abyssos-6').then((m) => m.abyssos6) },
   { dutyId: 'abyssos-7', difficulty: 'normal', load: () => import('./guides/abyssos-7').then((m) => m.abyssos7) },
