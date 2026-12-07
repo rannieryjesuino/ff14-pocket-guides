@@ -41,6 +41,7 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'everkeep', type: 'trial', expansion: 'dt', bosses: ['Zoraal Ja'], variants: [{ difficulty: 'normal', name: 'Everkeep', level: 99, itemLevel: 680, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   // ── A Realm Reborn dungeons (Leveling) ──
   dungeon('sastasha', 'Sastasha', 15, ['leveling']),
   dungeon('tam-tara-deepcroft', 'The Tam-Tara Deepcroft', 16, ['leveling']),
