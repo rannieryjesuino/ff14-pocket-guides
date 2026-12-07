@@ -103,6 +103,7 @@ import { containmentBayS1T7Moveset } from './containment-bay-s1t7';
 import { finalStepsOfFaithMoveset } from './final-steps-of-faith';
 import { containmentBayP1T6Moveset } from './containment-bay-p1t6';
 import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
+import { recollectionMoveset } from './recollection';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
@@ -209,6 +210,7 @@ export const movesets: Moveset[] = [
   theDarkInsideMoveset,
   theMothercrystalMoveset,
   theFinalDayMoveset,
+  recollectionMoveset,
 ];
 
 /**
