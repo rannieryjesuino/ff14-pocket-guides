@@ -274,7 +274,7 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 93 | Worqor Lar Dor | Not implemented |
+| 93 | Worqor Lar Dor | Pending review |
 | 99 | Everkeep | Not implemented |
 | 100 | The Interphos | Not implemented |
 | 100 | Recollection | Not implemented |

@@ -41,6 +41,7 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'worqor-lar-dor', type: 'trial', expansion: 'dt', bosses: ['Valigarmanda'], variants: [{ difficulty: 'normal', name: 'Worqor Lar Dor', level: 93, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   // ── A Realm Reborn dungeons (Leveling) ──
   dungeon('sastasha', 'Sastasha', 15, ['leveling']),
   dungeon('tam-tara-deepcroft', 'The Tam-Tara Deepcroft', 16, ['leveling']),
