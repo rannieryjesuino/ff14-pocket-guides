@@ -13,6 +13,7 @@ export const aacLightHeavyweightM1Moveset: Moveset = {
     { title: "FFXIV Online Wiki — AAC Light-heavyweight M1", url: wiki, supports: "Normal encounter walkthrough and phases.", accessed: researchedOn },
     { title: "Icy Veins — AAC Light-heavyweight M1", url: icy, supports: "Independent Normal raid guide and mechanics.", accessed: researchedOn },
   ],
+  audit: { on: researchedOn, by: "Codex GPT-6.1 Terra blind_audit subagent", method: "subagent", encounters: ["black-cat"], added: 0, notes: "Independent blind research before inventory comparison; clarified Impact and role-group targeting. Sources disagree on Bloody Scratch damage type." },
   sourceGap: "No live or raw combat-log verification. Bloody Scratch damage type differs between sources; Impact naming and specific throw targeting rely on the wiki. Exact hard enrage is not established.",
   encounters: [{ encounterId: 'black-cat', entries: [
     { kind: "arena", name: "Scratching Ring tiles and edge", effect: "The 4 by 4 arena has open edges; damaged tiles break on a second hit and cause a fatal fall.", sources: [wiki, icy], lethal: true },
@@ -23,8 +24,8 @@ export const aacLightHeavyweightM1Moveset: Moveset = {
     { kind: "cast", name: "Biscuit Maker", effect: "Single-target tankbuster.", sources: [wiki, icy] },
     { kind: "cast", name: "Clawful", effect: "A player receives a stack marker.", sources: [wiki, icy] },
     { kind: "cast", name: "Mouser", effect: "Sequential tile attacks damage tiles once and break them on a second hit; some tiles recover afterward.", sources: [wiki, icy], lethal: true },
-    { kind: "cast", name: "Elevate and Eviscerate", effect: "Four targets in sequence are knocked up and land along the arrow; land on an undamaged tile or it breaks.", sources: [wiki, icy], lethal: true },
-    { kind: "cast", name: "Impact", effect: "The hit and landing associated with Elevate and Eviscerate damage the landing tile.", sources: [wiki], lethal: true },
+    { kind: "cast", name: "Elevate and Eviscerate", effect: "Four targets from one role group are selected in sequence; the later set uses the other group. Land along the arrow on an undamaged tile or it breaks.", sources: [wiki, icy], lethal: true },
+    { kind: "cast", name: "Impact", effect: "The physical hit knocks the target up; the subsequent landing damages the tile.", sources: [wiki], lethal: true },
     { kind: "cast", name: "Shockwave", effect: "A central knockback threatens the broken or open edge; immunity works.", sources: [wiki, icy], lethal: true },
     { kind: "transition", name: "Arena regeneration", effect: "Tiles return after the broken-floor sequence.", sources: [wiki, icy] },
     { kind: "cast", name: "Predaceous Pounce", effect: "Paw tracks and circles telegraph successive dashes and area attacks.", sources: [wiki, icy] },
