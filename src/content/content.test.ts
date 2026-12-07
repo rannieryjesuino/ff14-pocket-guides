@@ -99,6 +99,7 @@ describe('content validation', () => {
         'the-tower-at-paradigms-breach:normal',
         'aglaia:normal',
         'euphrosyne:normal',
+        'everkeep:normal',
         'thaleia:normal',
         'the-mothercrystal:normal',
         'pool-of-tribute:normal',
