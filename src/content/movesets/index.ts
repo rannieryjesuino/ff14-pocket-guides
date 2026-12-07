@@ -7,9 +7,13 @@ import { asphodelos2Moveset } from './asphodelos-2';
 import { asphodelos3Moveset } from './asphodelos-3';
 import { asphodelos4Moveset } from './asphodelos-4';
 import { abyssos5Moveset } from './abyssos-5';
+import { anabaseios9Moveset } from './anabaseios-9';
 import { abyssos6Moveset } from './abyssos-6';
 import { abyssos7Moveset } from './abyssos-7';
 import { abyssos8Moveset } from './abyssos-8';
+import { anabaseios10Moveset } from './anabaseios-10';
+import { anabaseios11Moveset } from './anabaseios-11';
+import { anabaseios12Moveset } from './anabaseios-12';
 import { edensPromiseLitanyMoveset } from './edens-promise-litany';
 import { edensPromiseAnamorphosisMoveset } from './edens-promise-anamorphosis';
 import { edensPromiseEternityMoveset } from './edens-promise-eternity';
@@ -105,12 +109,16 @@ export const movesets: Moveset[] = [
   abyssos6Moveset,
   abyssos7Moveset,
   abyssos8Moveset,
+  anabaseios10Moveset,
+  anabaseios11Moveset,
+  anabaseios12Moveset,
   abyssalFractureMoveset,
   gildedArayaMoveset,
   asphodelos2Moveset,
   asphodelos3Moveset,
   asphodelos4Moveset,
   abyssos5Moveset,
+  anabaseios9Moveset,
   stormsCrownMoveset,
   mountOrdealsMoveset,
   voidcastDaisMoveset,

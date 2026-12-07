@@ -992,6 +992,8 @@ export const duties: Duty[] = [
 
   { id: 'abyssos-8', type: 'normal-raid', expansion: 'ew', bosses: ['Hephaistos'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Eighth Circle', shortName: 'P8N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
 
+  { id: 'anabaseios-12', type: 'normal-raid', expansion: 'ew', bosses: ['Athena'], variants: [{ difficulty: 'normal', name: 'Anabaseios: The Twelfth Circle', shortName: 'P12N', level: 90, itemLevel: 615, partySize: 8, patch: '6.4', roulettes: ['normal-raids'] }] },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [
@@ -1045,6 +1047,52 @@ export const duties: Duty[] = [
         itemLevel: 585,
         partySize: 8,
         patch: '6.2',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+  {
+    id: 'anabaseios-11',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Themis'],
+    variants: [{ difficulty: 'normal', name: 'Anabaseios: The Eleventh Circle', shortName: 'P11N', level: 90, itemLevel: 615, partySize: 8, patch: '6.4', roulettes: ['normal-raids'] }],
+  },
+
+  // ── Normal raids (Pandæmonium: Anabaseios) ──
+  {
+    id: 'anabaseios-9',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Kokytos'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Anabaseios: The Ninth Circle',
+        shortName: 'P9N',
+        level: 90,
+        itemLevel: 615,
+        partySize: 8,
+        patch: '6.4',
+        roulettes: ['normal-raids'],
+      },
+    ],
+  },
+
+  {
+    id: 'anabaseios-10',
+    type: 'normal-raid',
+    expansion: 'ew',
+    bosses: ['Pandæmonium'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Anabaseios: The Tenth Circle',
+        shortName: 'P10N',
+        level: 90,
+        itemLevel: 615,
+        partySize: 8,
+        patch: '6.4',
         roulettes: ['normal-raids'],
       },
     ],
