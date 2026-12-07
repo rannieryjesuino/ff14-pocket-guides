@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { atStepVec } from '../diagram/geometry';
 import {
   duties,
   getDuty,
@@ -17,6 +18,33 @@ import { resolveMechanic, strategyFor, summaryMechanics } from './resolve';
 import type { Guide } from './types';
 
 const guides = await loadAllGuides();
+
+describe('Unmaking diagram semantics', () => {
+  const guide = guides.find((g) => g.dutyId === 'the-unmaking')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps the entire party outside the illustrated gate explosion at resolution', () => {
+    const d = diagram('naught-grows');
+    const circle = d.effects.find((e) => e.kind === 'circle');
+    expect(circle).toMatchObject({ kind: 'circle', at: 'gate', resolve: 1 });
+    if (!circle || circle.kind !== 'circle') throw new Error('Missing gate circle');
+    for (const player of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(player.pos, 1);
+      expect(Math.hypot(x, y + 50)).toBeGreaterThan(circle.r);
+      expect(Math.hypot(x, y)).toBeLessThan(50);
+    }
+  });
+  it('marks both tanks and places the party away from their shown danger areas', () => {
+    const d = diagram('deep-freeze');
+    const markers = d.effects.filter((e) => e.kind === 'marker');
+    expect(markers.map((m) => m.kind === 'marker' && m.on).sort()).toEqual(['t1', 't2']);
+    const tanks = d.entities.filter((e) => e.kind === 'player' && e.role === 'tank');
+    const others = d.entities.filter((e) => e.kind === 'player' && e.role !== 'tank');
+    for (const t of tanks) for (const p of others) {
+      const [tx, ty] = atStepVec(t.pos, 1); const [x, y] = atStepVec(p.pos, 1);
+      expect(Math.hypot(tx - x, ty - y)).toBeGreaterThan(12);
+    }
+  });
+});
 
 describe('content validation', () => {
   it('has no reference, coverage or diagram errors', () => {
@@ -79,6 +107,7 @@ describe('content validation', () => {
         'howling-eye:hard',
         'labyrinth-of-the-ancients:normal',
         'mount-ordeals:normal',
+        'the-unmaking:normal',
         'navel:hard',
         'orbonne-monastery:normal',
         'the-abyssal-fracture:normal',
