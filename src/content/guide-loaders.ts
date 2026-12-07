@@ -12,6 +12,21 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  {
+    dutyId: 'jeuno-the-first-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/jeuno-the-first-walk').then((m) => m.jeunoTheFirstWalk),
+  },
+  {
+    dutyId: 'san-doria-the-second-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/san-doria-the-second-walk').then((m) => m.sanDoriaTheSecondWalk),
+  },
+  {
+    dutyId: 'windurst-the-third-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/windurst-the-third-walk').then((m) => m.windurstTheThirdWalk),
+  },
   { dutyId: 'the-windward-wilds', difficulty: 'normal', load: () => import('./guides/the-windward-wilds').then((m) => m.theWindwardWilds) },
   { dutyId: 'the-ageless-necropolis', difficulty: 'normal', load: () => import('./guides/the-ageless-necropolis').then((m) => m.theAgelessNecropolis) },
   { dutyId: 'recollection', difficulty: 'normal', load: () => import('./guides/recollection').then((m) => m.recollection) },

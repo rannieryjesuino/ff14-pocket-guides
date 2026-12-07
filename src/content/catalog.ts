@@ -41,6 +41,75 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  {
+    id: 'jeuno-the-first-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: [
+      'Despot',
+      'Prishe of the Distant Chains',
+      'Fafnir the Forgotten',
+      'Ark Angel MR',
+      'Ark Angel EV',
+      'Ark Angel HM',
+      'Ark Angel GK',
+      'Ark Angel TT',
+      'Shadow Lord',
+    ],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Jeuno: The First Walk',
+        level: 100,
+        itemLevel: 695,
+        partySize: 24,
+        patch: '7.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+  {
+    id: 'san-doria-the-second-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: ['Faithbound Kirin', 'Ultima, the Feared', 'Omega, the One', "Kam'lanaut", "Legacy of the Zilart: Eald'narche"],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "San d'Oria: The Second Walk",
+        level: 100,
+        itemLevel: 725,
+        partySize: 24,
+        patch: '7.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+  {
+    id: 'windurst-the-third-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: [
+      'Shantotto the Demon',
+      'Medusa Swarmsinger',
+      'Alexander Resurrected',
+      "Aw'aern",
+      'Promathia',
+      'Shinryu Paradox',
+      'Hollow King',
+    ],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Windurst: The Third Walk',
+        level: 100,
+        itemLevel: 755,
+        partySize: 24,
+        patch: '7.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
   // Dawntrail Trials (verified Normal variants)
   { id: 'recollection', type: 'trial', expansion: 'dt', bosses: ['Zelenia'], variants: [{ difficulty: 'normal', name: 'Recollection', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['trials'] }] },
   { id: 'the-ageless-necropolis', type: 'trial', expansion: 'dt', bosses: ['Necron'], variants: [{ difficulty: 'normal', name: 'The Ageless Necropolis', level: 100, itemLevel: 725, partySize: 8, patch: '7.3', roulettes: ['trials'] }] },
