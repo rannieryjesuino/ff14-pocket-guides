@@ -1,3 +1,4 @@
+import { theInterphosMoveset } from './the-interphos';
 import { worqorLarDorMoveset } from './worqor-lar-dor';
 import { everkeepMoveset } from './everkeep';
 import { jeunoTheFirstWalkMoveset } from './jeuno-the-first-walk';
@@ -114,6 +115,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  theInterphosMoveset,
   worqorLarDorMoveset,
   everkeepMoveset,
   jeunoTheFirstWalkMoveset,

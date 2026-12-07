@@ -41,6 +41,7 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'the-interphos', type: 'trial', expansion: 'dt', bosses: ['Queen Eternal'], variants: [{ difficulty: 'normal', name: 'The Interphos', level: 100, itemLevel: 670, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   { id: 'worqor-lar-dor', type: 'trial', expansion: 'dt', bosses: ['Valigarmanda'], variants: [{ difficulty: 'normal', name: 'Worqor Lar Dor', level: 93, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   { id: 'everkeep', type: 'trial', expansion: 'dt', bosses: ['Zoraal Ja'], variants: [{ difficulty: 'normal', name: 'Everkeep', level: 99, itemLevel: 680, partySize: 8, patch: '7.0', roulettes: ['trials'] }] },
   {

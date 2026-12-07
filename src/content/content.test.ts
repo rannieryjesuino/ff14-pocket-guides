@@ -15,6 +15,7 @@ import { validateContent, validateDiagram } from './validate';
 import { filterCatalog } from './filter';
 import { resolveMechanic, strategyFor, summaryMechanics } from './resolve';
 import type { Guide } from './types';
+import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
 
@@ -118,6 +119,7 @@ describe('content validation', () => {
         'castrum-fluminis:normal',
         'castrum-marinum:normal',
         'the-dark-inside:normal',
+        'the-interphos:normal',
         'great-hunt:normal',
         'kugane-ohashi:normal',
         'cinder-drift:normal',
@@ -154,6 +156,39 @@ describe('content validation', () => {
     const all = guides.flatMap((g) => g.encounters.flatMap((e) => e.mechanics));
     const pending = all.filter((m) => !m.diagram);
     expect(pending).toEqual([]);
+  });
+
+  it('keeps the Interphos Aethertithe example on the floor with a moving full party', () => {
+    const mechanic = guides
+      .find((g) => g.dutyId === 'the-interphos')!
+      .encounters.find((e) => e.id === 'queen-eternal')!
+      .mechanics.find((m) => m.id === 'aethertithe')!;
+    const diagram = mechanic.diagram!;
+    const cones = diagram.effects.filter((effect) => effect.kind === 'cone');
+    expect(cones).toHaveLength(1);
+    expect(cones[0]).toMatchObject({ at: 'boss', dir: 180 });
+    const party = diagram.entities.filter((entity): entity is PlayerEntity => entity.kind === 'player');
+    expect(party).toHaveLength(8);
+    const atStep = (value: Vec | Vec[], step: number): Vec => Array.isArray(value[0]) ? (value as Vec[])[step]! : value as Vec;
+    for (const step of [0, 1]) {
+      const positions = party.map((player) => atStep(player.pos, step));
+      expect(new Set(positions.map((position) => `${position[0]},${position[1]}`)).size).toBe(8);
+      expect(positions.every((position) => position[0] >= -50 && position[0] <= 50 && position[1] >= -50 && position[1] <= 50)).toBe(true);
+    }
+    expect(party.some((player) => atStep(player.pos, 0)[0] !== atStep(player.pos, 1)[0])).toBe(true);
+    const boss = diagram.entities.find((entity) => entity.kind === 'boss');
+    expect(boss?.kind).toBe('boss');
+    if (boss?.kind === 'boss') {
+      const origin = atStep(boss.pos, 1);
+      for (const position of party.map((player) => atStep(player.pos, 1))) {
+        const dx = position[0] - origin[0];
+        const dy = position[1] - origin[1];
+        const distance = Math.hypot(dx, dy);
+        const angle = Math.abs(((Math.atan2(dx, -dy) * 180 / Math.PI - 180 + 540) % 360) - 180);
+        expect(distance > 95 || angle > 18).toBe(true);
+      }
+    }
+    expect(diagram.alt).toContain('One illustrative');
   });
 
   it('keeps review attribution consistent with the registered guide status', () => {
