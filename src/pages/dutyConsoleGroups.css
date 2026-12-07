@@ -1,0 +1,4 @@
+.console-group { margin-bottom:6px; }
+.console-group-toggle:focus-visible { outline:2px solid var(--link); outline-offset:-3px; }
+.console-expansion-contents { padding:4px 0 0 10px; border-left:1px solid var(--border); margin-left:4px; }
+.console-expansion .console-series .console-group-toggle { background:transparent; border-color:var(--border); padding:9px 10px; font-size:13px; }
