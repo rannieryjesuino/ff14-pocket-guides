@@ -361,6 +361,23 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'the-windward-wilds',
+    type: 'trial',
+    expansion: 'dt',
+    bosses: ['Guardian Arkveld'],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'The Windward Wilds',
+        level: 100,
+        itemLevel: 725,
+        partySize: 8,
+        patch: '7.35',
+        roulettes: ['trials'],
+      },
+    ],
+  },
 
   // ── Alliance raids ──
   {

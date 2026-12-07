@@ -56,6 +56,7 @@ import { castrumMarinumMoveset } from './castrum-marinum';
 import { theDarkInsideMoveset } from './the-dark-inside';
 import { theMothercrystalMoveset } from './the-mothercrystal';
 import { theFinalDayMoveset } from './the-final-day';
+import { theWindwardWildsMoveset } from './the-windward-wilds';
 import type { Moveset } from '../moveset';
 import { alexander1Moveset } from './alexander-1';
 import { alexander2Moveset } from './alexander-2';
@@ -209,6 +210,7 @@ export const movesets: Moveset[] = [
   theDarkInsideMoveset,
   theMothercrystalMoveset,
   theFinalDayMoveset,
+  theWindwardWildsMoveset,
 ];
 
 /**
