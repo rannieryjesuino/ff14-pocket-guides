@@ -110,6 +110,7 @@ describe('content validation', () => {
         'castrum-fluminis:normal',
         'castrum-marinum:normal',
         'the-dark-inside:normal',
+        'the-interphos:normal',
         'great-hunt:normal',
         'kugane-ohashi:normal',
         'cinder-drift:normal',
