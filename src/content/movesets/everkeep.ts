@@ -4,7 +4,7 @@ const researchedOn = '2026-12-07';
 const wiki = 'https://ffxiv.consolegameswiki.com/wiki/Everkeep';
 const icy = 'https://www.icy-veins.com/ffxiv/everkeep-trial-guide';
 
-// Research checkpoint; independent audit and cards are outstanding.
+// Research checkpoint; no cards have been authored yet.
 export const everkeepMoveset: Moveset = {
   dutyId: 'everkeep', difficulty: 'normal', researchedOn,
   sources: [
@@ -12,10 +12,14 @@ export const everkeepMoveset: Moveset = {
     { title: 'FFXIV Online Wiki — Everkeep', url: wiki, supports: 'Normal encounter phases and later combinations.', accessed: researchedOn },
     { title: 'Icy Veins — Everkeep', url: icy, supports: 'Normal mechanics, tells and platform interactions.', accessed: researchedOn },
   ],
-  sourceGap: 'Exact damage thresholds, late-cycle ordering, and any independent enrage remain unverified; examine Normal footage before diagrams.',
+  sourceGap: 'Exact damage thresholds, late-cycle ordering, gateway blade cast naming, and any independent enrage remain unverified; examine Normal footage before diagrams.',
+  audit: { on: '2026-12-07', by: 'Codex independent subagent /root/everkeep_audit', method: 'subagent', encounters: ['zoraal-ja'], added: 3, notes: 'No independent enrage confirmed; Willful and Will to Live are Duty Support-only; no omissions or covers existed at audit time.' },
   encounters: [{ encounterId: 'zoraal-ja', entries: [
     { name: 'Bleeding arena border', kind: 'arena', effect: 'The initial border applies damage over time on contact.', sources: [wiki, icy] },
     { name: 'Soul Overflow', kind: 'cast', effect: 'Party-wide damage; later uses summon untargetable supporters and precede the transformation.', sources: [wiki, icy] },
+    { name: 'Soul Overflow damage increase', kind: 'debuff', effect: 'Soul Overflow grants the boss a damage-up stack.', sources: [icy] },
+    { name: 'Willful', kind: 'debuff', effect: 'Duty Support grants a stack consumed to prevent a knockout.', sources: [wiki] },
+    { name: 'Will to Live', kind: 'debuff', effect: 'Duty Support survival briefly immobilizes and protects the player.', sources: [wiki] },
     { name: 'Supporter shades', kind: 'add', effect: 'Untargetable glowing supporters appear before Calamity’s Edge.', sources: [wiki] },
     { name: 'Double-edged Swords', kind: 'cast', effect: 'Sequential opposing half-arena cleaves; may overlap with other attacks.', sources: [wiki, icy] },
     { name: 'Patricidal Pique', kind: 'cast', effect: 'Tankbuster against the current tank.', sources: [wiki, icy] },
