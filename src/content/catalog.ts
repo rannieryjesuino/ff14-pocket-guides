@@ -990,6 +990,8 @@ export const duties: Duty[] = [
 
   { id: 'abyssos-7', type: 'normal-raid', expansion: 'ew', bosses: ['Agdistis'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Seventh Circle', shortName: 'P7N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
 
+  { id: 'abyssos-8', type: 'normal-raid', expansion: 'ew', bosses: ['Hephaistos'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Eighth Circle', shortName: 'P8N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
+
   // ── Normal raids (Pandæmonium: Asphodelos) ──
   ...(
     [

@@ -88,6 +88,7 @@ describe('content validation', () => {
         'abyssos-5:normal',
         'abyssos-6:normal',
         'abyssos-7:normal',
+        'abyssos-8:normal',
         'the-copied-factory:normal',
         'the-puppets-bunker:normal',
         'the-voidcast-dais:normal',

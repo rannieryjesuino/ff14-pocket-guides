@@ -14,6 +14,7 @@ export interface GuideLoader {
 export const guideLoaders: readonly GuideLoader[] = [
   { dutyId: 'abyssos-6', difficulty: 'normal', load: () => import('./guides/abyssos-6').then((m) => m.abyssos6) },
   { dutyId: 'abyssos-7', difficulty: 'normal', load: () => import('./guides/abyssos-7').then((m) => m.abyssos7) },
+  { dutyId: 'abyssos-8', difficulty: 'normal', load: () => import('./guides/abyssos-8').then((m) => m.abyssos8) },
   { dutyId: 'the-abyssal-fracture', difficulty: 'normal', load: () => import('./guides/the-abyssal-fracture').then((m) => m.abyssalFracture) },
   { dutyId: 'the-gilded-araya', difficulty: 'normal', load: () => import('./guides/the-gilded-araya').then((m) => m.gildedAraya) },
   { dutyId: 'asphodelos-2', difficulty: 'normal', load: () => import('./guides/asphodelos-2').then((m) => m.asphodelos2) },
