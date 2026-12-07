@@ -976,6 +976,8 @@ export const duties: Duty[] = [
 
   { id: 'edens-promise-eternity', type: 'normal-raid', expansion: 'shb', bosses: ["Eden's Promise"], variants: [{ difficulty: 'normal', name: "Eden's Promise: Eternity", shortName: 'E12N', level: 80, itemLevel: 485, partySize: 8, patch: '5.4', roulettes: ['normal-raids'] }] },
 
+  { id: 'aac-light-heavyweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Black Cat'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M1', shortName: 'M1N', level: 100, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
+
   { id: 'storms-crown', type: 'trial', expansion: 'ew', bosses: ['Barbariccia'], variants: [{ difficulty: 'normal', name: "Storm's Crown", level: 90, partySize: 8, patch: '6.2', roulettes: ['trials'] }] },
 
   { id: 'mount-ordeals', type: 'trial', expansion: 'ew', bosses: ['Rubicante'], variants: [{ difficulty: 'normal', name: 'Mount Ordeals', level: 90, partySize: 8, patch: '6.3', roulettes: ['trials'] }] },

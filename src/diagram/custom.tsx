@@ -168,7 +168,30 @@ function CloudDeckArena({ step, params }: OverlayProps) {
   );
 }
 
+/** M1's 4×4 floor. Per-step coordinates are [column, row], from the northwest. */
+function LightHeavyTiles({ step, params }: OverlayProps) {
+  const cracked = ((params.cracked ?? []) as number[][][])[step] ?? [];
+  const broken = ((params.broken ?? []) as number[][][])[step] ?? [];
+  const has = (list: number[][], c: number, r: number) => list.some(([x, y]) => x === c && y === r);
+  return <g aria-hidden="true">
+    {Array.from({ length: 16 }, (_, i) => {
+      const c = i % 4; const r = Math.floor(i / 4); const x = -50 + c * 25; const y = -50 + r * 25;
+      return <g key={i}>
+        {has(broken, c, r) && <rect x={x} y={y} width={25} height={25} fill="var(--bg)" opacity={0.98} />}
+        {has(broken, c, r) && <path d={`M ${x + 3} ${y + 3} l 19 19 m 0 -19 l -19 19`} stroke="var(--fx-danger)" strokeWidth={1.4} strokeDasharray="2 2" />}
+        {has(cracked, c, r) && !has(broken, c, r) && <path d={`M ${x + 5} ${y + 5} l 6 5 -3 4 9 6`} fill="none" stroke="var(--fx-warn)" strokeWidth={1.5} />}
+        <rect x={x} y={y} width={25} height={25} fill="none" stroke="var(--arena-rim)" strokeWidth={0.65} />
+      </g>;
+    })}
+    {params.clawOrder === true && step === 0 && <g fill="var(--fx-warn)" textAnchor="middle" fontSize={5} fontWeight="bold">
+      <circle cx={13} cy={0} r={3.5} fill="var(--fx-warn)" /><text x={13} y={1.8} fill="var(--bg)">1</text>
+      <circle cx={-13} cy={0} r={3.5} fill="var(--fx-warn)" /><text x={-13} y={1.8} fill="var(--bg)">2</text>
+    </g>}
+  </g>;
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
+  'm1-tiles': LightHeavyTiles,
   'p1s-intemperance': IntemperanceCrystals,
   'ozma-arena': OzmaArena,
   'cloud-deck-platforms': CloudDeckArena,

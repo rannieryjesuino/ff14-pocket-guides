@@ -1,3 +1,4 @@
+import { aacLightHeavyweightM1Moveset } from './aac-light-heavyweight-m1';
 import { stormsCrownMoveset } from './storms-crown';
 import { mountOrdealsMoveset } from './mount-ordeals';
 import { voidcastDaisMoveset } from './the-voidcast-dais';
@@ -106,6 +107,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  aacLightHeavyweightM1Moveset,
   abyssos6Moveset,
   abyssos7Moveset,
   abyssos8Moveset,

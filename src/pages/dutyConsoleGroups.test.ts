@@ -31,4 +31,11 @@ describe('Duty Console expansion groups', () => {
     expect(series?.[2]?.rows.filter(({ variant }) => variant.difficulty === 'normal').map(({ duty }) => duty.id))
       .toEqual([9, 10, 11, 12].map((turn) => `anabaseios-${turn}`));
   });
+  it('groups the available Light-heavyweight duty under Dawntrail', () => {
+    const dt = dutyConsoleGroups('normal-raid').find(({ expansion }) => expansion.id === 'dt');
+    const tier = dt?.series.find(({ name }) => name === 'Arcadion · Light-heavyweight');
+    expect(tier?.rows.map(({ duty }) => duty.id)).toContain('aac-light-heavyweight-m1');
+    expect(dt?.standalone.some(({ duty }) => duty.id === 'aac-light-heavyweight-m1')).toBe(false);
+  });
+
 });
