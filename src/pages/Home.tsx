@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { duties, expansions, getDuty, getGuideMeta, getVariant, guideCoverage, hasGuide, roulettes, variantKey } from '../content';
+import { getDuty, getGuideMeta, getVariant, guideCoverage, hasGuide, roulettes, variantKey } from '../content';
+import type { CatalogRow } from '../content/filter';
+import type { ReactNode } from 'react';
 import type { DutyType } from '../content/types';
 import { t } from '../i18n';
 import { href } from '../router';
@@ -9,7 +11,8 @@ import { CoverageBadge, coverageText, typeIcon } from '../ui/bits';
 import { DutyRow } from '../ui/DutyRow';
 import { Icon } from '../ui/Icon';
 import { SearchBox } from '../ui/Search';
-import { normalRaidSeries, normalRaidSeriesFor, normalRaidTurn } from './normalRaidSeries';
+import { countConsoleDuties, dutyConsoleGroups } from './dutyConsoleGroups';
+import './dutyConsoleGroups.css';
 
 type Category = DutyType | 'roulette';
 const categories: { id: Category; label: string }[] = [
@@ -18,32 +21,52 @@ const categories: { id: Category; label: string }[] = [
   { id: 'dungeon', label: 'Dungeons' }, { id: 'ultimate', label: 'Ultimate' },
 ];
 
+const defaultDuty = 'deltascape-v1:normal';
+const groupsByCategory = new Map(categories.flatMap(({ id }) =>
+  id === 'roulette' ? [] : [[id, dutyConsoleGroups(id)] as const],
+));
+
+function ConsoleGroup({ label, count, open, onToggle, kind, children }: {
+  label: string; count: number; open: boolean; onToggle: () => void;
+  kind: 'expansion' | 'series'; children: ReactNode;
+}) {
+  return <section className={`console-group console-${kind}`}>
+    <button className="console-series-toggle console-group-toggle" aria-expanded={open} onClick={onToggle}>
+      <span><span aria-hidden="true">{open ? '▾' : '▸'}</span> {label}</span>
+      <small>{count} {count === 1 ? 'duty' : 'duties'}</small>
+    </button>
+    {open && children}
+  </section>;
+}
+
 export function Home() {
   const [category, setCategory] = useState<Category>('normal-raid');
-  const [selected, setSelected] = useState('deltascape-v1:normal');
-  const [openSeries, setOpenSeries] = useState<string[]>(['Omega · Deltascape']);
+  const [selected, setSelected] = useState<Partial<Record<DutyType, string>>>({ 'normal-raid': defaultDuty });
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const favorites = useStore((s) => s.favorites);
   const recent = useStore((s) => s.recent);
-  const rows = duties.flatMap((duty) => duty.variants.map((variant) => ({ duty, variant, key: variantKey(duty.id, variant.difficulty) })))
-    .filter(({ duty }) => duty.type === category);
-  const seriesRank = new Map<string, number>(normalRaidSeries.map(([, name], index) => [name, index]));
-  const groups = rows.reduce<{ name?: string; rows: typeof rows }[]>((all, item) => {
-    const name = category === 'normal-raid' ? normalRaidSeriesFor(item.duty.id) : undefined;
-    const existing = name && all.find((group) => group.name === name);
-    if (existing) existing.rows.push(item);
-    else all.push({ name, rows: [item] });
-    return all;
-  }, []);
-  const rank = (name?: string) => (name ? seriesRank.get(name) : undefined) ?? normalRaidSeries.length;
-  groups.sort((a, b) => rank(a.name) - rank(b.name));
-  for (const group of groups) {
-    if (!group.name) continue;
-    group.rows.sort((a, b) =>
-      normalRaidTurn(a.variant.shortName) - normalRaidTurn(b.variant.shortName)
-      || Number(b.variant.difficulty === 'normal') - Number(a.variant.difficulty === 'normal'),
-    );
+  const groups = category === 'roulette' ? [] : groupsByCategory.get(category) ?? [];
+  const rows = groups.flatMap((group) => group.rows);
+  const row = category === 'roulette' ? undefined
+    : rows.find((r) => r.key === selected[category]) ?? rows[0];
+  function toggleGroup(key: string, defaultOpen: boolean) {
+    setOpenGroups((current) => ({ ...current, [key]: !(current[key] ?? defaultOpen) }));
   }
-  const row = rows.find((r) => r.key === selected) ?? rows[0];
+  function renderRow(r: CatalogRow) {
+    const active = r.key === row?.key;
+    const hasContent = hasGuide(r.duty.id, r.variant.difficulty);
+    return <div key={r.key}>
+      <button className={`console-row${active ? ' selected' : ''}`} aria-pressed={active}
+        onClick={() => setSelected((current) => ({ ...current, [r.duty.type]: r.key }))}>
+        <span aria-hidden="true">◇</span>
+        <span><strong>{r.variant.name}</strong><small>{t(`difficulty.${r.variant.difficulty}`)}</small></span>
+        <span aria-hidden="true">{hasContent ? '›' : '—'}</span>
+      </button>
+      {active && <a className="console-row-open" href={href.duty(r.duty.id, r.variant.difficulty)}>
+        {hasContent ? 'Open guide' : 'View duty'} →
+      </a>}
+    </div>;
+  }
   const meta = row && getGuideMeta(row.duty.id, row.variant.difficulty);
   const coverage = guideCoverage(meta);
   const cover = row && dutyCoverFor(row.duty.id, row.variant.difficulty);
@@ -52,14 +75,25 @@ export function Home() {
     <div className="console-frame">
       <aside className="console-rail"><h2>Duty finder</h2><p>Browse by category</p><nav aria-label="Duty categories">{categories.map((c) => <button key={c.id} className={category === c.id ? 'selected' : ''} aria-pressed={category === c.id} onClick={() => setCategory(c.id)}><Icon name={c.id === 'roulette' ? 'roulette' : typeIcon(c.id)} size={17} />{c.label}</button>)}</nav><a href={href.catalog()}>View all duties →</a></aside>
       <section className="console-list"><div className="console-section-head"><span>SELECT A DUTY</span><h2>{categories.find((c) => c.id === category)?.label}</h2></div>
-        {category === 'roulette' ? <div className="console-rows">{roulettes.map((r) => <a className="console-row" key={r.id} href={href.roulette(r.id)}><span>◇</span><strong>{r.name}</strong><span>→</span></a>)}</div> : <div className="console-rows">{groups.map((group) => {
-          const entries = group.rows.map((r) => <div key={r.key}><button className={`console-row${r.key === row?.key ? ' selected' : ''}`} aria-pressed={r.key === row?.key} onClick={() => setSelected(r.key)}><span>◇</span><span><strong>{r.variant.name}</strong><small>{expansions.find((e) => e.id === r.duty.expansion)?.name} · {t(`difficulty.${r.variant.difficulty}`)}</small></span><span>{hasGuide(r.duty.id, r.variant.difficulty) ? '›' : '—'}</span></button>{r.key === row?.key && <a className="console-row-open" href={href.duty(r.duty.id, r.variant.difficulty)}>{hasGuide(r.duty.id, r.variant.difficulty) ? 'Open guide' : 'View duty'} →</a>}</div>);
-          if (!group.name) return entries;
-          const name = group.name;
-          const open = openSeries.includes(name);
-          const dutyCount = new Set(group.rows.map((entry) => entry.duty.id)).size;
-          return <section className="console-series" key={name}><button className="console-series-toggle" aria-expanded={open} onClick={() => setOpenSeries((current) => open ? current.filter((item) => item !== name) : [...current, name])}><span>{open ? '▾' : '▸'} {name}</span><small>{dutyCount} {dutyCount === 1 ? 'duty' : 'duties'}</small></button>{open && entries}</section>;
-        })}</div>}
+        {category === 'roulette' ? <div className="console-rows">{roulettes.map((r) => <a className="console-row" key={r.id} href={href.roulette(r.id)}><span>◇</span><strong>{r.name}</strong><span>→</span></a>)}</div>
+          : <div className="console-rows">{groups.map(({ expansion, rows, series, standalone }) => {
+            const key = `${category}:${expansion.id}`;
+            const defaultOpen = expansion.id === row?.duty.expansion;
+            return <ConsoleGroup kind="expansion" key={key} label={expansion.name} count={countConsoleDuties(rows)}
+              open={openGroups[key] ?? defaultOpen} onToggle={() => toggleGroup(key, defaultOpen)}>
+              <div className="console-expansion-contents">
+                {series.map(({ name, rows }) => {
+                  const seriesKey = `${key}:${name}`;
+                  const defaultSeriesOpen = rows.some((entry) => entry.key === row?.key);
+                  return <ConsoleGroup kind="series" key={seriesKey} label={name} count={countConsoleDuties(rows)}
+                    open={openGroups[seriesKey] ?? defaultSeriesOpen} onToggle={() => toggleGroup(seriesKey, defaultSeriesOpen)}>
+                    {rows.map(renderRow)}
+                  </ConsoleGroup>;
+                })}
+                {standalone.map(renderRow)}
+              </div>
+            </ConsoleGroup>;
+          })}{!groups.length && <p className="muted">No duties in this category yet.</p>}</div>}
       </section>
       <section className={`console-dossier${category === 'roulette' ? ' console-roulette-dossier' : ''}`} aria-label="Selected duty">{category === 'roulette' ? <div className="console-dossier-body"><span className="console-kicker">DUTY ROULETTE</span><h2>Choose a roulette</h2><p>Select a roulette to browse its eligible duties.</p></div> : row && <><div className="console-art">{cover ? <img className="console-dossier-cover" src={cover} alt="" width={1200} height={800} /> : <><DutyArt theme={artFor(row.duty.id, row.duty.type)} /><span className="console-art-mark" aria-hidden="true">✧</span></>}</div><div className="console-dossier-body"><span className="console-kicker">DUTY DOSSIER · {t(`type.${row.duty.type}`)}</span><h2>{row.variant.name}</h2><p>{meta?.encounters.map((e) => e.name).join(' · ') || 'Duty information'}</p><div className="console-facts"><div><small>DIFFICULTY</small><strong>{t(`difficulty.${row.variant.difficulty}`)}</strong></div><div><small>PARTY</small><strong>{t('duty.players', { n: row.variant.partySize })}</strong></div><div><small>LEVEL</small><strong>{row.variant.level}</strong></div></div><p><CoverageBadge level={coverage.level} /> {meta && <small>{coverageText(coverage)}</small>}</p><a className="console-open" href={href.duty(row.duty.id, row.variant.difficulty)}>{meta ? 'Open guide' : 'View duty'} <span>→</span></a></div></>}</section>
     </div>
