@@ -608,6 +608,33 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'jeuno-the-first-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: [
+      'Despot',
+      'Prishe of the Distant Chains',
+      'Fafnir the Forgotten',
+      'Ark Angel MR',
+      'Ark Angel EV',
+      'Ark Angel HM',
+      'Ark Angel GK',
+      'Ark Angel TT',
+      'Shadow Lord',
+    ],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Jeuno: The First Walk',
+        level: 100,
+        itemLevel: 695,
+        partySize: 24,
+        patch: '7.1',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Alexander: Gordias) ──
   {
