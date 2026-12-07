@@ -81,6 +81,7 @@ import { theTowerAtParadigmsBreachMoveset } from './the-tower-at-paradigms-breac
 import { aglaiaMoveset } from './aglaia';
 import { euphrosyneMoveset } from './euphrosyne';
 import { thaleiaMoveset } from './thaleia';
+import { windurstTheThirdWalkMoveset } from './windurst-the-third-walk';
 import { ridoranaLighthouseMoveset } from './ridorana-lighthouse';
 import { royalCityOfRabanastreMoveset } from './royal-city-of-rabanastre';
 import { syrcusTowerMoveset } from './syrcus-tower';
@@ -174,6 +175,7 @@ export const movesets: Moveset[] = [
   aglaiaMoveset,
   euphrosyneMoveset,
   thaleiaMoveset,
+  windurstTheThirdWalkMoveset,
   bowlOfEmbersMoveset,
   howlingEyeMoveset,
   navelMoveset,

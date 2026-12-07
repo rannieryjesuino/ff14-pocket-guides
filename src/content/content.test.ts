@@ -120,6 +120,7 @@ describe('content validation', () => {
         'uwu:ultimate',
         'void-ark:normal',
         'weeping-city:normal',
+        'windurst-the-third-walk:normal',
         'world-of-darkness:normal',
         'hydra:normal',
         'whorleater:hard',

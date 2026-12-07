@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
-| **Total** | **107** | **0** | **23** | **130** |
+| [Dawntrail](#dawntrail) | 0 | 1 | 22 | 23 |
+| **Total** | **107** | **1** | **22** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -251,7 +251,7 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 | ---: | --- | --- | --- |
 | 100 | Echoes of Vana'diel | Jeuno: The First Walk | Not implemented |
 | 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Not implemented |
-| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Not implemented |
+| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Pending review |
 
 ### Normal Raids
 

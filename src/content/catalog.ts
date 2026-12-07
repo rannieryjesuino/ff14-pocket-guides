@@ -608,6 +608,31 @@ export const duties: Duty[] = [
       },
     ],
   },
+  {
+    id: 'windurst-the-third-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: [
+      'Shantotto the Demon',
+      'Medusa Swarmsinger',
+      'Alexander Resurrected',
+      "Aw'aern",
+      'Promathia',
+      'Shinryu Paradox',
+      'Hollow King',
+    ],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: 'Windurst: The Third Walk',
+        level: 100,
+        itemLevel: 755,
+        partySize: 24,
+        patch: '7.5',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
 
   // ── Normal raids (Alexander: Gordias) ──
   {

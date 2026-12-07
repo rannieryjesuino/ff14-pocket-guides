@@ -134,6 +134,11 @@ export const guideLoaders: readonly GuideLoader[] = [
     difficulty: 'normal',
     load: () => import('./guides/thaleia').then((m) => m.thaleia),
   },
+  {
+    dutyId: 'windurst-the-third-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/windurst-the-third-walk').then((m) => m.windurstTheThirdWalk),
+  },
   { dutyId: 'alexander-1', difficulty: 'normal', load: () => import('./guides/alexander-1').then((m) => m.alexander1) },
   { dutyId: 'alexander-2', difficulty: 'normal', load: () => import('./guides/alexander-2').then((m) => m.alexander2) },
   { dutyId: 'alexander-3', difficulty: 'normal', load: () => import('./guides/alexander-3').then((m) => m.alexander3) },
