@@ -609,6 +609,24 @@ export const duties: Duty[] = [
     ],
   },
 
+  {
+    id: 'san-doria-the-second-walk',
+    type: 'alliance-raid',
+    expansion: 'dt',
+    bosses: ['Faithbound Kirin', 'Ultima, the Feared', 'Omega, the One', "Kam'lanaut", "Legacy of the Zilart: Eald'narche"],
+    variants: [
+      {
+        difficulty: 'normal',
+        name: "San d'Oria: The Second Walk",
+        level: 100,
+        itemLevel: 725,
+        partySize: 24,
+        patch: '7.3',
+        roulettes: ['alliance-raids'],
+      },
+    ],
+  },
+
   // ── Normal raids (Alexander: Gordias) ──
   {
     id: 'alexander-1',

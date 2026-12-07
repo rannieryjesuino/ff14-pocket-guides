@@ -100,6 +100,7 @@ describe('content validation', () => {
         'aglaia:normal',
         'euphrosyne:normal',
         'thaleia:normal',
+        'san-doria-the-second-walk:normal',
         'the-mothercrystal:normal',
         'pool-of-tribute:normal',
         'royal-menagerie:normal',
