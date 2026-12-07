@@ -159,3 +159,9 @@ it.each(['the-dark-inside', 'the-mothercrystal', 'the-final-day', 'storms-crown'
   expect(dutyCoverFor(dutyId, 'extreme')).toBeUndefined();
   expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
 });
+
+it.each(['asphodelos-3', 'asphodelos-4', 'abyssos-5', 'abyssos-6', 'abyssos-7', 'abyssos-8', 'anabaseios-9', 'anabaseios-10', 'anabaseios-11', 'anabaseios-12'])('uses the approved Normal Pandæmonium cover for %s only', (dutyId) => {
+  expect(dutyCoverFor(dutyId, 'normal')).toMatch(new RegExp(dutyId + '-normal\\.webp'));
+  expect(dutyCoverFor(dutyId, 'extreme')).toBeUndefined();
+  expect(dutyCoverFor(dutyId, 'savage')).toBeUndefined();
+});

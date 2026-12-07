@@ -18,7 +18,7 @@ const guide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'approved', reviewedBy: 'Astri',
+    status: 'approved', reviewedBy: 'Ranniery',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: inventory.researchedOn,

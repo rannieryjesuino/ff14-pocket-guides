@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'circle', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial P7 Normal guide from documentary sources and independent pre-card audit. No direct footage or log. Bough, bird charges, towers, knockback and later overlaps remain gaps.' },
   encounters: [{ id: 'agdistis', name: 'Agdistis', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Avoid the open edge. Io fills its platform, so use the bridges; return to the center for Glare only after the platform is restored.',

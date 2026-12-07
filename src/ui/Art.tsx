@@ -41,6 +41,16 @@ import thaleiaEndwalkerCover from '../assets/thaleia-normal.webp';
 import theAbyssalFractureEndwalkerCover from '../assets/the-abyssal-fracture-normal.webp';
 import theGildedArayaEndwalkerCover from '../assets/the-gilded-araya-normal.webp';
 import asphodelos2EndwalkerCover from '../assets/asphodelos-2-normal.webp';
+import asphodelos3EwCover from '../assets/asphodelos-3-normal.webp';
+import asphodelos4EwCover from '../assets/asphodelos-4-normal.webp';
+import abyssos5EwCover from '../assets/abyssos-5-normal.webp';
+import abyssos6EwCover from '../assets/abyssos-6-normal.webp';
+import abyssos7EwCover from '../assets/abyssos-7-normal.webp';
+import abyssos8EwCover from '../assets/abyssos-8-normal.webp';
+import anabaseios9EwCover from '../assets/anabaseios-9-normal.webp';
+import anabaseios10EwCover from '../assets/anabaseios-10-normal.webp';
+import anabaseios11EwCover from '../assets/anabaseios-11-normal.webp';
+import anabaseios12EwCover from '../assets/anabaseios-12-normal.webp';
 import dunScaithCover from '../assets/dun-scaith-normal.webp';
 import susanoCover from '../assets/pool-of-tribute-normal.webp';
 import rabanastreCover from '../assets/royal-city-of-rabanastre-normal.webp';
@@ -190,6 +200,16 @@ const dutyCovers = new Map<string, string>([
   ['the-abyssal-fracture:normal', theAbyssalFractureEndwalkerCover],
   ['the-gilded-araya:normal', theGildedArayaEndwalkerCover],
   ['asphodelos-2:normal', asphodelos2EndwalkerCover],
+  ['asphodelos-3:normal', asphodelos3EwCover],
+  ['asphodelos-4:normal', asphodelos4EwCover],
+  ['abyssos-5:normal', abyssos5EwCover],
+  ['abyssos-6:normal', abyssos6EwCover],
+  ['abyssos-7:normal', abyssos7EwCover],
+  ['abyssos-8:normal', abyssos8EwCover],
+  ['anabaseios-9:normal', anabaseios9EwCover],
+  ['anabaseios-10:normal', anabaseios10EwCover],
+  ['anabaseios-11:normal', anabaseios11EwCover],
+  ['anabaseios-12:normal', anabaseios12EwCover],
   ['dun-scaith:normal', dunScaithCover],
   ['pool-of-tribute:normal', susanoCover],
   ['royal-city-of-rabanastre:normal', rabanastreCover],

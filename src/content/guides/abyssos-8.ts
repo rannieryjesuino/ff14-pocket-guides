@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square', edge: 'wall' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'approved', reviewedBy: 'Astri', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Partial P8 Normal guide, using two written Normal guides and the independent pre-card inventory audit. No direct combat footage, log, or in-game verification. Footfalls and several late overlaps remain gaps; see the inventory.' },
   encounters: [{ id: 'hephaistos', name: 'Hephaistos', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read Sunforge’s familiar: serpent means sides, phoenix means center. Look away from both Gorgon gazes and defeat the adds. Follow Cthonic Vent jumps, then find an untraced region for Torches and spread.',
