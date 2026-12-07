@@ -3,18 +3,24 @@ import type { Moveset } from '../moveset';
 const researchedOn = '2026-12-07';
 const wiki = 'https://ffxiv.consolegameswiki.com/wiki/The_Interphos';
 const icy = 'https://www.icy-veins.com/ffxiv/the-interphos-trial-guide';
+const thonky = 'https://www.thonky.com/final-fantasy-xiv/duties/the-interphos';
+const actionList = 'https://ffxivguide.akurosia.org/dt/the-interphos.html';
 
-// Research checkpoint; independent audit and cards are outstanding.
+// Research checkpoint; no cards have been authored yet.
 export const theInterphosMoveset: Moveset = {
   dutyId: 'the-interphos', difficulty: 'normal', researchedOn,
   sources: [
     { title: 'Lodestone — The Interphos', url: 'https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/ba0e236d90e/', supports: 'Official Normal duty name, level, item level and party requirements.', accessed: researchedOn },
     { title: 'FFXIV Online Wiki — The Interphos', url: wiki, supports: 'Normal encounter phases and late mechanics.', accessed: researchedOn },
     { title: 'Icy Veins — The Interphos', url: icy, supports: 'Normal mechanics, player tells and role-specific responses.', accessed: researchedOn },
+    { title: 'Thonky — The Interphos', url: thonky, supports: 'Normal mechanics and late transition.', accessed: researchedOn },
+    { title: 'Akurosia — The Interphos', url: actionList, supports: 'Normal action and status listing; some listed actions need effect verification.', accessed: researchedOn },
   ],
-  sourceGap: 'Authority’s Hold role distribution differs between sources; verify Normal footage. Exact thresholds and any independent enrage remain unverified.',
+  sourceGap: 'Authority’s Hold role distribution differs between sources; verify Normal footage. Exact thresholds, enrage, and effects of Waltz of the Regalia, Lock and Key, Ruthless Regalia and Morning Stars remain unverified.',
+  audit: { on: '2026-12-07', by: 'Codex subagent /root/interphos_audit (runtime model not independently verified)', method: 'subagent', encounters: ['queen-eternal'], added: 3, notes: 'Authority’s Hold role distribution conflicts between sources; Waltz of the Regalia, Lock and Key, Ruthless Regalia and Morning Stars need effect verification; enrage not confirmed. No omissions assessed.' },
   encounters: [{ encounterId: 'queen-eternal', entries: [
     { name: 'Arena edge', kind: 'arena', effect: 'Players can fall from the platform.', sources: [wiki, icy], lethal: true },
+    { name: 'Vulnerability Up', kind: 'debuff', effect: 'Various attacks increase damage taken by affected players.', sources: [actionList] },
     { name: 'Legitimate Force', kind: 'cast', effect: 'Glowing hands indicate two sequential half-arena strikes, which may hit the same side twice.', sources: [wiki, icy] },
     { name: 'Aethertithe', kind: 'cast', effect: 'The party takes repeated damage while distorted grid sections signal three lethal suction cones.', sources: [wiki, icy], lethal: true },
     { name: 'Coronation — converging lines', kind: 'cast', effect: 'Moving target rings lock and draw short line attacks toward their centres.', sources: [wiki, icy] },
@@ -34,9 +40,11 @@ export const theInterphosMoveset: Moveset = {
     { name: 'Abandonment stack markers', kind: 'debuff', effect: 'Every player must share a stack marker with at least one other player.', sources: [wiki, icy] },
     { name: 'Absolute Authority ground circles', kind: 'arena', effect: 'Consecutive circle patterns leave changing safe areas for the stack and movement-stop.', sources: [wiki, icy] },
     { name: 'Authority’s Hold', kind: 'debuff', effect: 'Stop moving when the acceleration bomb expires; sources differ on role distribution.', sources: [wiki, icy] },
-    { name: 'Healer gaze markers', kind: 'debuff', effect: 'Look away from marked healers to avoid petrification.', sources: [wiki, icy] },
+    { name: 'Authority’s Gaze', kind: 'debuff', effect: 'Look away from marked healers to avoid petrification.', sources: [wiki, icy, actionList] },
+    { name: 'Petrification', kind: 'debuff', effect: 'Facing a healer gaze prevents actions.', sources: [wiki, actionList] },
     { name: 'Divide and Conquer', kind: 'cast', effect: 'Sequential targeted line attacks are followed by simultaneous lines on all players.', sources: [wiki, icy] },
     { name: 'Late Aethertithe overlap', kind: 'cast', effect: 'A donut overlaps a later suction-cone sequence.', sources: [wiki, icy], lethal: true },
+    { name: 'Interrupted Absolute Authority', kind: 'transition', effect: 'A later Absolute Authority starts and resolves flares before a cutscene interrupts it.', sources: [icy, thonky] },
     { name: 'Final phase transition', kind: 'transition', effect: 'A cutscene leads to the final phase with Wuk Lamat helping the party.', sources: [wiki, icy] },
     { name: 'Dynastic Diadem', kind: 'cast', effect: 'A donut attack appears at the front of the arena.', sources: [wiki, icy] },
     { name: 'Royal Banishment', kind: 'cast', effect: 'Repeated party-wide damage occurs alongside conal attacks.', sources: [wiki, icy] },
