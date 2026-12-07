@@ -12,6 +12,8 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'worqor-lar-dor', difficulty: 'normal', load: () => import('./guides/worqor-lar-dor').then((m) => m.worqorLarDor) },
+  { dutyId: 'everkeep', difficulty: 'normal', load: () => import('./guides/everkeep').then((m) => m.everkeep) },
   {
     dutyId: 'jeuno-the-first-walk',
     difficulty: 'normal',

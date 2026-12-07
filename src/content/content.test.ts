@@ -86,6 +86,8 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'worqor-lar-dor:normal',
+        'everkeep:normal',
         'jeuno-the-first-walk:normal',
         'san-doria-the-second-walk:normal',
         'windurst-the-third-walk:normal',

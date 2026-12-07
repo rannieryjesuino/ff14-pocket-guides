@@ -168,8 +168,30 @@ function CloudDeckArena({ step, params }: OverlayProps) {
   );
 }
 
+/** Everkeep Normal: one schematic source-to-center match across two 4×4 grids. */
+function EverkeepSync({ step }: OverlayProps) {
+  const grid = (x: number, active: boolean, label: string) => (
+    <g>
+      <rect x={x} y={-18} width={44} height={44} fill="none" stroke="currentColor" strokeOpacity={0.5} />
+      {active && <rect x={x + 11} y={-7} width={11} height={11} fill="#fb923c" fillOpacity={step ? 0.8 : 0.55} />}
+      {[1, 2, 3].map((i) => (
+        <g key={i} stroke="currentColor" strokeOpacity={0.35} strokeWidth={0.45}>
+          <path d={`M${x + i * 11},-18v44`} />
+          <path d={`M${x},${-18 + i * 11}h44`} />
+        </g>
+      ))}
+      <text x={x + 22} y={-24} fill="currentColor" textAnchor="middle" fontSize={5}>{label}</text>
+    </g>
+  );
+  return <g aria-hidden="true">
+    {grid(-47, true, 'Outside')}
+    {grid(3, step === 1, 'Your platform')}
+  </g>;
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
   'p1s-intemperance': IntemperanceCrystals,
   'ozma-arena': OzmaArena,
   'cloud-deck-platforms': CloudDeckArena,
+  'everkeep-sync': EverkeepSync,
 };
