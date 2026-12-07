@@ -238,5 +238,6 @@ export const guideLoaders: readonly GuideLoader[] = [
     load: () => import('./guides/the-mothercrystal').then((m) => m.theMothercrystal),
   },
   { dutyId: 'the-final-day', difficulty: 'normal', load: () => import('./guides/the-final-day').then((m) => m.theFinalDay) },
+  { dutyId: 'the-ageless-necropolis', difficulty: 'normal', load: () => import('./guides/the-ageless-necropolis').then((m) => m.theAgelessNecropolis) },
   { dutyId: 'uwu', difficulty: 'ultimate', load: () => import('./guides/uwu').then((m) => m.uwu) },
 ];

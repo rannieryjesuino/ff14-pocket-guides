@@ -986,6 +986,8 @@ export const duties: Duty[] = [
 
   { id: 'the-gilded-araya', type: 'trial', expansion: 'ew', bosses: ['Asura'], variants: [{ difficulty: 'normal', name: 'The Gilded Araya', level: 90, partySize: 8, patch: '6.55', roulettes: ['trials'] }] },
 
+  { id: 'the-ageless-necropolis', type: 'trial', expansion: 'dt', bosses: ['Necron'], variants: [{ difficulty: 'normal', name: 'The Ageless Necropolis', level: 100, itemLevel: 725, partySize: 8, patch: '7.3', roulettes: ['trials'] }] },
+
   { id: 'abyssos-6', type: 'normal-raid', expansion: 'ew', bosses: ['Hegemone'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Sixth Circle', shortName: 'P6N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },
 
   { id: 'abyssos-7', type: 'normal-raid', expansion: 'ew', bosses: ['Agdistis'], variants: [{ difficulty: 'normal', name: 'Abyssos: The Seventh Circle', shortName: 'P7N', level: 90, partySize: 8, patch: '6.2', roulettes: ['normal-raids'] }] },

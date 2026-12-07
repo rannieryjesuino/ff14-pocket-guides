@@ -138,6 +138,7 @@ describe('content validation', () => {
         'containment-bay-p1t6:normal',
         'containment-bay-z1t9:normal',
         'the-final-day:normal',
+        'the-ageless-necropolis:normal',
       ].sort(),
     );
   });
