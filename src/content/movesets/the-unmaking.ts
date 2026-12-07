@@ -2,6 +2,8 @@ import type { Moveset } from '../moveset';
 
 const wiki = "https://ffxiv.consolegameswiki.com/wiki/The_Unmaking";
 const icy = "https://www.icy-veins.com/ffxiv/the-unmaking-trial-guide";
+const tavern = 'https://eorzeantavern.com/the-unmaking/';
+const thonky = 'https://www.thonky.com/final-fantasy-xiv/duties/the-unmaking';
 const researchedOn = '2026-12-07';
 
 export const theUnmakingMoveset: Moveset = {
@@ -12,16 +14,19 @@ export const theUnmakingMoveset: Moveset = {
     { title: "Square Enix — The Unmaking", url: "https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/34eee313091/", supports: "Official duty metadata.", accessed: researchedOn },
     { title: "FFXIV Online Wiki — The Unmaking", url: wiki, supports: "Normal encounter walkthrough and phases.", accessed: researchedOn },
     { title: "Icy Veins — The Unmaking", url: icy, supports: "Independent Normal trial guide and mechanics.", accessed: researchedOn },
+    { title: "Eorzean Tavern — The Unmaking", url: tavern, supports: "Independent account of the add phase and Lightless World.", accessed: researchedOn },
+    { title: "Thonky — The Unmaking", url: thonky, supports: "Independent Normal phase guide, including orb direction.", accessed: researchedOn },
   ],
+  audit: { on: researchedOn, by: "Codex GPT-6.1 Terra blind_audit subagent", method: "subagent", encounters: ["enuo"], added: 0, notes: "Independent blind research before comparison; corrected Vulnerability Up and Lightless World source; sources differ on orb rotation and tank marker wording." },
   sourceGap: "No live or raw combat-log verification. The precise names of add-phase objects and several sequence details rely on the wiki; exact target markers for Deep Freeze vary in wording between sources.",
   encounters: [{ encounterId: 'enuo', entries: [
     { kind: "arena", name: "Open arena edge", effect: "Players can fall from the main arena; the add-phase arena has no fall edge.", sources: [wiki, icy], lethal: true },
-    { kind: "debuff", name: "Vulnerability Up", effect: "Avoidable attacks apply a stacking vulnerability debuff.", sources: [wiki] },
+    { kind: "debuff", name: "Vulnerability Up", effect: "Many avoidable attacks apply a stacking vulnerability debuff; Endless Chase is an exception.", sources: [wiki] },
     { kind: "cast", name: "Meteorain", effect: "Party-wide magical damage.", sources: [wiki, icy] },
     { kind: "cast", name: "Naught Grows", effect: "Arrow tethers indicate where large circle attacks resolve: portal, boss, or multiple destinations in later combinations.", sources: [wiki, icy] },
     { kind: "cast", name: "Naught Wakes", effect: "Repositions the voidgates for later attacks.", sources: [wiki, icy] },
     { kind: "arena", name: "Voidgates", effect: "Portals move around the outside and provide origins or destinations for Naught Grows.", sources: [wiki, icy] },
-    { kind: "cast", name: "Gaze of the Void", effect: "Ten orbs fire sequential cones in spawn order; the first two sectors are struck again.", sources: [wiki, icy] },
+    { kind: "cast", name: "Gaze of the Void", effect: "Orbs fire sequential cones in spawn order; the first two sectors are struck again. Sources differ on whether rotation can reverse.", sources: [wiki, icy] },
     { kind: "cast", name: "Deep Freeze", effect: "Both tanks receive proximity or flare markers.", sources: [wiki, icy] },
     { kind: "cast", name: "Naught Hunts", effect: "Two tethered players are chased by circles from small portals.", sources: [wiki, icy] },
     { kind: "cast", name: "Naught Hunts Another", effect: "The chase transfers to two new tethered players.", sources: [wiki, icy] },
