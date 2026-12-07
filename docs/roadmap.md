@@ -223,6 +223,28 @@ All eight Endwalker Normal Trials were reviewed by Astri and approved by Rannier
 
 Scope verified through [patch 7.58](https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081): 3 Alliance Raids, 12 Normal Raids and 8 Trials. Windurst was released in 7.5 and [entered the Alliance Raids roulette in 7.56](https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/). The regular version of [The Windward Wilds](https://na.finalfantasyxiv.com/lodestone/topics/detail/9d2cad7a1028016719060b5ae3caeb5e369c89e9/) is included.
 
+### Production plan
+
+Proposed implementation order for the **23 regular-difficulty roulette duties** below. The tables remain the coverage tracker; the batches here only assign work order. This plan does not start production or approve any guides. Dungeons, Extreme, Unreal, Savage, Ultimate and other content outside the three tracked roulettes remain out of scope.
+
+| Batch | Category | Duties | Guides |
+| --- | --- | --- | ---: |
+| DT-01 | Trials | Worqor Lar Dor; Everkeep; The Interphos; Recollection; The Ageless Necropolis; The Windward Wilds | 6 |
+| DT-02 | Trials + Alliance Raids | Hell on Rails; The Unmaking; Jeuno: The First Walk; San d'Oria: The Second Walk; Windurst: The Third Walk | 5 |
+| DT-03 | Normal Raids | AAC Light-heavyweight M1–M4 | 4 |
+| DT-04 | Normal Raids | AAC Cruiserweight M1–M4 | 4 |
+| DT-05 | Normal Raids | AAC Heavyweight M1–M4 | 4 |
+| **Total** | | | **23** |
+
+Start with Trials to get the base MSQ encounters covered first; then close the remaining Trials and Echoes of Vana'diel. Keep each Arcadion tier in a single batch for consistent labels, diagrams and navigation. Once production is authorized, give each duty its own branch and an exclusive assignment. With two active implementers, split six as 3+3, five as 3+2 and four as 2+2 where practical; calendar, quota and workload decisions are separate from this tracker.
+
+**Batch gates**
+
+1. Verify each regular variant and roulette membership; add the catalog entry, guide registration and correct Dawntrail/Arcadion grouping as needed. Cite official patch notes for duty metadata and traceable encounter sources for mechanics.
+2. Inventory and independently audit the moveset before authoring. Prioritize lethal, non-obvious and role-specific mechanics in Summary. Record intentional omissions (including self-explanatory ground AoEs), and do not call selective coverage complete. Verify rendered diagram geometry, object counts and token readability where relevant.
+3. Run `npm run check` and smoke-test the selected duties on desktop and narrow/mobile layouts. Update matching rows as **Pending review** when guides are registered; use **Done** only after approval under the [guide approval workflow](../.agents/skills/guide-approval/SKILL.md).
+4. Integrate reviewed work on a dedicated Dawntrail staging branch. After guide review, prepare one cover per duty under the [art direction](art-direction.md) and present covers with short mechanic captions for approval, using spoiler-safe handoff. Merge to `main` only with separate permission and passing checks.
+
 ### Alliance Raids
 
 | Level | Series | Duty | Status |
