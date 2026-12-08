@@ -6,7 +6,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selected Normal mechanics after independent inventory audit; no live verification. Many mechanics remain uncovered.' },
   encounters: [{ id: 'the-xtremes', name: 'The Xtremes', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Fire persists until Divers’ Dare. Water can turn it into larger explosions; both bosses remain active later.',

@@ -1,6 +1,6 @@
 # Roulette guide coverage
 
-**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 23/23 approved. Dawntrail (7.0–7.58): 18/23 approved.**
+**Through Shadowbringers: 84/84 approved. Endwalker (6.0–6.55): 23/23 approved. Dawntrail (7.0–7.58): 23/23 approved.**
 
 | Expansion | Done | Pending review | Not implemented | Total |
 | --- | ---: | ---: | ---: | ---: |
@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 18 | 5 | 0 | 23 |
-| **Total** | **125** | **5** | **0** | **130** |
+| [Dawntrail](#dawntrail) | 23 | 0 | 0 | 23 |
+| **Total** | **130** | **0** | **0** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -266,11 +266,11 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 | 100 | AAC Cruiserweight M1 | Done |
 | 100 | AAC Cruiserweight M2 | Done |
 | 100 | AAC Cruiserweight M3 | Done |
-| 100 | AAC Cruiserweight M4 | Pending review |
-| 100 | AAC Heavyweight M1 | Pending review |
-| 100 | AAC Heavyweight M2 | Pending review |
-| 100 | AAC Heavyweight M3 | Pending review |
-| 100 | AAC Heavyweight M4 | Pending review |
+| 100 | AAC Cruiserweight M4 | Done |
+| 100 | AAC Heavyweight M1 | Done |
+| 100 | AAC Heavyweight M2 | Done |
+| 100 | AAC Heavyweight M3 | Done |
+| 100 | AAC Heavyweight M4 | Done |
 
 ### Trials
 

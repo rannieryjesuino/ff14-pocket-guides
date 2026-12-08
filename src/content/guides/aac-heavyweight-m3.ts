@@ -6,7 +6,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selected Normal mechanics after independent inventory audit; no live verification. Other mechanics remain uncovered.' },
   encounters: [{ id: 'the-tyrant', name: 'The Tyrant', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read the weapon before Smashdown. Later, preserve the rocks and use them as cover.',
