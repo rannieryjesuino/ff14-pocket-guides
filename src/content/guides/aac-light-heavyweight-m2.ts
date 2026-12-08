@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal coverage after independent inventory audit. No in-game or combat-log verification. Other inventory entries remain uncovered.' },
   encounters: [{ id: 'honey-b-lovely', name: 'Honey B. Lovely', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'During Honey B. Live, mechanics fill a heart gauge. Three hearts charm you and leave you vulnerable; avoid unnecessary hits.',

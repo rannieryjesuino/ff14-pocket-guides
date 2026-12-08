@@ -9,7 +9,7 @@ const arena = { shape: 'square', edge: 'deadly' } as const;
 const grid = (d: DiagramDef, broken: number[][][] = []): DiagramDef => ({ ...d, custom: { id: 'm1-tiles', params: { broken } } });
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal coverage after independent inventory audit. No in-game or combat-log verification; other mechanics remain uncovered.' },
   encounters: [{ id: 'wicked-thunder', name: 'Wicked Thunder', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'The 4×4 arena has an open edge. Watch for the cannon destroying three columns and for the boss and clones attacking in sequence.',

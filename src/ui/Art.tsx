@@ -1,3 +1,6 @@
+import aacLightHeavyweightM2Normal from '../assets/aac-light-heavyweight-m2-normal.webp';
+import aacLightHeavyweightM3Normal from '../assets/aac-light-heavyweight-m3-normal.webp';
+import aacLightHeavyweightM4Normal from '../assets/aac-light-heavyweight-m4-normal.webp';
 import hellOnRailsNormal from '../assets/hell-on-rails-normal.webp';
 import theUnmakingNormal from '../assets/the-unmaking-normal.webp';
 import aacLightHeavyweightM1Normal from '../assets/aac-light-heavyweight-m1-normal.webp';
@@ -173,6 +176,9 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
 }
 
 const dutyCovers = new Map<string, string>([
+  ['aac-light-heavyweight-m2:normal', aacLightHeavyweightM2Normal],
+  ['aac-light-heavyweight-m3:normal', aacLightHeavyweightM3Normal],
+  ['aac-light-heavyweight-m4:normal', aacLightHeavyweightM4Normal],
   ['hell-on-rails:normal', hellOnRailsNormal],
   ['the-unmaking:normal', theUnmakingNormal],
   ['aac-light-heavyweight-m1:normal', aacLightHeavyweightM1Normal],

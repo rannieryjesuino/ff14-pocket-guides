@@ -8,7 +8,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'square' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal coverage after an independent inventory audit. No in-game or combat-log verification; other mechanics remain uncovered.' },
   encounters: [{ id: 'brute-bomber', name: 'Brute Bomber', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Watch the raised arm, fuse lengths, and the fire at the edge. Later attacks combine mechanics and the boss gains damage.',
