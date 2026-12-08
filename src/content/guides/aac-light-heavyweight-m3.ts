@@ -33,7 +33,7 @@ const fireBorder: Effect[] = [
 const start = wholeParty(ring(8, 25, 22.5));
 const west = wholeParty([[-40,-32],[-28,-32],[-40,-18],[-28,-18],[-40,6],[-28,6],[-40,20],[-28,20]]);
 const rear = wholeParty([[-18,-38],[-6,-38],[6,-38],[18,-38],[-15,-25],[-5,-25],[5,-25],[15,-25]]);
-const towerStart = wholeParty([[-22,-22],[22,-22],[-22,22],[22,22],[-8,-8],[8,-8],[-8,8],[8,8]]);
+const towerStart = wholeParty([[-22,-22],[22,-22],[-22,22],[22,22],[-14,0],[14,0],[0,-14],[0,14]]);
 const towerEnd = wholeParty([[-12,-12],[12,-12],[-12,12],[12,12],[-30,-5],[30,-5],[-30,5],[30,5]]);
 const towers: Effect[] = [[-25,-25],[25,-25],[-25,25],[25,25]].map((at) => ({ kind: 'tower', at: at as [number,number], r: 7, resolve: 1 }));
 export const aacLightHeavyweightM3 = withVisuals(guide, {
