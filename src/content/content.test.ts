@@ -19,6 +19,76 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Cruiserweight M4 resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m4')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+
+  it('stacks only both tanks in the Great Divide line while non-tanks stay clear', () => {
+    const d = diagram('great-divide');
+    const tanks = d.entities.filter((e) => e.kind === 'player' && e.role === 'tank').map((e) => atStepVec(e.pos, 1));
+    const others = d.entities.filter((e) => e.kind === 'player' && e.role !== 'tank').map((e) => atStepVec(e.pos, 1));
+    expect(tanks).toHaveLength(2);
+    expect(others).toHaveLength(6);
+    for (const [x, y] of tanks) {
+      expect(Math.abs(x)).toBeLessThan(7);
+      expect(y).toBeLessThan(0);
+    }
+    expect(Math.hypot(tanks[0]![0] - tanks[1]![0], tanks[0]![1] - tanks[1]![1])).toBeGreaterThanOrEqual(12);
+    for (const [x, y] of others) expect(Math.abs(x) >= 7 || y >= 0).toBe(true);
+  });
+
+  it("places Wolves' Reign moved boss and cone at opposite end of dash with safe flanks", () => {
+    const d = diagram('wolves-reign');
+    expect(d.entities.filter((e) => e.kind === 'add')).toHaveLength(3);
+    const b = d.entities.find((e) => e.kind === 'boss')!;
+    expect(atStepVec(b.pos, 3)).toEqual([0, 40]);
+    const ps = d.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 3));
+    expect(ps).toHaveLength(8);
+    for (const [x, y] of ps) {
+      expect(Math.hypot(x, y)).toBeLessThan(50);
+      expect(Math.abs(x)).toBeGreaterThan(40 - y);
+    }
+  });
+
+  it('keeps Beckon Moonlight party in safe quarters and Shadowchase behind five clones', () => {
+    const moon = diagram('beckon-moonlight');
+    expect(moon.entities.filter((e) => e.kind === 'add')).toHaveLength(4);
+    for (const p of moon.entities.filter((e) => e.kind === 'player')) {
+      for (const s of [1, 2]) {
+        const [x, y] = atStepVec(p.pos, s);
+        expect(x).toBeLessThan(0);
+        expect(y).toBeLessThan(0);
+      }
+      for (const s of [3, 4]) {
+        const [x, y] = atStepVec(p.pos, s);
+        expect(x).toBeGreaterThan(0);
+        expect(y).toBeGreaterThan(0);
+      }
+    }
+    const chase = diagram('shadowchase');
+    expect(chase.entities.filter((e) => e.kind === 'add')).toHaveLength(5);
+    for (const p of chase.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(p.pos, 1);
+      expect(Math.hypot(x, y)).toBeLessThan(30);
+    }
+  });
+
+  it('shows three slashed pillars without early ground AoEs in Terrestrial Titans', () => {
+    const d = diagram('terrestrial-titans');
+    expect(d.entities.filter((e) => e.kind === 'add')).toHaveLength(3);
+    const lines = d.effects.filter((e) => e.kind === 'line');
+    expect(lines).toHaveLength(3);
+    expect(lines.every((l) => l.steps?.[0] === 1 && l.resolve === 1)).toBe(true);
+    for (const p of d.entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(p.pos, 1);
+      expect(Math.hypot(x, y)).toBeLessThan(50);
+      expect(x <= -19 && y >= -24 && y <= 28).toBe(false);
+      expect(y <= -17 && y >= -31 && x >= -26 && x <= 26).toBe(false);
+      expect(y >= 19 && y <= 33 && x >= 0 && x <= 42).toBe(false);
+    }
+  });
+});
+
 describe('Cruiserweight M3 illustrative resolve geometry', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
@@ -346,6 +416,7 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-cruiserweight-m4:normal',
         'aac-cruiserweight-m3:normal',
         'aac-cruiserweight-m2:normal',
         'aac-cruiserweight-m1:normal',

@@ -1,3 +1,4 @@
+import { aacCruiserweightM4Moveset } from './aac-cruiserweight-m4';
 import { aacCruiserweightM3Moveset } from './aac-cruiserweight-m3';
 import { aacCruiserweightM2Moveset } from './aac-cruiserweight-m2';
 import { aacCruiserweightM1Moveset } from './aac-cruiserweight-m1';
@@ -124,6 +125,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  aacCruiserweightM4Moveset,
   aacCruiserweightM3Moveset,
   aacCruiserweightM2Moveset,
   aacCruiserweightM1Moveset,
