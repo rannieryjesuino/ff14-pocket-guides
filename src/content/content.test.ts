@@ -20,6 +20,22 @@ import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
 
+describe('M4 Stampeding Thunder floor', () => {
+  it('keeps the full party on the one intact column after destruction', () => {
+    const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
+    const d = g.encounters[0]!.mechanics.find((m) => m.id === 'stampeding')!.diagram!;
+    const broken = d.custom?.params?.broken as number[][][];
+    expect(broken[2]).toHaveLength(12);
+    const ps = d.entities.filter((e) => e.kind === 'player');
+    expect(ps).toHaveLength(8);
+    for (const p of ps) {
+      const [x,y] = atStepVec(p.pos, 2);
+      expect(x).toBeGreaterThan(-50); expect(x).toBeLessThan(-25);
+      expect(Math.abs(y)).toBeLessThan(50);
+    }
+  });
+});
+
 describe('M1 floor and resolve positions', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-light-heavyweight-m1')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
@@ -200,6 +216,7 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-light-heavyweight-m4:normal',
         'aac-light-heavyweight-m1:normal',
         'the-unmaking:normal',
         'hell-on-rails:normal',

@@ -1,3 +1,4 @@
+import { aacLightHeavyweightM4Moveset } from './aac-light-heavyweight-m4';
 import { aacLightHeavyweightM1Moveset } from './aac-light-heavyweight-m1';
 import { theUnmakingMoveset } from './the-unmaking';
 import { hellOnRailsMoveset } from './hell-on-rails';
@@ -118,6 +119,7 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  aacLightHeavyweightM4Moveset,
   aacLightHeavyweightM1Moveset,
   theUnmakingMoveset,
   hellOnRailsMoveset,
