@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 18 | 0 | 5 | 23 |
-| **Total** | **125** | **0** | **5** | **130** |
+| [Dawntrail](#dawntrail) | 18 | 1 | 4 | 23 |
+| **Total** | **125** | **1** | **4** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -269,7 +269,7 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 | 100 | AAC Cruiserweight M4 | Not implemented |
 | 100 | AAC Heavyweight M1 | Not implemented |
 | 100 | AAC Heavyweight M2 | Not implemented |
-| 100 | AAC Heavyweight M3 | Not implemented |
+| 100 | AAC Heavyweight M3 | Pending review |
 | 100 | AAC Heavyweight M4 | Not implemented |
 
 ### Trials

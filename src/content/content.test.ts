@@ -19,6 +19,15 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Heavyweight M3 tether resolve', () => {
+  it('puts each tank between its portal and threatened rock', () => {
+    const guide = guides.find((g) => g.dutyId === 'aac-heavyweight-m3')!;
+    const diagram = guide.encounters[0]!.mechanics.find((m) => m.id === 'fatality')!.diagram!;
+    const tanks = diagram.entities.filter((e): e is PlayerEntity => e.kind === 'player' && e.role === 'tank');
+    expect(tanks.map((tank) => atStepVec(tank.pos, 1))).toEqual([[0, -35], [0, 35]]);
+  });
+});
+
 describe('Cruiserweight M3 illustrative resolve geometry', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
@@ -346,6 +355,7 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-heavyweight-m3:normal',
         'aac-cruiserweight-m3:normal',
         'aac-cruiserweight-m2:normal',
         'aac-cruiserweight-m1:normal',
