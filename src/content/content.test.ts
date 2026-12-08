@@ -19,6 +19,26 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Cruiserweight M1 selected resolve frames', () => {
+  const g = guides.find((x) => x.dutyId === 'aac-cruiserweight-m1')!;
+  const diagram = (id: string) => g.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps all players on the safe half for each illustrated Twist hit', () => {
+    const d = diagram('twist');
+    for (const p of d.entities.filter((e) => e.kind === 'player')) {
+      expect(atStepVec(p.pos, 1)[0]).toBeLessThan(0);
+      expect(atStepVec(p.pos, 2)[0]).toBeLessThan(0);
+      expect(atStepVec(p.pos, 3)[0]).toBeGreaterThan(0);
+    }
+  });
+  it('puts each player inside a spotlight at expiry without overlapping positions', () => {
+    const d = diagram('spotlight');
+    const lights = d.effects.filter((e) => e.kind === 'circle' && e.steps?.[0] === 1);
+    expect(lights).toHaveLength(4);
+    const positions = d.entities.filter((e) => e.kind === 'player').map((p) => atStepVec(p.pos, 1));
+    expect(new Set(positions.map(String)).size).toBe(8);
+    for (const [x, y] of positions) expect(lights.some((l) => l.kind === 'circle' && Array.isArray(l.at) && Math.hypot(x-l.at[0], y-l.at[1]) < l.r)).toBe(true);
+  });
+});
 describe('M4 Stampeding Thunder floor', () => {
   it('keeps the full party on the one intact column after destruction', () => {
     const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
@@ -280,6 +300,7 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-cruiserweight-m1:normal',
         'aac-light-heavyweight-m1:normal',
         'aac-light-heavyweight-m4:normal',
         'aac-light-heavyweight-m3:normal',

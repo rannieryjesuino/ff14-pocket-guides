@@ -1,3 +1,4 @@
+import { aacCruiserweightM1Moveset } from './aac-cruiserweight-m1';
 import { aacLightHeavyweightM4Moveset } from './aac-light-heavyweight-m4';
 import { aacLightHeavyweightM3Moveset } from './aac-light-heavyweight-m3';
 import { aacLightHeavyweightM2Moveset } from './aac-light-heavyweight-m2';
@@ -124,6 +125,7 @@ export const movesets: Moveset[] = [
   aacLightHeavyweightM4Moveset,
   aacLightHeavyweightM3Moveset,
   aacLightHeavyweightM2Moveset,
+  aacCruiserweightM1Moveset,
   aacLightHeavyweightM1Moveset,
   theUnmakingMoveset,
   hellOnRailsMoveset,
