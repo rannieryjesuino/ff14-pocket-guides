@@ -41,6 +41,11 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'aac-heavyweight-m4', type: 'normal-raid', expansion: 'dt', bosses: ['Lindwurm'], variants: [{ difficulty: 'normal', name: 'AAC Heavyweight M4', shortName: 'M12N', level: 100, itemLevel: 745, partySize: 8, patch: '7.4', roulettes: ['normal-raids'] }] },
+  { id: 'aac-heavyweight-m3', type: 'normal-raid', expansion: 'dt', bosses: ['The Tyrant'], variants: [{ difficulty: 'normal', name: 'AAC Heavyweight M3', shortName: 'M11N', level: 100, itemLevel: 745, partySize: 8, patch: '7.4', roulettes: ['normal-raids'] }] },
+  { id: 'aac-heavyweight-m2', type: 'normal-raid', expansion: 'dt', bosses: ['The Xtremes'], variants: [{ difficulty: 'normal', name: 'AAC Heavyweight M2', shortName: 'M10N', level: 100, itemLevel: 745, partySize: 8, patch: '7.4', roulettes: ['normal-raids'] }] },
+  { id: 'aac-cruiserweight-m4', type: 'normal-raid', expansion: 'dt', bosses: ['Howling Blade'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M4', shortName: 'M8N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
+  { id: 'aac-heavyweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Vamp Fatale'], variants: [{ difficulty: 'normal', name: 'AAC Heavyweight M1', shortName: 'M9N', level: 100, itemLevel: 745, partySize: 8, patch: '7.4', roulettes: ['normal-raids'] }] },
   { id: 'aac-cruiserweight-m3', type: 'normal-raid', expansion: 'dt', bosses: ['Brute Abombinator'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M3', shortName: 'M7N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
   { id: 'aac-cruiserweight-m2', type: 'normal-raid', expansion: 'dt', bosses: ['Sugar Riot'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M2', shortName: 'M6N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
   { id: 'aac-cruiserweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Dancing Green'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M1', shortName: 'M5N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },

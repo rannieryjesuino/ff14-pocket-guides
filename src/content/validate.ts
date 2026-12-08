@@ -119,6 +119,7 @@ export function validateDiagram(d: DiagramDef, partySize?: 4 | 8 | 24): string[]
       if (role && p.role !== role) out.push(`token ${p.label} must have role ${role}`);
     }
   }
+  if (d.arena.shape === 'rectangle' && d.arena.heightRatio !== undefined && (!Number.isFinite(d.arena.heightRatio) || d.arena.heightRatio <= 0 || d.arena.heightRatio > 1)) out.push('rectangle heightRatio must be greater than 0 and at most 1');
   if (n === 0) out.push('needs at least one step');
   if (!d.alt.trim()) out.push('needs alt text');
   if (d.keyStep !== undefined && (d.keyStep < 0 || d.keyStep >= n)) out.push(`keyStep ${d.keyStep} out of range`);
