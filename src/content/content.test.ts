@@ -19,6 +19,96 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Heavyweight M1 resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-heavyweight-m1')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  const party = (id: string) => diagram(id).entities.filter((e): e is PlayerEntity => e.kind === 'player');
+  const dist = (a: Vec, b: Vec) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+
+  it('keeps all eight players on the safe flank for each Half Moon hit and separates Hardcore tanks', () => {
+    for (const p of party('half-moon')) {
+      expect(atStepVec(p.pos, 1)[0]).toBeLessThan(-10);
+      expect(atStepVec(p.pos, 2)[0]).toBeGreaterThan(10);
+    }
+    const hc = party('hardcore');
+    for (const p of hc.filter((e) => e.role !== 'tank')) {
+      expect(atStepVec(p.pos, 0)).toEqual(atStepVec(p.pos, 1));
+    }
+    const t1 = atStepVec(hc.find((e) => e.id === 't1')!.pos, 1);
+    const t2 = atStepVec(hc.find((e) => e.id === 't2')!.pos, 1);
+    expect(dist(t1, t2)).toBeGreaterThan(36);
+    for (const p of hc.filter((e) => e.role !== 'tank')) {
+      const pos = atStepVec(p.pos, 1);
+      expect(dist(pos, t1)).toBeGreaterThan(18);
+      expect(dist(pos, t2)).toBeGreaterThan(18);
+    }
+  });
+
+  it('resolves the center then distinct 2, 3, and 5 bat waves with all players safe', () => {
+    const d = diagram('vamp-stomp');
+    const bats = d.entities.filter((e) => e.kind === 'add');
+    expect(bats).toHaveLength(10);
+    const players = party('vamp-stomp');
+    for (const p of players) {
+      const [x, y] = atStepVec(p.pos, 1);
+      expect(Math.hypot(x, y)).toBeGreaterThan(14);
+    }
+    for (const [prefix, step, count] of [['in', 2, 2], ['mid', 3, 3], ['out', 4, 5]] as const) {
+      const wave = bats.filter((e) => e.id.startsWith(`bat-${prefix}-`));
+      expect(wave).toHaveLength(count);
+      const circles = d.effects.filter((e) => e.kind === 'circle' && e.resolve === step);
+      expect(circles).toHaveLength(count);
+      for (const b of wave) {
+        expect(circles.some((e) => e.kind === 'circle' && e.at === b.id)).toBe(true);
+        for (const p of players) expect(dist(atStepVec(p.pos, step), atStepVec(b.pos, step))).toBeGreaterThan(10);
+      }
+    }
+  });
+
+  it('keeps the party on the narrowing Coffinmaker footprint and splits Penetrating Pitch onto separate 2x1 tiles', () => {
+    const mins = [-25, -25, 0, 25];
+    for (let step = 0; step < 4; step++) {
+      for (const p of party('coffinmaker')) {
+        const [x, y] = atStepVec(p.pos, step);
+        expect(Math.abs(x)).toBeLessThan(25);
+        expect(y).toBeGreaterThan(mins[step]!);
+        expect(y).toBeLessThan(50);
+      }
+    }
+    const pitchPlayers = party('penetrating-pitch');
+    const stacks = diagram('penetrating-pitch').effects.filter((e) => e.kind === 'marker' && e.marker === 'stack');
+    expect(stacks).toHaveLength(2);
+    const west = pitchPlayers.filter((p) => atStepVec(p.pos, 1)[0] < 0);
+    const east = pitchPlayers.filter((p) => atStepVec(p.pos, 1)[0] > 0);
+    expect(west).toHaveLength(4);
+    expect(east).toHaveLength(4);
+    expect(west.every((p) => atStepVec(p.pos, 1)[1] > 25 && atStepVec(p.pos, 1)[1] < 50)).toBe(true);
+    expect(east.every((p) => atStepVec(p.pos, 1)[1] > 25 && atStepVec(p.pos, 1)[1] < 50)).toBe(true);
+  });
+
+  it('keeps Aetherletting outside the rim and crossed lanes, and soaks both Plummet towers with two Fatal Flails', () => {
+    const aether = diagram('aetherletting');
+    expect(aether.effects.filter((e) => e.kind === 'puddle')).toHaveLength(4);
+    for (const p of party('aetherletting')) {
+      const s1 = atStepVec(p.pos, 1);
+      expect(Math.hypot(s1[0], s1[1])).toBeLessThan(42);
+      const [x2, y2] = atStepVec(p.pos, 2);
+      expect(Math.hypot(x2, y2)).toBeLessThan(43);
+      expect(Math.min(Math.abs(Math.abs(x2) - 26), Math.abs(Math.abs(y2) - 26))).toBeGreaterThanOrEqual(5);
+    }
+    const plummet = diagram('plummet-flails');
+    const towers = plummet.effects.filter((e) => e.kind === 'tower');
+    expect(towers).toHaveLength(2);
+    expect(plummet.entities.filter((e) => e.kind === 'add')).toHaveLength(2);
+    const p1 = party('plummet-flails').map((p) => atStepVec(p.pos, 1));
+    for (const t of towers) {
+      if (t.kind !== 'tower' || typeof t.at === 'string') throw new Error('Expected fixed tower');
+      expect(p1.filter((pos) => dist(pos, t.at as Vec) < t.r).length).toBeGreaterThanOrEqual(1);
+    }
+    for (const pos of p1) expect(Math.abs(pos[0])).toBeLessThan(25);
+  });
+});
+
 describe('Cruiserweight M3 illustrative resolve geometry', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
@@ -345,6 +435,7 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-heavyweight-m1:normal',
         'aac-light-heavyweight-m1:normal',
         'aac-cruiserweight-m3:normal',
         'aac-cruiserweight-m2:normal',
