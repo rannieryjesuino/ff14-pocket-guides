@@ -32,7 +32,7 @@ export const aacHeavyweightM3Moveset: Moveset = {
     { kind: "cast", name: "One and Only", effect: "Heavy raidwide damage.", sources: [wiki, icy] },
     { kind: "cast", name: "Meteorain", effect: "Four towers leave rocks; repeats.", sources: [wiki, icy] },
     { kind: "cast", name: "Foregone Fatality", effect: "Two tanks intercept portal tethers to preserve rocks while others stack.", sources: [wiki, icy], covers: 'fatality' },
-    { kind: "cast", name: "Double Tyrannihilation", effect: "Two roomwide hits destroy nearest rocks; use two aligned rocks as cover.", sources: [wiki, icy] },
+    { kind: "cast", name: "Double Tyrannihilation", effect: "Two roomwide hits destroy nearest rocks; use two aligned rocks as cover.", sources: [wiki, icy], covers: 'double' },
     { kind: "cast", name: "Flatliner", effect: "Forced knockback splits the arena into two platforms.", sources: [wiki, icy], lethal: true },
     { kind: "cast", name: "Majestic Meteor", effect: "Targeted circles and portal lines overlap.", sources: [wiki, icy] },
     { kind: "cast", name: "Fire and Fury", effect: "Opposite proximity markers and cleaves.", sources: [wiki, icy] },
