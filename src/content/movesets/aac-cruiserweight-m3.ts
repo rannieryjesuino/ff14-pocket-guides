@@ -4,7 +4,7 @@ const researchedOn = '2026-12-08';
 const wiki = 'https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M3';
 const icy = 'https://www.icy-veins.com/ffxiv/aac-cruiserweight-m3-normal-raid-guide';
 
-// Research checkpoint: independent audit and cards follow separately.
+// Inventory and independent audit precede guide cards.
 export const aacCruiserweightM3Moveset: Moveset = {
   dutyId: 'aac-cruiserweight-m3', difficulty: 'normal', researchedOn,
   sources: [
@@ -13,6 +13,7 @@ export const aacCruiserweightM3Moveset: Moveset = {
     { title: 'Icy Veins — AAC Cruiserweight M3 Normal', url: icy, supports: 'Independent Normal phase walkthrough and response.', accessed: researchedOn },
   ],
   sourceGap: 'No live or combat-log verification; exact AoE dimensions, all random variants and a Normal enrage are not established. Sources differ on Pulp Smash target and describe Quarry Swamp differently; use line of sight, not a look-away instruction.',
+  audit: { on: '2026-12-08', by: 'Codex GPT-6.1 Terra m2 blind-audit subagent', method: 'subagent', encounters: ['brute-abombinator'], added: 1, notes: 'Independent Normal-source research preceded comparison; counts for Winding Wildwinds and petrified adds rely on wiki. No live verification.' },
   encounters: [{ encounterId: 'brute-abombinator', entries: [
     { kind: 'arena', name: 'Arena edges and fire', effect: 'Players can fall from the first two platforms; the final arena has a damaging fire boundary.', sources: [wiki, icy], lethal: true },
     { kind: 'debuff', name: 'Vulnerability Up', effect: 'Avoidable attacks apply vulnerability stacks.', sources: [wiki] },
@@ -30,6 +31,7 @@ export const aacCruiserweightM3Moveset: Moveset = {
     { kind: 'cast', name: 'Explosion', effect: 'Three edge proximity attacks resolve sequentially in a triangle; stay far from each.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Neo Bombarian Special', effect: 'Raidwide and outward knockback; position at the north edge to reach the next platform.', sources: [wiki, icy], lethal: true },
     { kind: 'transition', name: 'Pillar tether and relocation', effect: 'On the second platform the boss tethers a pillar and jumps to it before resolving the weapon attack.', sources: [wiki, icy] },
+    { kind: 'debuff', name: 'Directional Disregard', effect: 'While attached to a pillar, the boss has an enlarged hitbox and is omnidirectional.', sources: [wiki] },
     { kind: 'cast', name: 'Glower Power', effect: 'A frontal line attack coincides with marked individual lightning circles.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Abominable Blink', effect: 'A tank receives a flare proximity marker and moves away from the party.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Revenge of the Vines', effect: 'Magical raidwide damage, including instant uses in combinations.', sources: [wiki] },
