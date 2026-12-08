@@ -12,6 +12,7 @@ export const aacCruiserweightM1Moveset: Moveset = {
     { title: 'Icy Veins — AAC Cruiserweight M1 Normal', url: icy, supports: 'Independent Normal mechanics and strategy.', accessed: researchedOn },
   ],
   sourceGap: 'No live or raw combat-log verification; exact enrage is not established. Sources differ on Full Beat target and whether Eighth Beats markers are stacks or spreads; do not assume either without another witness.',
+  audit: { on: '2026-12-08', by: 'Codex independent m2 subagent', method: 'subagent', encounters: ['dancing-green'], added: 3, notes: 'Blind Normal-source research preceded comparison. Eighth Beats stack versus spread remains disputed; no raw combat log or footage checked.' },
   encounters: [{ encounterId: 'dancing-green', entries: [
     { kind: 'arena', name: 'Disco floor and edge', effect: 'An eight-by-eight tiled floor is surrounded by a damaging boundary; touching it can kill.', sources: [wiki, icy], lethal: true },
     { kind: 'debuff', name: 'Vulnerability Up', effect: 'Avoidable attacks can inflict vulnerability stacks.', sources: [wiki, icy] },
@@ -24,6 +25,9 @@ export const aacCruiserweightM1Moveset: Moveset = {
     { kind: 'cast', name: 'Disco Infernal', effect: 'Raidwide damage applies two timed debuffs and summons moving spotlights; stand in a spotlight at each expiry.', sources: [wiki, icy] },
     { kind: 'debuff', name: 'Burn Baby Burn', effect: 'Timed debuffs require the player to be in a spotlight on expiry or suffer heavy damage and a stun.', sources: [wiki, icy] },
     { kind: 'arena', name: 'Moving spotlights', effect: 'Spotlights move across the floor; safe spotlights must be found again for the second expiry.', sources: [wiki, icy] },
+    { kind: 'debuff', name: 'Spotlightless', effect: 'Missing a spotlight at debuff expiry briefly stuns the player.', sources: [wiki] },
+    { kind: 'debuff', name: 'In the Spotlight', effect: 'Successfully standing in a spotlight briefly incapacitates the player.', sources: [wiki] },
+    { kind: 'debuff', name: 'Grooviness gauge', effect: 'Successful dancer-sequence dodges raise the gauge, missed dodges lower it; performance affects the finale and flawless party play grants limit gauge.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Celebrate Good Times', effect: 'Party-wide magical damage.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Ride the Waves', effect: 'Rows of moving line attacks travel south; different columns are safe in successive sets and a Twist overlaps.', sources: [wiki, icy] },
     { kind: 'transition', name: 'Directional Disregard', effect: 'The boss moves north and becomes omnidirectional before the dancer sequence.', sources: [wiki, icy] },
@@ -38,3 +42,4 @@ export const aacCruiserweightM1Moveset: Moveset = {
     { kind: 'transition', name: 'Later combinations and repeat', effect: 'Checkerboard, Twists, spotlights and dancer floor attacks combine; mechanics then repeat.', sources: [wiki, icy] },
   ] }],
 };
+
