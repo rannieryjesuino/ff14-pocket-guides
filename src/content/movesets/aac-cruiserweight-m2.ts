@@ -4,7 +4,7 @@ const researchedOn = '2026-12-08';
 const wiki = 'https://ffxiv.consolegameswiki.com/wiki/AAC_Cruiserweight_M2';
 const icy = 'https://www.icy-veins.com/ffxiv/aac-cruiserweight-m2-normal-raid-guide';
 
-// Inventory checkpoint: independent audit and guide cards have not yet been authored.
+// Independently audited inventory checkpoint; guide cards follow separately.
 export const aacCruiserweightM2Moveset: Moveset = {
   dutyId: 'aac-cruiserweight-m2', difficulty: 'normal', researchedOn,
   sources: [
@@ -12,6 +12,7 @@ export const aacCruiserweightM2Moveset: Moveset = {
     { title: 'FFXIV Community Wiki — AAC Cruiserweight M2', url: wiki, supports: 'Normal fight mechanics and landscape variations.', accessed: researchedOn },
     { title: 'Icy Veins — AAC Cruiserweight M2 Normal', url: icy, supports: 'Independent phase and object mechanics.', accessed: researchedOn },
   ],
+  audit: { on: '2026-12-08', by: 'Codex GPT-6.1 Terra m1 blind-audit subagent', method: 'subagent', encounters: ['sugar-riot'], added: 0, notes: 'Independently researched two Normal guides before comparison. Pudding Party target role differs across sources; precise bridge and cloud-hit counts rely on wiki.' },
   sourceGap: 'No raw combat log or in-game verification; exhaustive repeats, exact enrage and some object placement details remain unverified. Sources differ on Pudding Party target selection, so no fixed role is assumed.',
   encounters: [{ encounterId: 'sugar-riot', entries: [
     { kind: 'arena', name: 'Arena boundary', effect: 'A dangerous boundary surrounds the arena throughout the fight.', sources: [wiki, icy], lethal: true },
@@ -38,3 +39,4 @@ export const aacCruiserweightM2Moveset: Moveset = {
     { kind: 'transition', name: 'Later repeats', effect: 'Mechanics repeat until Sugar Riot is defeated.', sources: [wiki, icy] },
   ] }],
 };
+
