@@ -1,0 +1,35 @@
+import type { Moveset } from '../moveset';
+
+const researchedOn = '2026-12-08';
+const wiki = "https://ffxiv.consolegameswiki.com/wiki/AAC_Heavyweight_M2";
+const icy = "https://www.icy-veins.com/ffxiv/aac-heavyweight-m2-normal-raid-guide";
+export const aacHeavyweightM2Moveset: Moveset = {
+  dutyId: 'aac-heavyweight-m2', difficulty: 'normal', researchedOn,
+  sources: [
+    { title: 'Eorzea Database — AAC Heavyweight M2', url: 'https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/34c67ccecb0/', supports: 'Official duty record (access unavailable during research).', accessed: researchedOn },
+    { title: 'FFXIV Community Wiki — AAC Heavyweight M2', url: wiki, supports: 'Normal encounter mechanics.', accessed: researchedOn },
+    { title: 'Icy Veins — AAC Heavyweight M2 Normal', url: icy, supports: 'Independent Normal walkthrough.', accessed: researchedOn },
+  ],
+  sourceGap: 'No live or combat-log verification; exact dimensions and a Normal enrage are unverified. Official duty page did not load during research.',
+  encounters: [{ encounterId: 'the-xtremes', entries: [
+    { kind: "arena", name: "Death wall and Burns", effect: "The square arena has a lethal wall; persistent fire causes burns.", sources: [wiki, icy] },
+    { kind: "debuff", name: "Vulnerability Up", effect: "Avoidable attacks apply vulnerability.", sources: [wiki, icy] },
+    { kind: "cast", name: "Hot Impact", effect: "Split damage tankbuster.", sources: [wiki, icy] },
+    { kind: "cast", name: "Alley-oop Inferno", effect: "All players drop spreading fire puddles.", sources: [wiki, icy] },
+    { kind: "cast", name: "Cutback Blaze", effect: "Two players place fire cones.", sources: [wiki, icy] },
+    { kind: "cast", name: "Divers’ Dare", effect: "Raidwide damage removes fire.", sources: [wiki, icy] },
+    { kind: "cast", name: "Sick Swell", effect: "A wave forms at an arena edge.", sources: [wiki, icy] },
+    { kind: "cast", name: "Sickest Take-off", effect: "Wave knockback and a line or side charge.", sources: [wiki, icy] },
+    { kind: "cast", name: "Deep Varial", effect: "Arrow indicates the destination of a wide cone.", sources: [wiki, icy] },
+    { kind: "cast", name: "Deep Impact", effect: "A tankbuster targets a tank.", sources: [wiki, icy] },
+    { kind: "cast", name: "Xtreme Spectacular", effect: "A line proximity attack precedes repeated raidwide hits.", sources: [wiki, icy] },
+    { kind: "debuff", name: "Brotherly Love", effect: "The bosses equalize health.", sources: [wiki, icy] },
+    { kind: "cast", name: "Hot Aerial", effect: "Four towers each need a player and leave fire.", sources: [wiki, icy] },
+    { kind: "arena", name: "Fire and water interaction", effect: "Water attacks trigger large explosions on fire puddles.", sources: [wiki, icy] },
+    { kind: "cast", name: "Pyrorotation", effect: "A stack marker leaves a fire puddle.", sources: [wiki, icy] },
+    { kind: "cast", name: "Alley-oop Maelstrom", effect: "Alternating cones trigger fire puddles.", sources: [wiki, icy] },
+    { kind: "debuff", name: "Firesnaking and Watersnaking", effect: "Players receive fire or water assignments.", sources: [wiki, icy] },
+    { kind: "cast", name: "Insane Air", effect: "Board markers show boss destinations before targeted fire and water cones.", sources: [wiki, icy] },
+    { kind: "transition", name: "Repeated combinations", effect: "Mechanics recur together until both bosses are defeated.", sources: [wiki, icy] },
+  ] }],
+};
