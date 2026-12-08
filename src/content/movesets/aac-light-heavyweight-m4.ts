@@ -36,7 +36,7 @@ export const aacLightHeavyweightM4Moveset: Moveset = {
     { kind: 'cast', name: 'Witch Hunt', effect: 'Fast circle telegraphs spiral inward or outward.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Soaring Soulpress', effect: 'A physical stack attack targets a player.', sources: [wiki, icy] },
     { kind: 'transition', name: 'Final phase', effect: 'Below 20% health, the boss leaves one arena column and gains omnidirectional positioning.', sources: [wiki, icy] },
-    { kind: 'enrage', name: 'Wicked Hypercannon', effect: 'A repeated multi-hit shared line attack occupies the remaining floor, with baited circles between casts; healing and mitigation are needed.', sources: [wiki, icy] },
+    { kind: 'enrage', name: 'Wicked Hypercannon', effect: 'A repeated multi-hit shared line attack occupies the remaining floor, with baited circles between casts; healing and mitigation are needed.', sources: [wiki, icy], covers: 'hypercannon' },
   ] }],
 };
 
