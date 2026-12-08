@@ -6,7 +6,7 @@ import { withVisuals } from './shared';
 const arena = { shape: 'circle', edge: 'deadly' } as const;
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal Summary; the independent inventory audit preceded the cards. No direct in-game or combat-log verification. Other mechanics remain uncovered.' },
   encounters: [{ id: 'enuo', name: 'Enuo', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read the direction of the portal arrows, protect the party from the tank markers, and defeat the adds before the gauge fills.',

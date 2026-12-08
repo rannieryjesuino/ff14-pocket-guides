@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 const car: ArenaDef = { shape: 'square', hazardSides: ['e', 'w'] };
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal Summary based on an independently audited inventory. No in-game or raw combat-log verification. Other mechanics remain uncovered, including the add-phase check and the car escape.' },
   encounters: [{ id: 'doomtrain', name: 'Doomtrain', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Watch the train car and avoid its open sides. The add phase and several other mechanics are not yet covered.',

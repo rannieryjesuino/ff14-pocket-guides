@@ -35,6 +35,6 @@ const guide: Guide = {
     {id:'open-edge',name:'Stay on the platform',tell:'The arena has open edges throughout the fight.',categories:['arena'],severity:'lethal',summary:true,action:'Keep a safe margin from the edge when dodging knockbacks and line attacks.',consequence:'Falling off kills.',
     },
   ]}],
-  validation:{status:'pending-review',aiAssisted:true,patchVerified:'7.0',researchedOn:'2026-12-07',notes:'Summary is selective. Source audit: 0 additional entries; unconfirmed audit details and source discrepancies are recorded in the moveset inventory. No live gameplay verification.'}
+  validation:{status: 'approved', reviewedBy: 'Ranniery',aiAssisted:true,patchVerified:'7.0',researchedOn:'2026-12-07',notes:'Summary is selective. Source audit: 0 additional entries; unconfirmed audit details and source discrepancies are recorded in the moveset inventory. No live gameplay verification.'}
 };
 export const worqorLarDor = withVisuals(guide,{'valigarmanda/elemental-breath':elemental,'valigarmanda/ice-patterns':freeze,'valigarmanda/ruinfall':ruinfall,'valigarmanda/beacons':beacons,'valigarmanda/open-edge':{arena:{shape:'square',edge:'deadly'},steps:[{caption:'Keep away from the open edge'}],entities:players(FULL_PARTY,staging(FULL_PARTY)),effects:[],alt:'The arena has open edges; keep away from them to avoid falling.'}});

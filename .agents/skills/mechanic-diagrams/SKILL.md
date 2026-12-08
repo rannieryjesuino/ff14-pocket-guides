@@ -111,6 +111,16 @@ answers "what do I do".
 - Role-specific responsibilities in the drawing (who soaks, who swaps,
   who cleanses) must come from the sources, like the role tips.
 
+### Semantic review (new or changed diagrams)
+
+Compare the card and diagram against the audited inventory and cited sources for the same difficulty. In the review gallery and the actual guide card, check each relevant resolve frame:
+
+- **Required objects:** When a verified count matters to the response, show exactly that many objects in the relevant frame. If the source does not establish the count or spacing, label it illustrative; do not present it as exact.
+- **Boss-relative geometry:** When direction matters, show the boss's facing and verify the danger zone relative to that facing, not to the screen. Check every player shown taking the correct response against the resolved danger and their intended safe position.
+- **Token legibility:** Step through changes in position and check at 390 px. Labels must stay distinguishable, including during movement. For an intentional stack, the grouping may overlap, but the party count and roles must still be legible.
+
+In the handoff, note what you checked and any intentional exception or unresolved discrepancy. If you fix a mismatch that can be expressed deterministically with existing test helpers, add a focused regression assertion; otherwise record the browser check.
+
 ## Writing captions, alt and notes
 
 - **Caption** per step: ≤ ~60 characters, present tense, names the mechanic

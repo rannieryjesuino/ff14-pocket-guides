@@ -76,7 +76,7 @@ const baseGuide: Guide = {
   difficulty: 'normal',
   sources: inventory.sources,
   validation: {
-    status: 'pending-review',
+    status: 'approved', reviewedBy: 'Ranniery',
     aiAssisted: true,
     patchVerified: null,
     researchedOn: inventory.researchedOn,

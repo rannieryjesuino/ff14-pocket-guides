@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 6 | 12 | 5 | 23 |
-| **Total** | **113** | **12** | **5** | **130** |
+| [Dawntrail](#dawntrail) | 18 | 0 | 5 | 23 |
+| **Total** | **125** | **0** | **5** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -221,6 +221,8 @@ All eight Endwalker Normal Trials were reviewed by Astri and approved by Rannier
 
 ## Dawntrail
 
+Done records approval, not full mechanics coverage. These Normal guides document selected mechanics and retain uncovered entries in their moveset inventories.
+
 Scope verified through [patch 7.58](https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081): 3 Alliance Raids, 12 Normal Raids and 8 Trials. Windurst was released in 7.5 and [entered the Alliance Raids roulette in 7.56](https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/). The regular version of [The Windward Wilds](https://na.finalfantasyxiv.com/lodestone/topics/detail/9d2cad7a1028016719060b5ae3caeb5e369c89e9/) is included.
 
 ### Production plan
@@ -249,15 +251,15 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
-| 100 | Echoes of Vana'diel | Jeuno: The First Walk | Pending review |
-| 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Pending review |
-| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Pending review |
+| 100 | Echoes of Vana'diel | Jeuno: The First Walk | Done |
+| 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Done |
+| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Done |
 
 ### Normal Raids
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 100 | AAC Light-heavyweight M1 | Pending review |
+| 100 | AAC Light-heavyweight M1 | Done |
 | 100 | AAC Light-heavyweight M2 | Done |
 | 100 | AAC Light-heavyweight M3 | Done |
 | 100 | AAC Light-heavyweight M4 | Done |
@@ -274,11 +276,11 @@ Start with Trials to get the base MSQ encounters covered first; then close the r
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 93 | Worqor Lar Dor | Pending review |
-| 99 | Everkeep | Pending review |
-| 100 | The Interphos | Pending review |
-| 100 | Recollection | Pending review |
-| 100 | The Ageless Necropolis | Pending review |
-| 100 | The Windward Wilds | Pending review |
-| 100 | Hell on Rails | Pending review |
-| 100 | The Unmaking | Pending review |
+| 93 | Worqor Lar Dor | Done |
+| 99 | Everkeep | Done |
+| 100 | The Interphos | Done |
+| 100 | Recollection | Done |
+| 100 | The Ageless Necropolis | Done |
+| 100 | The Windward Wilds | Done |
+| 100 | Hell on Rails | Done |
+| 100 | The Unmaking | Done |

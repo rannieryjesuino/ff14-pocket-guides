@@ -11,7 +11,7 @@ const grid = (d: DiagramDef, cracked: number[][][] = [], broken: number[][][] = 
 });
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal Summary after independent pre-card inventory audit. No in-game or combat-log verification. The illustrative tile sequences are not a full timeline; other mechanics remain uncovered.' },
   encounters: [{ id: 'black-cat', name: 'Black Cat', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Watch the order of the boss’s tells and the condition of the 4×4 floor. Falling through a broken tile or off the edge is fatal.',
