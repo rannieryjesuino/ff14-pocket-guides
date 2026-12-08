@@ -200,6 +200,7 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-light-heavyweight-m3:normal',
         'aac-light-heavyweight-m1:normal',
         'the-unmaking:normal',
         'hell-on-rails:normal',
