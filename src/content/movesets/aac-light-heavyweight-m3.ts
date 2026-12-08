@@ -8,11 +8,12 @@ const icy = 'https://www.icy-veins.com/ffxiv/aac-light-heavyweight-m3-normal-rai
 export const aacLightHeavyweightM3Moveset: Moveset = {
   dutyId: 'aac-light-heavyweight-m3', difficulty: 'normal', researchedOn,
   sources: [
+    { title: 'Eorzea Database — AAC Light-heavyweight M3', url: 'https://na.finalfantasyxiv.com/lodestone/playguide/db/duty/107e7c1240f/', supports: 'Official duty level, party and item-level requirements, via indexed excerpt.', accessed: researchedOn },
     { title: 'FFXIV Community Wiki — AAC Light-heavyweight M3', url: wiki, supports: 'Normal encounter mechanics and combinations.', accessed: researchedOn },
     { title: 'Icy Veins — AAC Light-heavyweight M3 Normal', url: icy, supports: 'Independent Normal raid mechanics and phase walkthrough.', accessed: researchedOn },
   ],
   audit: { on: researchedOn, by: 'GPT-6.1 Terra High independent M3 audit subagent', method: 'subagent', encounters: ['brute-bomber'], added: 0, notes: 'Clarified boss hitbox, one-player towers, central point-blank and late-combination timing; no Normal enrage confirmed.' },
-  sourceGap: 'No live or combat-log verification; exact hard enrage and precise geometry are not established. Official Lodestone duty metadata has not been independently retrieved.',
+  sourceGap: 'No live or combat-log verification; exact hard enrage and precise geometry are not established. Official duty metadata is from the indexed Lodestone excerpt.',
   encounters: [{ encounterId: 'brute-bomber', entries: [
     { kind: 'arena', name: 'Fire boundary', effect: 'The square arena is surrounded by fire that inflicts damage over time.', sources: [wiki, icy] },
     { kind: 'debuff', name: 'Vulnerability Up and Sustained Damage', effect: 'Avoidable attacks can apply vulnerability or damage over time.', sources: [wiki] },
