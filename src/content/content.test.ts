@@ -19,6 +19,26 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Cruiserweight M3 illustrative resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps distinct players inside the donut and stack tower', () => {
+    for (const id of ['sword', 'slaminator']) {
+      const positions = diagram(id).entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+      expect(positions).toHaveLength(8);
+      for (const [x, y] of positions) expect(Math.hypot(x, y)).toBeLessThan(id === 'sword' ? 22 : 24);
+      for (let i = 0; i < positions.length; i++) for (let j = i + 1; j < positions.length; j++) {
+        expect(Math.hypot(positions[i]![0] - positions[j]![0], positions[i]![1] - positions[j]![1])).toBeGreaterThan(12);
+      }
+    }
+  });
+  it('moves everyone out of the point blank and the illustrated lariat', () => {
+    for (const p of diagram('club').entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(p.pos, 1); expect(Math.hypot(x, y)).toBeGreaterThan(25);
+    }
+    for (const p of diagram('lariat').entities.filter((e) => e.kind === 'player')) expect(atStepVec(p.pos, 1)[0]).toBeLessThan(-16);
+  });
+});
 describe('M4 Stampeding Thunder floor', () => {
   it('keeps the full party on the one intact column after destruction', () => {
     const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
@@ -281,6 +301,7 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-cruiserweight-m3:normal',
         'aac-light-heavyweight-m4:normal',
         'aac-light-heavyweight-m3:normal',
         'aac-light-heavyweight-m2:normal',
