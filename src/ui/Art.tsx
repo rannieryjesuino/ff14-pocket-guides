@@ -1,3 +1,6 @@
+import hellOnRailsNormal from '../assets/hell-on-rails-normal.webp';
+import theUnmakingNormal from '../assets/the-unmaking-normal.webp';
+import aacLightHeavyweightM1Normal from '../assets/aac-light-heavyweight-m1-normal.webp';
 import recollectionNormal from '../assets/recollection-normal.webp';
 import theAgelessNecropolisNormal from '../assets/the-ageless-necropolis-normal.webp';
 import theWindwardWildsNormal from '../assets/the-windward-wilds-normal.webp';
@@ -170,6 +173,10 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
 }
 
 const dutyCovers = new Map<string, string>([
+  ['hell-on-rails:normal', hellOnRailsNormal],
+  ['the-unmaking:normal', theUnmakingNormal],
+  ['aac-light-heavyweight-m1:normal', aacLightHeavyweightM1Normal],
+
   ['recollection:normal', recollectionNormal],
   ['the-ageless-necropolis:normal', theAgelessNecropolisNormal],
   ['the-windward-wilds:normal', theWindwardWildsNormal],
