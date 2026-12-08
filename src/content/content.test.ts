@@ -19,6 +19,86 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('M4 Stampeding Thunder floor', () => {
+  it('keeps the full party on the one intact column after destruction', () => {
+    const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
+    const d = g.encounters[0]!.mechanics.find((m) => m.id === 'stampeding')!.diagram!;
+    const broken = d.custom?.params?.broken as number[][][];
+    expect(broken[2]).toHaveLength(12);
+    const ps = d.entities.filter((e) => e.kind === 'player');
+    expect(ps).toHaveLength(8);
+    for (const p of ps) {
+      const [x,y] = atStepVec(p.pos, 2);
+      expect(x).toBeGreaterThan(-50); expect(x).toBeLessThan(-25);
+      expect(Math.abs(y)).toBeLessThan(50);
+    }
+  });
+});
+
+describe('M3 resolve positions', () => {
+  const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m3')!;
+  const d = (id: string) => g.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps Lariat players outside the charged half and centre path', () => {
+    const ps = d('lariat').entities.filter((e) => e.kind === 'player');
+    expect(ps).toHaveLength(8);
+    for (const p of ps) expect(atStepVec(p.pos, 1)[0]).toBeLessThan(-7);
+  });
+  it('places one player in each tower before knockback', () => {
+    const diagram = d('barrage');
+    const ps = diagram.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+    const towers = diagram.effects.filter((e) => e.kind === 'tower');
+    expect(towers).toHaveLength(4);
+    for (const tower of towers) {
+      if (tower.kind !== 'tower' || typeof tower.at === 'string') throw new Error('Expected fixed tower');
+      const [x,y] = tower.at;
+      expect(ps.filter(([px,py]) => Math.hypot(px-x,py-y) < tower.r)).toHaveLength(1);
+    }
+  });
+});
+
+describe('M2 tower and stack geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-light-heavyweight-m2')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('shows four towers with one player in each at resolve', () => {
+    const d = diagram('towers');
+    const towers = d.effects.filter((e) => e.kind === 'tower');
+    const ps = d.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+    expect(towers).toHaveLength(4);
+    for (const tower of towers) {
+      if (tower.kind !== 'tower' || typeof tower.at === 'string') throw new Error('Expected fixed tower');
+      const [x, y] = tower.at;
+      expect(ps.filter(([px, py]) => Math.hypot(px - x, py - y) < tower.r)).toHaveLength(1);
+    }
+  });
+  it('separates all eight spread markers at resolution', () => {
+    const d = diagram('spreads');
+    const ps = d.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+    const markers = d.effects.filter((e) => e.kind === 'marker' && e.marker === 'spread');
+    expect(markers).toHaveLength(8);
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      expect(Math.hypot(ps[i]![0] - ps[j]![0], ps[i]![1] - ps[j]![1])).toBeGreaterThan(12);
+    }
+  });
+  it('puts exactly four players in each non-overlapping stack', () => {
+    const d = diagram('heartsick');
+    const ps = d.entities.filter((e) => e.kind === 'player');
+    const markers = d.effects.filter((e) => e.kind === 'marker' && e.marker === 'stack');
+    expect(markers).toHaveLength(2);
+    for (const step of [0, 1]) {
+      const positions = ps.map((p) => atStepVec(p.pos, step));
+      for (let i = 0; i < positions.length; i++) for (let j = i + 1; j < positions.length; j++) {
+        expect(Math.hypot(positions[i]![0] - positions[j]![0], positions[i]![1] - positions[j]![1])).toBeGreaterThanOrEqual(12);
+      }
+    }
+    for (const marker of markers) {
+      if (marker.kind !== 'marker') throw new Error('Expected stack');
+      const target = ps.find((p) => p.id === marker.on)!;
+      const [x, y] = atStepVec(target.pos, 1);
+      expect(ps.filter((p) => { const [px, py] = atStepVec(p.pos, 1); return Math.hypot(px-x, py-y) <= marker.r!; })).toHaveLength(4);
+    }
+  });
+});
+
 
 describe('M1 floor and resolve positions', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-light-heavyweight-m1')!;
@@ -201,6 +281,9 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-light-heavyweight-m4:normal',
+        'aac-light-heavyweight-m3:normal',
+        'aac-light-heavyweight-m2:normal',
         'the-unmaking:normal',
         'hell-on-rails:normal',
         'worqor-lar-dor:normal',
