@@ -25,7 +25,7 @@ export const aacLightHeavyweightM2Moveset: Moveset = {
     { kind: 'cast', name: 'Honeyed Breeze', effect: 'Both tanks receive narrow physical conal tankbusters.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Honey B. Live', effect: 'Magical raidwide damage starts a heart gauge phase.', sources: [wiki, icy] },
     { kind: 'debuff', name: 'Heart gauge and Fatal Attraction', effect: 'Certain hits add hearts; three hearts charm and disable the player, accompanied by damage over time.', sources: [wiki, icy, prima], covers: 'towers' },
-    { kind: 'cast', name: 'Love Me Tender — spreads', effect: 'Each player receives a spread attack which adds a heart per hit.', sources: [wiki, icy, prima] },
+    { kind: 'cast', name: 'Love Me Tender — spreads', effect: 'Each player receives a spread attack which adds a heart per hit.', sources: [wiki, icy, prima], covers: 'spreads' },
     { kind: 'arena', name: 'Fracture towers', effect: 'Towers each require a soak; a soak adds a heart and a missed tower gives the whole party a heart.', sources: [wiki, icy, prima], covers: 'towers' },
     { kind: 'cast', name: 'Loveseeker', effect: 'A point-blank attack and heart projectiles increase the heart gauge on contact.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Love Me Tender — hearts and circles', effect: 'Moving hearts and sequential circle telegraphs fill hearts when hit; a later nine-circle sequence permits movement into the first resolved circle.', sources: [wiki, icy, prima] },

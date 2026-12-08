@@ -34,11 +34,26 @@ describe('M2 tower and stack geometry', () => {
       expect(ps.filter(([px, py]) => Math.hypot(px - x, py - y) < tower.r)).toHaveLength(1);
     }
   });
+  it('separates all eight spread markers at resolution', () => {
+    const d = diagram('spreads');
+    const ps = d.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+    const markers = d.effects.filter((e) => e.kind === 'marker' && e.marker === 'spread');
+    expect(markers).toHaveLength(8);
+    for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) {
+      expect(Math.hypot(ps[i]![0] - ps[j]![0], ps[i]![1] - ps[j]![1])).toBeGreaterThan(12);
+    }
+  });
   it('puts exactly four players in each non-overlapping stack', () => {
     const d = diagram('heartsick');
     const ps = d.entities.filter((e) => e.kind === 'player');
     const markers = d.effects.filter((e) => e.kind === 'marker' && e.marker === 'stack');
     expect(markers).toHaveLength(2);
+    for (const step of [0, 1]) {
+      const positions = ps.map((p) => atStepVec(p.pos, step));
+      for (let i = 0; i < positions.length; i++) for (let j = i + 1; j < positions.length; j++) {
+        expect(Math.hypot(positions[i]![0] - positions[j]![0], positions[i]![1] - positions[j]![1])).toBeGreaterThanOrEqual(12);
+      }
+    }
     for (const marker of markers) {
       if (marker.kind !== 'marker') throw new Error('Expected stack');
       const target = ps.find((p) => p.id === marker.on)!;

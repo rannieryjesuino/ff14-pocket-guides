@@ -3172,3 +3172,10 @@ details.strategy-note p {
   .console-home .console-frame::after { display:none; }
   .console-home .console-toolbar, .console-roulette-dossier { background:none; }
 }
+
+/* The two M2 stacks need legible individual roles on narrow screens. */
+@media (max-width: 800px) {
+  #enc-honey-b-lovely #m-heartsick .mech-diagram { width: min(100%, 320px); max-width: 100%; }
+}
+#enc-honey-b-lovely #m-heartsick .mk-stack .mk-area,
+#enc-honey-b-lovely #m-spreads .mk-spread .mk-area { fill: transparent; }
