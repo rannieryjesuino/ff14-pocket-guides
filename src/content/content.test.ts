@@ -20,6 +20,27 @@ import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
 
+describe('M3 resolve positions', () => {
+  const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m3')!;
+  const d = (id: string) => g.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps Lariat players outside the charged half and centre path', () => {
+    const ps = d('lariat').entities.filter((e) => e.kind === 'player');
+    expect(ps).toHaveLength(8);
+    for (const p of ps) expect(atStepVec(p.pos, 1)[0]).toBeLessThan(-7);
+  });
+  it('places one player in each tower before knockback', () => {
+    const diagram = d('barrage');
+    const ps = diagram.entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+    const towers = diagram.effects.filter((e) => e.kind === 'tower');
+    expect(towers).toHaveLength(4);
+    for (const tower of towers) {
+      if (tower.kind !== 'tower' || typeof tower.at === 'string') throw new Error('Expected fixed tower');
+      const [x,y] = tower.at;
+      expect(ps.filter(([px,py]) => Math.hypot(px-x,py-y) < tower.r)).toHaveLength(1);
+    }
+  });
+});
+
 describe('M1 floor and resolve positions', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-light-heavyweight-m1')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
