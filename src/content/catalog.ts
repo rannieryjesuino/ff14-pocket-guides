@@ -41,6 +41,9 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'aac-cruiserweight-m3', type: 'normal-raid', expansion: 'dt', bosses: ['Brute Abombinator'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M3', shortName: 'M7N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
+  { id: 'aac-cruiserweight-m2', type: 'normal-raid', expansion: 'dt', bosses: ['Sugar Riot'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M2', shortName: 'M6N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
+  { id: 'aac-cruiserweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Dancing Green'], variants: [{ difficulty: 'normal', name: 'AAC Cruiserweight M1', shortName: 'M5N', level: 100, itemLevel: 715, partySize: 8, patch: '7.2', roulettes: ['normal-raids'] }] },
   { id: 'aac-light-heavyweight-m4', type: 'normal-raid', expansion: 'dt', bosses: ['Wicked Thunder'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M4', shortName: 'M4N', level: 100, itemLevel: 685, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
   { id: 'aac-light-heavyweight-m3', type: 'normal-raid', expansion: 'dt', bosses: ['Brute Bomber'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M3', shortName: 'M3N', level: 100, itemLevel: 685, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
   { id: 'aac-light-heavyweight-m2', type: 'normal-raid', expansion: 'dt', bosses: ['Honey B. Lovely'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M2', shortName: 'M2N', level: 100, itemLevel: 685, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },

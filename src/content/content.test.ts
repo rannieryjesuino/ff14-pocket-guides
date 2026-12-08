@@ -19,6 +19,71 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Cruiserweight M3 illustrative resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps distinct players inside the donut and stack tower', () => {
+    for (const id of ['sword', 'slaminator']) {
+      const positions = diagram(id).entities.filter((e) => e.kind === 'player').map((e) => atStepVec(e.pos, 1));
+      expect(positions).toHaveLength(8);
+      for (const [x, y] of positions) expect(Math.hypot(x, y)).toBeLessThan(id === 'sword' ? 22 : 24);
+      for (let i = 0; i < positions.length; i++) for (let j = i + 1; j < positions.length; j++) {
+        expect(Math.hypot(positions[i]![0] - positions[j]![0], positions[i]![1] - positions[j]![1])).toBeGreaterThan(12);
+      }
+    }
+  });
+  it('moves everyone out of the point blank and the illustrated lariat', () => {
+    for (const p of diagram('club').entities.filter((e) => e.kind === 'player')) {
+      const [x, y] = atStepVec(p.pos, 1); expect(Math.hypot(x, y)).toBeGreaterThan(25);
+    }
+    for (const p of diagram('lariat').entities.filter((e) => e.kind === 'player')) expect(atStepVec(p.pos, 1)[0]).toBeLessThan(-16);
+  });
+});
+describe('Cruiserweight M2 resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m2')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('shows three jumping bombs and leaves the party outside their explosions', () => {
+    const d = diagram('winged-bombs');
+    const bombs = d.entities.filter((e) => e.kind === 'add');
+    const party = d.entities.filter((e) => e.kind === 'player');
+    expect(bombs).toHaveLength(3); expect(party).toHaveLength(8);
+    for (const b of bombs) {
+      const [x0,y0] = atStepVec(b.pos,0); const [x,y] = atStepVec(b.pos,1);
+      expect(x).toBeGreaterThan(x0); expect(y).toBe(y0);
+      for (const player of party) { const [px,py] = atStepVec(player.pos,1); expect(Math.hypot(px-x,py-y)).toBeGreaterThan(19); }
+    }
+  });
+  it('keeps all players outside central quicksand with distinct positions', () => {
+    const party = diagram('quicksand').entities.filter((e) => e.kind === 'player');
+    expect(party).toHaveLength(8);
+    const positions = party.map((p) => atStepVec(p.pos,1));
+    for (let i=0;i<positions.length;i++) {
+      expect(Math.hypot(...positions[i]!)).toBeGreaterThan(30);
+      for (let j=i+1;j<positions.length;j++) expect(Math.hypot(positions[i]![0]-positions[j]![0],positions[i]![1]-positions[j]![1])).toBeGreaterThanOrEqual(12);
+    }
+  });
+});
+
+describe('Cruiserweight M1 selected resolve frames', () => {
+  const g = guides.find((x) => x.dutyId === 'aac-cruiserweight-m1')!;
+  const diagram = (id: string) => g.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('keeps all players on the safe half for each illustrated Twist hit', () => {
+    const d = diagram('twist');
+    for (const p of d.entities.filter((e) => e.kind === 'player')) {
+      expect(atStepVec(p.pos, 1)[0]).toBeLessThan(0);
+      expect(atStepVec(p.pos, 2)[0]).toBeLessThan(0);
+      expect(atStepVec(p.pos, 3)[0]).toBeGreaterThan(0);
+    }
+  });
+  it('puts each player inside a spotlight at expiry without overlapping positions', () => {
+    const d = diagram('spotlight');
+    const lights = d.effects.filter((e) => e.kind === 'circle' && e.steps?.[0] === 1);
+    expect(lights).toHaveLength(4);
+    const positions = d.entities.filter((e) => e.kind === 'player').map((p) => atStepVec(p.pos, 1));
+    expect(new Set(positions.map(String)).size).toBe(8);
+    for (const [x, y] of positions) expect(lights.some((l) => l.kind === 'circle' && Array.isArray(l.at) && Math.hypot(x-l.at[0], y-l.at[1]) < l.r)).toBe(true);
+  });
+});
 describe('M4 Stampeding Thunder floor', () => {
   it('keeps the full party on the one intact column after destruction', () => {
     const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
@@ -281,6 +346,9 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-cruiserweight-m3:normal',
+        'aac-cruiserweight-m2:normal',
+        'aac-cruiserweight-m1:normal',
         'aac-light-heavyweight-m4:normal',
         'aac-light-heavyweight-m3:normal',
         'aac-light-heavyweight-m2:normal',

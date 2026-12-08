@@ -16,6 +16,8 @@ describe('Normal Raids in the Duty Console', () => {
     ['anabaseios-12', 'Pandæmonium · Anabaseios'],
     ['aac-light-heavyweight-m1', 'Arcadion · Light-heavyweight'],
     ['aac-light-heavyweight-m4', 'Arcadion · Light-heavyweight'],
+    ['aac-cruiserweight-m3', 'Arcadion · Cruiserweight'],
+    ['aac-cruiserweight-m2', 'Arcadion · Cruiserweight'],
   ])('groups %s under %s', (id, name) => {
     expect(normalRaidSeriesFor(id)).toBe(name);
   });
