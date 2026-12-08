@@ -13,6 +13,7 @@ export const aacLightHeavyweightM2Moveset: Moveset = {
     { title: 'Icy Veins — AAC Light-heavyweight M2 Normal', url: icy, supports: 'Independent Normal mechanics and phase walkthrough.', accessed: researchedOn },
     { title: 'Prima Games — AAC Light-heavyweight M2', url: prima, supports: 'Independent tower, heart and bee mechanics.', accessed: researchedOn },
   ],
+  audit: { on: researchedOn, by: 'Codex GPT-6.1 Terra independent blind_audit subagent', method: 'subagent', encounters: ['honey-b-lovely'], added: 0, notes: 'Independent source research preceded inventory comparison. Icy Veins names Heartsick; wiki and Prima document missed towers and undersized stacks, but these details were not independently confirmed by the auditor.' },
   sourceGap: 'No raw combat log or live verification; exact hard enrage and some later repeat variations are not established. Sources differ on Fatal Attraction duration and naming of the two-stack hit. Official Lodestone duty page was inaccessible during research.',
   encounters: [{ encounterId: 'honey-b-lovely', entries: [
     { kind: 'arena', name: 'Electrified arena boundary', effect: 'The circular arena boundary inflicts lightning damage over time.', sources: [wiki, icy] },
@@ -34,7 +35,8 @@ export const aacLightHeavyweightM2Moveset: Moveset = {
     { kind: 'arena', name: 'Poison globs', effect: 'Yellow globs explode as delayed circular area attacks.', sources: [wiki, icy, prima] },
     { kind: 'cast', name: 'Alarm Pheromones', effect: 'Summons Groupbees around the arena; later waves vary their line patterns and positions.', sources: [wiki, icy, prima] },
     { kind: 'add', name: 'Groupbees and Blinding Love', effect: 'Untargetable bees indicate line charges; being hit deals damage and knocks players back. A later pattern strikes opposite quadrants.', sources: [wiki, icy, prima] },
-    { kind: 'cast', name: 'Love Me Tender — two stacks', effect: 'Two marked players split the party into four per stack; undersized stacks give extra hearts and overlapping stacks can kill.', sources: [wiki, icy, prima], lethal: true },
+    { kind: 'cast', name: 'Love Me Tender / Heartsick — two stacks', effect: 'Two marked players split the party into four per stack; undersized stacks give extra hearts and overlapping stacks can kill.', sources: [wiki, icy, prima], lethal: true },
     { kind: 'transition', name: 'Later repeat', effect: 'Later mechanics and bee waves repeat until the boss is defeated.', sources: [wiki] },
   ] }],
 };
+
