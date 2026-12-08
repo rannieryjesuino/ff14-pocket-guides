@@ -1,6 +1,11 @@
 import aacCruiserweightM1Normal from '../assets/aac-cruiserweight-m1-normal.webp';
 import aacCruiserweightM2Normal from '../assets/aac-cruiserweight-m2-normal.webp';
 import aacCruiserweightM3Normal from '../assets/aac-cruiserweight-m3-normal.webp';
+import aacCruiserweightM4Normal from '../assets/aac-cruiserweight-m4-normal.webp';
+import aacHeavyweightM1Normal from '../assets/aac-heavyweight-m1-normal.webp';
+import aacHeavyweightM2Normal from '../assets/aac-heavyweight-m2-normal.webp';
+import aacHeavyweightM3Normal from '../assets/aac-heavyweight-m3-normal.webp';
+import aacHeavyweightM4Normal from '../assets/aac-heavyweight-m4-normal.webp';
 import aacLightHeavyweightM2Normal from '../assets/aac-light-heavyweight-m2-normal.webp';
 import aacLightHeavyweightM3Normal from '../assets/aac-light-heavyweight-m3-normal.webp';
 import aacLightHeavyweightM4Normal from '../assets/aac-light-heavyweight-m4-normal.webp';
@@ -182,6 +187,11 @@ const dutyCovers = new Map<string, string>([
   ['aac-cruiserweight-m1:normal', aacCruiserweightM1Normal],
   ['aac-cruiserweight-m2:normal', aacCruiserweightM2Normal],
   ['aac-cruiserweight-m3:normal', aacCruiserweightM3Normal],
+  ['aac-cruiserweight-m4:normal', aacCruiserweightM4Normal],
+  ['aac-heavyweight-m1:normal', aacHeavyweightM1Normal],
+  ['aac-heavyweight-m2:normal', aacHeavyweightM2Normal],
+  ['aac-heavyweight-m3:normal', aacHeavyweightM3Normal],
+  ['aac-heavyweight-m4:normal', aacHeavyweightM4Normal],
   ['aac-light-heavyweight-m2:normal', aacLightHeavyweightM2Normal],
   ['aac-light-heavyweight-m3:normal', aacLightHeavyweightM3Normal],
   ['aac-light-heavyweight-m4:normal', aacLightHeavyweightM4Normal],

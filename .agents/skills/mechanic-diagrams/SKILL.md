@@ -113,10 +113,11 @@ answers "what do I do".
 
 ### Semantic review (new or changed diagrams)
 
-Compare the card and diagram against the audited inventory and cited sources for the same difficulty. In the review gallery and the actual guide card, check each relevant resolve frame:
+Compare the card and diagram against the audited inventory and cited sources for the same difficulty. In the review gallery and the actual guide card, check each relevant resolve frame and movement transition:
 
 - **Required objects:** When a verified count matters to the response, show exactly that many objects in the relevant frame. If the source does not establish the count or spacing, label it illustrative; do not present it as exact.
 - **Boss-relative geometry:** When direction matters, show the boss's facing and verify the danger zone relative to that facing, not to the screen. Check every player shown taking the correct response against the resolved danger and their intended safe position.
+- **Obstructed movement:** Safe endpoints do not make the path safe. Check every affected token across the entire interpolated movement, including when openings move or close. Compare the rendered position with the legal opening and active obstacles at the same point in time. For example, the Cruel Coil [regression](../../../src/content/guides/aac-heavyweight-m4.test.ts) samples `entityPos` across each step to check that tokens cross the coil only through its opening. Set the sampling density for the path and the narrowest or fastest-changing opening; a sampled regression can catch violations, but it is not proof of continuous clearance.
 - **Token legibility:** Step through changes in position and check at 390 px. Labels must stay distinguishable, including during movement. For an intentional stack, the grouping may overlap, but the party count and roles must still be legible.
 
 In the handoff, note what you checked and any intentional exception or unresolved discrepancy. If you fix a mismatch that can be expressed deterministically with existing test helpers, add a focused regression assertion; otherwise record the browser check.
