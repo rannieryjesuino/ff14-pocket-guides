@@ -211,7 +211,23 @@ function LightHeavyTiles({ step, params }: OverlayProps) {
   </g>;
 }
 
+/** Normal M4 Cruel Coil: one rotating opening in an impassable body. */
+function LindwurmCoil({ step }: OverlayProps) {
+  // Example: the opening rotates counterclockwise from NE to NW.
+  const gap = step === 0 ? 45 : 315;
+  const point = (degrees: number) => {
+    const radians = degrees * Math.PI / 180;
+    return [23 * Math.sin(radians), -23 * Math.cos(radians)];
+  };
+  const [x1, y1] = point(gap + 28);
+  const [x2, y2] = point(gap - 28);
+  return <g aria-hidden="true">
+    <path d={`M ${x1} ${y1} A 23 23 0 1 1 ${x2} ${y2}`} fill="none" stroke="var(--arena-rim)" strokeWidth={3} strokeLinecap="round" />
+  </g>;
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
+  'lindwurm-coil': LindwurmCoil,
   'm1-tiles': LightHeavyTiles,
   'p1s-intemperance': IntemperanceCrystals,
   'ozma-arena': OzmaArena,

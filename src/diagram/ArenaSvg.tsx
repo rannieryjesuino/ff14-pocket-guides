@@ -29,11 +29,12 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
   const clipId = useId().replace(/:/g, '');
   const scale = def.arena.scale !== undefined ? atStep(def.arena.scale, step) : 1;
   const r = ARENA * scale;
+  const ry = def.arena.shape === 'rectangle' ? r * (def.arena.heightRatio ?? 0.8) : r;
   const clip =
     def.arena.shape === 'circle' ? (
       <circle cx={0} cy={0} r={r} />
     ) : (
-      <rect x={-r} y={-r} width={2 * r} height={2 * r} rx={1.5} />
+      <rect x={-r} y={-ry} width={2 * r} height={2 * ry} rx={1.5} />
     );
 
   const effects = def.effects.filter((e) => inRange(e.steps, step));
@@ -59,7 +60,7 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
         (def.arena.shape === 'circle' ? (
           <circle className="arena-hazard" cx={0} cy={0} r={r + 3} />
         ) : (
-          <rect className="arena-hazard" x={-r - 3} y={-r - 3} width={2 * r + 6} height={2 * r + 6} rx={2} />
+          <rect className="arena-hazard" x={-r - 3} y={-ry - 3} width={2 * r + 6} height={2 * ry + 6} rx={2} />
         ))}
       <g className="arena-floor">{clip}</g>
       {def.arena.shape === 'square' && (
@@ -74,7 +75,7 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
       )}
 
       <g clipPath={`url(#clip-${clipId})`}>
-        <ArenaDecor def={def} r={r} />
+        <ArenaDecor def={def} r={r} ry={ry} />
         {ground.map((e, i) => (
           <EffectShape key={i} e={e} def={def} step={step} progress={progress} clipId={clipId} />
         ))}
@@ -83,7 +84,7 @@ export function ArenaSvg({ def, step, progress, emphasis }: Props) {
 
       <g className="arena-rim">{clip}</g>
       {!def.arena.noCompass && (
-        <text className="arena-compass" x={0} y={-r - 1.6} textAnchor="middle">
+        <text className="arena-compass" x={0} y={-ry - 1.6} textAnchor="middle">
           N
         </text>
       )}
@@ -124,7 +125,7 @@ function isOverlayEffect(e: Effect) {
   return e.kind === 'tether' || e.kind === 'arrow' || e.kind === 'marker';
 }
 
-function ArenaDecor({ def, r }: { def: DiagramDef; r: number }) {
+function ArenaDecor({ def, r, ry }: { def: DiagramDef; r: number; ry: number }) {
   const out: ReactNode[] = [];
   if (def.arena.wedges) {
     const { colors, inner } = def.arena.wedges;
@@ -151,7 +152,7 @@ function ArenaDecor({ def, r }: { def: DiagramDef; r: number }) {
   } else if (!def.arena.wedges) {
     out.push(
       <circle key="ring" className="floor-guide" cx={0} cy={0} r={r * 0.5} />,
-      <line key="ns" className="floor-guide" x1={0} y1={-r} x2={0} y2={r} />,
+      <line key="ns" className="floor-guide" x1={0} y1={-ry} x2={0} y2={ry} />,
       <line key="ew" className="floor-guide" x1={-r} y1={0} x2={r} y2={0} />,
     );
   }

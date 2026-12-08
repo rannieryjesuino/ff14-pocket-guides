@@ -346,6 +346,7 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-heavyweight-m4:normal',
         'aac-cruiserweight-m3:normal',
         'aac-cruiserweight-m2:normal',
         'aac-cruiserweight-m1:normal',

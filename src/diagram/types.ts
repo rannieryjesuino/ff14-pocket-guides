@@ -22,7 +22,9 @@ export type Tone = 'danger' | 'safe' | 'warn' | 'fire' | 'ice' | 'poison' | 'neu
 export type TokenRole = 'tank' | 'healer' | 'dps' | 'any';
 
 export interface ArenaDef {
-  shape: 'circle' | 'square';
+  shape: 'circle' | 'square' | 'rectangle';
+  /** Rectangle height as a fraction of its width; the long axis is east–west. */
+  heightRatio?: number;
   /** 'deadly' draws a hazard rim (falling off / death wall). */
   edge?: 'wall' | 'deadly' | 'open';
   /** Square arenas only: sides that are deadly drops, and sides with solid walls. */
