@@ -14,7 +14,7 @@ export const aacHeavyweightM2Moveset: Moveset = {
   sourceGap: 'No live or combat-log verification; exact dimensions and a Normal enrage are unverified. Official duty page did not load during research.',
   audit: { on: '2026-12-08', by: 'Codex independent blind audit subagent', method: 'subagent', encounters: ['the-xtremes'], added: 0, notes: 'Official duty page, exact dimensions, enrage and Pyrorotation spelling unverified.' },
   encounters: [{ encounterId: 'the-xtremes', entries: [
-    { kind: "arena", name: "Death wall and Burns", effect: "The square arena has a lethal wall; persistent fire causes burns.", sources: [wiki, icy] },
+    { kind: "arena", name: "Death wall and Burns", effect: "The square arena has a lethal wall; persistent fire causes burns.", sources: [wiki, icy], lethal: true },
     { kind: "debuff", name: "Vulnerability Up", effect: "Avoidable attacks apply vulnerability.", sources: [wiki] },
     { kind: "cast", name: "Hot Impact", effect: "Split damage tankbuster.", sources: [wiki, icy] },
     { kind: "cast", name: "Alley-oop Inferno", effect: "All players drop persistent fire puddles.", sources: [wiki, icy] },
