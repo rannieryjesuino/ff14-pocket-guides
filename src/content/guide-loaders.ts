@@ -12,6 +12,36 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'aac-cruiserweight-m3', difficulty: 'normal', load: () => import('./guides/aac-cruiserweight-m3').then((m) => m.aacCruiserweightM3) },
+  { dutyId: 'aac-cruiserweight-m2', difficulty: 'normal', load: () => import('./guides/aac-cruiserweight-m2').then((m) => m.aacCruiserweightM2) },
+  { dutyId: 'aac-cruiserweight-m1', difficulty: 'normal', load: () => import('./guides/aac-cruiserweight-m1').then((m) => m.aacCruiserweightM1) },
+  { dutyId: 'aac-light-heavyweight-m4', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m4').then((m) => m.aacLightHeavyweightM4) },
+  { dutyId: 'aac-light-heavyweight-m3', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m3').then((m) => m.aacLightHeavyweightM3) },
+  { dutyId: 'aac-light-heavyweight-m2', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m2').then((m) => m.aacLightHeavyweightM2) },
+  { dutyId: 'aac-light-heavyweight-m1', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m1').then((m) => m.aacLightHeavyweightM1) },
+  { dutyId: 'the-unmaking', difficulty: 'normal', load: () => import('./guides/the-unmaking').then((m) => m.theUnmaking) },
+  { dutyId: 'hell-on-rails', difficulty: 'normal', load: () => import('./guides/hell-on-rails').then((m) => m.hellOnRails) },
+  { dutyId: 'the-interphos', difficulty: 'normal', load: () => import('./guides/the-interphos').then((m) => m.theInterphos) },
+  { dutyId: 'worqor-lar-dor', difficulty: 'normal', load: () => import('./guides/worqor-lar-dor').then((m) => m.worqorLarDor) },
+  { dutyId: 'everkeep', difficulty: 'normal', load: () => import('./guides/everkeep').then((m) => m.everkeep) },
+  {
+    dutyId: 'jeuno-the-first-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/jeuno-the-first-walk').then((m) => m.jeunoTheFirstWalk),
+  },
+  {
+    dutyId: 'san-doria-the-second-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/san-doria-the-second-walk').then((m) => m.sanDoriaTheSecondWalk),
+  },
+  {
+    dutyId: 'windurst-the-third-walk',
+    difficulty: 'normal',
+    load: () => import('./guides/windurst-the-third-walk').then((m) => m.windurstTheThirdWalk),
+  },
+  { dutyId: 'the-windward-wilds', difficulty: 'normal', load: () => import('./guides/the-windward-wilds').then((m) => m.theWindwardWilds) },
+  { dutyId: 'the-ageless-necropolis', difficulty: 'normal', load: () => import('./guides/the-ageless-necropolis').then((m) => m.theAgelessNecropolis) },
+  { dutyId: 'recollection', difficulty: 'normal', load: () => import('./guides/recollection').then((m) => m.recollection) },
   { dutyId: 'anabaseios-12', difficulty: 'normal', load: () => import('./guides/anabaseios-12').then((m) => m.anabaseios12) },
   { dutyId: 'abyssos-6', difficulty: 'normal', load: () => import('./guides/abyssos-6').then((m) => m.abyssos6) },
   { dutyId: 'abyssos-7', difficulty: 'normal', load: () => import('./guides/abyssos-7').then((m) => m.abyssos7) },

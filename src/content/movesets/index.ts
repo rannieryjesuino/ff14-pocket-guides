@@ -1,3 +1,21 @@
+import { aacCruiserweightM3Moveset } from './aac-cruiserweight-m3';
+import { aacCruiserweightM2Moveset } from './aac-cruiserweight-m2';
+import { aacCruiserweightM1Moveset } from './aac-cruiserweight-m1';
+import { aacLightHeavyweightM4Moveset } from './aac-light-heavyweight-m4';
+import { aacLightHeavyweightM3Moveset } from './aac-light-heavyweight-m3';
+import { aacLightHeavyweightM2Moveset } from './aac-light-heavyweight-m2';
+import { aacLightHeavyweightM1Moveset } from './aac-light-heavyweight-m1';
+import { theUnmakingMoveset } from './the-unmaking';
+import { hellOnRailsMoveset } from './hell-on-rails';
+import { theInterphosMoveset } from './the-interphos';
+import { worqorLarDorMoveset } from './worqor-lar-dor';
+import { everkeepMoveset } from './everkeep';
+import { jeunoTheFirstWalkMoveset } from './jeuno-the-first-walk';
+import { sanDoriaTheSecondWalkMoveset } from './san-doria-the-second-walk';
+import { windurstTheThirdWalkMoveset } from './windurst-the-third-walk';
+import { theWindwardWildsMoveset } from './the-windward-wilds';
+import { theAgelessNecropolisMoveset } from './the-ageless-necropolis';
+import { recollectionMoveset } from './recollection';
 import { stormsCrownMoveset } from './storms-crown';
 import { mountOrdealsMoveset } from './mount-ordeals';
 import { voidcastDaisMoveset } from './the-voidcast-dais';
@@ -106,6 +124,24 @@ import { containmentBayZ1T9Moveset } from './containment-bay-z1t9';
 
 /** One inventory per guide (dutyId + difficulty). See .agents/skills/moveset-coverage. */
 export const movesets: Moveset[] = [
+  aacCruiserweightM3Moveset,
+  aacCruiserweightM2Moveset,
+  aacCruiserweightM1Moveset,
+  aacLightHeavyweightM4Moveset,
+  aacLightHeavyweightM3Moveset,
+  aacLightHeavyweightM2Moveset,
+  aacLightHeavyweightM1Moveset,
+  theUnmakingMoveset,
+  hellOnRailsMoveset,
+  theInterphosMoveset,
+  worqorLarDorMoveset,
+  everkeepMoveset,
+  jeunoTheFirstWalkMoveset,
+  sanDoriaTheSecondWalkMoveset,
+  windurstTheThirdWalkMoveset,
+  theWindwardWildsMoveset,
+  theAgelessNecropolisMoveset,
+  recollectionMoveset,
   abyssos6Moveset,
   abyssos7Moveset,
   abyssos8Moveset,

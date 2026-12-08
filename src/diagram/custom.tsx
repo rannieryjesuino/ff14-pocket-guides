@@ -168,8 +168,53 @@ function CloudDeckArena({ step, params }: OverlayProps) {
   );
 }
 
+/** Everkeep Normal: one schematic source-to-center match across two 4×4 grids. */
+function EverkeepSync({ step }: OverlayProps) {
+  const grid = (x: number, active: boolean, label: string) => (
+    <g>
+      <rect x={x} y={-18} width={44} height={44} fill="none" stroke="currentColor" strokeOpacity={0.5} />
+      {active && <rect x={x + 11} y={-7} width={11} height={11} fill="#fb923c" fillOpacity={step ? 0.8 : 0.55} />}
+      {[1, 2, 3].map((i) => (
+        <g key={i} stroke="currentColor" strokeOpacity={0.35} strokeWidth={0.45}>
+          <path d={`M${x + i * 11},-18v44`} />
+          <path d={`M${x},${-18 + i * 11}h44`} />
+        </g>
+      ))}
+      <text x={x + 22} y={-24} fill="currentColor" textAnchor="middle" fontSize={5}>{label}</text>
+    </g>
+  );
+  return <g aria-hidden="true">
+    {grid(-47, true, 'Outside')}
+    {grid(3, step === 1, 'Your platform')}
+  </g>;
+}
+
+/** M1's 4×4 floor. Per-step coordinates are [column, row], from the northwest. */
+function LightHeavyTiles({ step, params }: OverlayProps) {
+  const cracked = ((params.cracked ?? []) as number[][][])[step] ?? [];
+  const broken = ((params.broken ?? []) as number[][][])[step] ?? [];
+  const has = (list: number[][], c: number, r: number) => list.some(([x, y]) => x === c && y === r);
+  return <g aria-hidden="true">
+    {Array.from({ length: 16 }, (_, i) => {
+      const c = i % 4; const r = Math.floor(i / 4); const x = -50 + c * 25; const y = -50 + r * 25;
+      return <g key={i}>
+        {has(broken, c, r) && <rect x={x} y={y} width={25} height={25} fill="var(--bg)" opacity={0.98} />}
+        {has(broken, c, r) && <path d={`M ${x + 3} ${y + 3} l 19 19 m 0 -19 l -19 19`} stroke="var(--fx-danger)" strokeWidth={1.4} strokeDasharray="2 2" />}
+        {has(cracked, c, r) && !has(broken, c, r) && <path d={`M ${x + 5} ${y + 5} l 6 5 -3 4 9 6`} fill="none" stroke="var(--fx-warn)" strokeWidth={1.5} />}
+        <rect x={x} y={y} width={25} height={25} fill="none" stroke="var(--arena-rim)" strokeWidth={0.65} />
+      </g>;
+    })}
+    {params.clawOrder === true && step === 0 && <g fill="var(--fx-warn)" textAnchor="middle" fontSize={5} fontWeight="bold">
+      <circle cx={13} cy={0} r={3.5} fill="var(--fx-warn)" /><text x={13} y={1.8} fill="var(--bg)">1</text>
+      <circle cx={-13} cy={0} r={3.5} fill="var(--fx-warn)" /><text x={-13} y={1.8} fill="var(--bg)">2</text>
+    </g>}
+  </g>;
+}
+
 export const customOverlays: Record<string, ComponentType<OverlayProps>> = {
+  'm1-tiles': LightHeavyTiles,
   'p1s-intemperance': IntemperanceCrystals,
   'ozma-arena': OzmaArena,
   'cloud-deck-platforms': CloudDeckArena,
+  'everkeep-sync': EverkeepSync,
 };

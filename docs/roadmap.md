@@ -9,8 +9,8 @@
 | [Stormblood](#stormblood) | 24 | 0 | 0 | 24 |
 | [Shadowbringers](#shadowbringers) | 22 | 0 | 0 | 22 |
 | [Endwalker](#endwalker) | 23 | 0 | 0 | 23 |
-| [Dawntrail](#dawntrail) | 0 | 0 | 23 | 23 |
-| **Total** | **107** | **0** | **23** | **130** |
+| [Dawntrail](#dawntrail) | 18 | 0 | 5 | 23 |
+| **Total** | **125** | **0** | **5** | **130** |
 
 Tracks regular-difficulty duties in the Alliance Raids, Normal Raids and Trials roulettes, including eligible Trials named *Hard*. Dungeons, Coils of Bahamut, Extreme, Unreal, Savage and Ultimate are outside this tracker. Catalog entries or guides outside scope are not counted. Listing a duty here does not authorize implementation.
 
@@ -221,27 +221,51 @@ All eight Endwalker Normal Trials were reviewed by Astri and approved by Rannier
 
 ## Dawntrail
 
+Done records approval, not full mechanics coverage. These Normal guides document selected mechanics and retain uncovered entries in their moveset inventories.
+
 Scope verified through [patch 7.58](https://na.finalfantasyxiv.com/lodestone/topics/detail/27a249e737d7b041332c7018949035b03d62c081): 3 Alliance Raids, 12 Normal Raids and 8 Trials. Windurst was released in 7.5 and [entered the Alliance Raids roulette in 7.56](https://na.finalfantasyxiv.com/lodestone/topics/detail/a8a526ad64db45c8ca8d1c7fdcce8a5eedaa18bc/). The regular version of [The Windward Wilds](https://na.finalfantasyxiv.com/lodestone/topics/detail/9d2cad7a1028016719060b5ae3caeb5e369c89e9/) is included.
+
+### Production plan
+
+Proposed implementation order for the **23 regular-difficulty roulette duties** below. The tables remain the coverage tracker; the batches here only assign work order. This plan does not start production or approve any guides. Dungeons, Extreme, Unreal, Savage, Ultimate and other content outside the three tracked roulettes remain out of scope.
+
+| Batch | Category | Duties | Guides |
+| --- | --- | --- | ---: |
+| DT-01 | Trials | Worqor Lar Dor; Everkeep; The Interphos; Recollection; The Ageless Necropolis; The Windward Wilds | 6 |
+| DT-02 | Trials + Alliance Raids | Hell on Rails; The Unmaking; Jeuno: The First Walk; San d'Oria: The Second Walk; Windurst: The Third Walk | 5 |
+| DT-03 | Normal Raids | AAC Light-heavyweight M1–M4 | 4 |
+| DT-04 | Normal Raids | AAC Cruiserweight M1–M4 | 4 |
+| DT-05 | Normal Raids | AAC Heavyweight M1–M4 | 4 |
+| **Total** | | | **23** |
+
+Start with Trials to get the base MSQ encounters covered first; then close the remaining Trials and Echoes of Vana'diel. Keep each Arcadion tier in a single batch for consistent labels, diagrams and navigation. Once production is authorized, give each duty its own branch and an exclusive assignment. With two active implementers, split six as 3+3, five as 3+2 and four as 2+2 where practical; calendar, quota and workload decisions are separate from this tracker.
+
+**Batch gates**
+
+1. Verify each regular variant and roulette membership; add the catalog entry, guide registration and correct Dawntrail/Arcadion grouping as needed. Cite official patch notes for duty metadata and traceable encounter sources for mechanics.
+2. Inventory and independently audit the moveset before authoring. Prioritize lethal, non-obvious and role-specific mechanics in Summary. Record intentional omissions (including self-explanatory ground AoEs), and do not call selective coverage complete. Verify rendered diagram geometry, object counts and token readability where relevant.
+3. Run `npm run check` and smoke-test the selected duties on desktop and narrow/mobile layouts. Update matching rows as **Pending review** when guides are registered; use **Done** only after approval under the [guide approval workflow](../.agents/skills/guide-approval/SKILL.md).
+4. Integrate reviewed work on a dedicated Dawntrail staging branch. After guide review, prepare one cover per duty under the [art direction](art-direction.md) and present covers with short mechanic captions for approval, using spoiler-safe handoff. Merge to `main` only with separate permission and passing checks.
 
 ### Alliance Raids
 
 | Level | Series | Duty | Status |
 | ---: | --- | --- | --- |
-| 100 | Echoes of Vana'diel | Jeuno: The First Walk | Not implemented |
-| 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Not implemented |
-| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Not implemented |
+| 100 | Echoes of Vana'diel | Jeuno: The First Walk | Done |
+| 100 | Echoes of Vana'diel | San d'Oria: The Second Walk | Done |
+| 100 | Echoes of Vana'diel | Windurst: The Third Walk | Done |
 
 ### Normal Raids
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 100 | AAC Light-heavyweight M1 | Not implemented |
-| 100 | AAC Light-heavyweight M2 | Not implemented |
-| 100 | AAC Light-heavyweight M3 | Not implemented |
-| 100 | AAC Light-heavyweight M4 | Not implemented |
-| 100 | AAC Cruiserweight M1 | Not implemented |
-| 100 | AAC Cruiserweight M2 | Not implemented |
-| 100 | AAC Cruiserweight M3 | Not implemented |
+| 100 | AAC Light-heavyweight M1 | Done |
+| 100 | AAC Light-heavyweight M2 | Done |
+| 100 | AAC Light-heavyweight M3 | Done |
+| 100 | AAC Light-heavyweight M4 | Done |
+| 100 | AAC Cruiserweight M1 | Done |
+| 100 | AAC Cruiserweight M2 | Done |
+| 100 | AAC Cruiserweight M3 | Done |
 | 100 | AAC Cruiserweight M4 | Not implemented |
 | 100 | AAC Heavyweight M1 | Not implemented |
 | 100 | AAC Heavyweight M2 | Not implemented |
@@ -252,11 +276,11 @@ Scope verified through [patch 7.58](https://na.finalfantasyxiv.com/lodestone/top
 
 | Level | Duty | Status |
 | ---: | --- | --- |
-| 93 | Worqor Lar Dor | Not implemented |
-| 99 | Everkeep | Not implemented |
-| 100 | The Interphos | Not implemented |
-| 100 | Recollection | Not implemented |
-| 100 | The Ageless Necropolis | Not implemented |
-| 100 | The Windward Wilds | Not implemented |
-| 100 | Hell on Rails | Not implemented |
-| 100 | The Unmaking | Not implemented |
+| 93 | Worqor Lar Dor | Done |
+| 99 | Everkeep | Done |
+| 100 | The Interphos | Done |
+| 100 | Recollection | Done |
+| 100 | The Ageless Necropolis | Done |
+| 100 | The Windward Wilds | Done |
+| 100 | Hell on Rails | Done |
+| 100 | The Unmaking | Done |

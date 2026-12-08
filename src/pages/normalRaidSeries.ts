@@ -10,6 +10,8 @@ export const normalRaidSeries = [
   ['asphodelos-', 'Pandæmonium · Asphodelos'],
   ['abyssos-', 'Pandæmonium · Abyssos'],
   ['anabaseios-', 'Pandæmonium · Anabaseios'],
+  ['aac-light-heavyweight-', 'Arcadion · Light-heavyweight'],
+  ['aac-cruiserweight-', 'Arcadion · Cruiserweight'],
 ] as const;
 
 export function normalRaidSeriesFor(dutyId: string) {
