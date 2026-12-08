@@ -19,6 +19,19 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Heavyweight M2 fire explosion resolve', () => {
+  it('keeps player centers clear of both illustrative blasts', () => {
+    const guide = guides.find((g) => g.dutyId === 'aac-heavyweight-m2')!;
+    const diagram = guide.encounters[0]!.mechanics.find((m) => m.id === 'wave-fire')!.diagram!;
+    const players = diagram.entities.filter((e): e is PlayerEntity => e.kind === 'player');
+    for (const player of players) {
+      const [x, y] = atStepVec(player.pos, 1);
+      expect(Math.hypot(x + 28, y + 28)).toBeGreaterThan(16);
+      expect(Math.hypot(x - 28, y - 28)).toBeGreaterThan(16);
+    }
+  });
+});
+
 describe('Cruiserweight M3 illustrative resolve geometry', () => {
   const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m3')!;
   const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
@@ -346,6 +359,7 @@ describe('content validation', () => {
         'the-ageless-necropolis:normal',
         'recollection:normal',
         'aac-light-heavyweight-m1:normal',
+        'aac-heavyweight-m2:normal',
         'aac-cruiserweight-m3:normal',
         'aac-cruiserweight-m2:normal',
         'aac-cruiserweight-m1:normal',
