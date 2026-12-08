@@ -23,7 +23,7 @@ export type TokenRole = 'tank' | 'healer' | 'dps' | 'any';
 
 export interface ArenaDef {
   shape: 'circle' | 'square' | 'rectangle';
-  /** Rectangle height as a fraction of its width; the long axis is east–west. */
+  /** Rectangle height as a fraction of its width; the long axis is east-west. */
   heightRatio?: number;
   /** 'deadly' draws a hazard rim (falling off / death wall). */
   edge?: 'wall' | 'deadly' | 'open';

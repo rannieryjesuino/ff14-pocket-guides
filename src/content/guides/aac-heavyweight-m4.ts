@@ -1,4 +1,5 @@
 import { ring } from '../../diagram/templates';
+import type { Vec } from '../../diagram/types';
 import { aacHeavyweightM4Moveset as inventory } from '../movesets/aac-heavyweight-m4';
 import type { Guide } from '../types';
 import { add, boss, trialSequence, wholeParty } from './arr-trial-visuals';
@@ -26,8 +27,18 @@ const arena = { shape: 'rectangle', heightRatio: 0.8, edge: 'deadly' } as const;
 const neutral = wholeParty([[-25,-12],[25,-12],[-16,8],[16,8],[-30,22],[-10,22],[10,22],[30,22]]);
 const west = wholeParty([[-39,-27],[-27,-27],[-39,-10],[-27,-10],[-39,7],[-27,7],[-39,24],[-27,24]]);
 const behindHead = wholeParty([[-44,-29],[-33,-29],[-44,-12],[-33,-12],[-44,5],[-33,5],[-44,23],[-33,23]]);
-const coilStart = wholeParty(ring(8, 13, 22.5));
-const coilOut = wholeParty([[-39,-31],[-28,-31],[-39,-20],[-28,-20],[-39,-9],[-28,-9],[-18,-31],[-18,-21]]);
+// Staggered only for legibility: each path crosses the NW opening.
+const coilSpots: Vec[] = ring(8, 14, 22.5);
+const coilFrames = [wholeParty(coilSpots)];
+const coilExit: [number, Vec][] = [
+  [6, [-32,-14]], [5, [-20,-35]], [7, [-41,-32]], [4, [-11,-35]],
+  [3, [-32,-35]], [0, [-32,-26]], [1, [-23,-26]], [2, [-14,-26]],
+];
+for (const [index, target] of coilExit) {
+  coilSpots[index] = target;
+  coilFrames.push(wholeParty(coilSpots));
+}
+
 const tankSpread = wholeParty([[-36,0],[36,0],[-10,-22],[10,-22],[-10,-10],[10,-10],[-10,8],[10,8]]);
 const wallBoss = [boss([0,-39],180)];
 export const aacHeavyweightM4 = withVisuals(guide, {
@@ -37,9 +48,12 @@ export const aacHeavyweightM4 = withVisuals(guide, {
   'lindwurm/reach': trialSequence({ arena, captions: ['Ravenous Reach: head extends over a side', 'Move behind the head, then avoid flesh'], frames: [neutral, behindHead],
     entities: [...wallBoss, add('head', 'head', [[-20,-30],[-25,0]])], effects: [{ kind: 'cone', at: [-25,0], dir: 90, angle: 120, r: 105, resolve: 1 }, { kind: 'arrow', from: [0,0], to: [-35,0] }],
     note: 'Example: head on the west facing east. Arena orientation and proportions and cone size illustrative; later flesh is not shown.', alt: 'The extended dragon head fires a broad cone in front of itself. Move behind it, then dodge the expanding flesh puddles.' }),
-  'lindwurm/coil': { ...trialSequence({ arena, captions: ['Cruel Coil: bind, then opening rotates', 'Exit through the next opening'], frames: [coilStart, coilOut], entities: [],
-    effects: [{ kind: 'circle', at: [0,0], r: 20, resolve: 1 }, { kind: 'arrow', from: [-9,-9], to: [-25,-25] }],
-    note: 'Example: the opening turns from NE to NW. Body, timing and arena orientation and proportions illustrative.', alt: 'Lindwurm pulls and binds the party inside its coiled body. After the bind, escape through the counterclockwise rotating opening before the center is crushed.' }), custom: { id: 'lindwurm-coil' } },
+  'lindwurm/coil': { ...trialSequence({ arena, captions: ['Cruel Coil: bind, then opening rotates', ...coilExit.map((_, i) => `Exit through the opening (${i + 1}/8)`)], frames: coilFrames, entities: [], keyStep: 8,
+    effects: [{ kind: 'circle', at: [0,0], r: 20, resolve: 8 }, { kind: 'arrow', from: [-9,-9], to: [-25,-25] }],
+    note: 'Example: opening turns NE to NW. Staggered paths, timing and arena geometry illustrative.', alt: 'Lindwurm pulls and binds the party inside its coiled body. After the bind, escape through the counterclockwise rotating opening before the center is crushed.' }), custom: { id: 'lindwurm-coil' }, steps: [
+      { caption: 'Cruel Coil: bind, then opening rotates', duration: 1600 },
+      ...coilExit.map((_, i) => ({ caption: `Exit through the opening (${i + 1}/8)`, duration: 800 })),
+    ] },
   'lindwurm/visceral': trialSequence({ arena, captions: ['Visceral Burst: both tanks are marked', 'Separate both tankbusters'], frames: [neutral, tankSpread], entities: wallBoss,
     effects: [{ kind: 'circle', at: 't1', r: 9, resolve: 1 }, { kind: 'circle', at: 't2', r: 9, resolve: 1 }, { kind: 'marker', marker: 'tankbuster', on: 't1', resolve: 1 }, { kind: 'marker', marker: 'tankbuster', on: 't2', resolve: 1 }],
     note: 'Arena orientation and proportions, tank positions and circle sizes illustrative.', alt: 'Both tanks are targeted with area tankbusters. Separate the two tanks and keep the rest of the party outside both circles.' }),
