@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selected Normal mechanics after independent inventory audit. No in-game or combat-log verification. Other mechanics remain gaps.' },
   encounters: [{ id: 'brute-abombinator', name: 'Brute Abombinator', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Watch the weapon and the boss’s destination. The fight moves across three arenas; many mechanics remain to be documented.',

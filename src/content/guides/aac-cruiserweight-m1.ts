@@ -6,7 +6,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selective Normal Summary following independent pre-card inventory audit. No in-game or combat-log verification. Other mechanics and later combinations remain uncovered.' },
   encounters: [{ id: 'dancing-green', name: 'Dancing Green', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read the dance tells and moving floor hazards. The arena boundary is fatal.',

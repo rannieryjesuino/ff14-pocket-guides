@@ -7,7 +7,7 @@ import { withVisuals } from './shared';
 
 const guide: Guide = {
   dutyId: inventory.dutyId, difficulty: 'normal', sources: inventory.sources,
-  validation: { status: 'pending-review', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
+  validation: { status: 'approved', reviewedBy: 'Ranniery', aiAssisted: true, patchVerified: null, researchedOn: inventory.researchedOn,
     notes: 'Selected Normal mechanics only after independent inventory audit; no live or combat-log verification. Other inventory entries remain uncovered.' },
   encounters: [{ id: 'sugar-riot', name: 'Sugar Riot', coverage: { summary: 'partial', detailed: 'none' },
     overview: 'Read the objects and landscape Sugar Riot paints. Her creations change the safe ground.',

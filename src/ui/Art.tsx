@@ -1,3 +1,6 @@
+import aacCruiserweightM1Normal from '../assets/aac-cruiserweight-m1-normal.webp';
+import aacCruiserweightM2Normal from '../assets/aac-cruiserweight-m2-normal.webp';
+import aacCruiserweightM3Normal from '../assets/aac-cruiserweight-m3-normal.webp';
 import aacLightHeavyweightM2Normal from '../assets/aac-light-heavyweight-m2-normal.webp';
 import aacLightHeavyweightM3Normal from '../assets/aac-light-heavyweight-m3-normal.webp';
 import aacLightHeavyweightM4Normal from '../assets/aac-light-heavyweight-m4-normal.webp';
@@ -176,6 +179,9 @@ export function artFor(dutyId: string, type: DutyType): ArtTheme {
 }
 
 const dutyCovers = new Map<string, string>([
+  ['aac-cruiserweight-m1:normal', aacCruiserweightM1Normal],
+  ['aac-cruiserweight-m2:normal', aacCruiserweightM2Normal],
+  ['aac-cruiserweight-m3:normal', aacCruiserweightM3Normal],
   ['aac-light-heavyweight-m2:normal', aacLightHeavyweightM2Normal],
   ['aac-light-heavyweight-m3:normal', aacLightHeavyweightM3Normal],
   ['aac-light-heavyweight-m4:normal', aacLightHeavyweightM4Normal],
