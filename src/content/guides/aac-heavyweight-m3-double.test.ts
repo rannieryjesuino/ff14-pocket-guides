@@ -13,6 +13,7 @@ describe('Double Tyrannihilation line of sight', () => {
     expect(inRange(near.steps, 1)).toBe(true);
     expect(inRange(near.steps, 2)).toBe(false);
     expect(inRange(far.steps, 2)).toBe(true);
+    expect(inRange(far.steps, 3)).toBe(false);
   });
   it('holds all eight players behind the farther rock within the illustrative shadow', () => {
     const party = diagram.entities.filter((e): e is PlayerEntity => e.kind === 'player');
