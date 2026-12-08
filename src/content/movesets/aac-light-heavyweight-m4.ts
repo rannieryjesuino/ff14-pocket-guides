@@ -13,6 +13,7 @@ export const aacLightHeavyweightM4Moveset: Moveset = {
     { title: 'Icy Veins — AAC Light-heavyweight M4 Normal', url: icy, supports: 'Independent Normal mechanics and phase walkthrough.', accessed: researchedOn },
     { title: 'Eorzea Database — AAC Light-heavyweight M4', url: official, supports: 'Official duty identity; indexed excerpt only.', accessed: researchedOn },
   ],
+  audit: { on: researchedOn, by: 'Codex GPT-6.1 Terra independent blind audit agent, M4 session', method: 'subagent', encounters: ['wicked-thunder'], added: 0, notes: 'Corrected the timing of cannon hits and subsequent platform destruction; no unconfirmed entries or questioned omissions.' },
   sourceGap: 'Official page could not be opened; its indexed excerpt confirms the duty identity only. No live or raw combat-log verification; precise sequence variations and a hard enrage are not established.',
   encounters: [{ encounterId: 'wicked-thunder', entries: [
     { kind: 'arena', name: 'Grid and open edge', effect: 'The arena has sixteen square tiles and falling from the edge or a destroyed tile is fatal.', sources: [wiki, icy], lethal: true },
@@ -22,11 +23,11 @@ export const aacLightHeavyweightM4Moveset: Moveset = {
     { kind: 'cast', name: "Shadows' Sabbath", effect: 'Descending rings summon clones that execute Sidewise Spark; later a winged clone performs Bewitching Flight.', sources: [wiki, icy] },
     { kind: 'add', name: 'Wicked Thunder clones', effect: 'Untargetable clones perform queued half-arena cleaves or wing attacks.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Wicked Jolt', effect: 'A magical line tankbuster.', sources: [wiki, icy] },
-    { kind: 'cast', name: 'Stampeding Thunder', effect: 'A multi-hit cannon attack destroys three of four arena columns, leaving one intact; players on destroyed tiles fall.', sources: [wiki, icy], lethal: true },
+    { kind: 'cast', name: 'Stampeding Thunder', effect: 'Multi-hit cannon damage strikes three columns; a subsequent telegraphed attack destroys them, leaving one intact. Players on destroyed tiles fall.', sources: [wiki, icy], lethal: true },
     { kind: 'cast', name: 'Threefold Blast', effect: 'Three sequential front-or-back half-arena blasts follow cannon-side indicators on the surviving column.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Fourfold Blast', effect: 'Four sequential front-or-back half-arena blasts follow cannon-side indicators.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Fivefold Blast', effect: 'Five sequential front-or-back half-arena blasts follow cannon-side indicators.', sources: [wiki, icy] },
-    { kind: 'cast', name: 'Thunderslam', effect: 'Baited circles appear on player locations following later Blast sequences.', sources: [wiki] },
+    { kind: 'cast', name: 'Thunderslam', effect: 'Baited circles appear on player locations following later Blast sequences and inflict lightning resistance down.', sources: [wiki] },
     { kind: 'cast', name: 'Thunderstorm', effect: 'All-player spread markers inflict lightning resistance down; overlap can kill.', sources: [wiki, icy], lethal: true },
     { kind: 'transition', name: 'Arena restoration', effect: 'The destroyed arena returns after Blast sequences.', sources: [wiki, icy] },
     { kind: 'cast', name: 'Wicked Bolt', effect: 'Five-hit magical stack attack.', sources: [wiki, icy] },
@@ -38,3 +39,4 @@ export const aacLightHeavyweightM4Moveset: Moveset = {
     { kind: 'enrage', name: 'Wicked Hypercannon', effect: 'A repeated multi-hit shared line attack occupies the remaining floor, with baited circles between casts; healing and mitigation are needed.', sources: [wiki, icy] },
   ] }],
 };
+
