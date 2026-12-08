@@ -41,6 +41,7 @@ const dungeon = (
 });
 
 export const duties: Duty[] = [
+  { id: 'aac-light-heavyweight-m2', type: 'normal-raid', expansion: 'dt', bosses: ['Honey B. Lovely'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M2', shortName: 'M2N', level: 100, itemLevel: 685, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
   { id: 'aac-light-heavyweight-m1', type: 'normal-raid', expansion: 'dt', bosses: ['Black Cat'], variants: [{ difficulty: 'normal', name: 'AAC Light-heavyweight M1', shortName: 'M1N', level: 100, partySize: 8, patch: '7.01', roulettes: ['normal-raids'] }] },
   { id: 'the-unmaking', type: 'trial', expansion: 'dt', bosses: ['Enuo'], variants: [{ difficulty: 'normal', name: 'The Unmaking', level: 100, partySize: 8, patch: '7.5', roulettes: ['trials'] }] },
   { id: 'hell-on-rails', type: 'trial', expansion: 'dt', bosses: ['Doomtrain'], variants: [{ difficulty: 'normal', name: 'Hell on Rails', level: 100, partySize: 8, patch: '7.4', roulettes: ['trials'] }] },
