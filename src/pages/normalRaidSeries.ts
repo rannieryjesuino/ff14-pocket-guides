@@ -10,6 +10,7 @@ export const normalRaidSeries = [
   ['asphodelos-', 'Pandæmonium · Asphodelos'],
   ['abyssos-', 'Pandæmonium · Abyssos'],
   ['anabaseios-', 'Pandæmonium · Anabaseios'],
+  ['aac-cruiserweight-', 'Arcadion · Cruiserweight'],
   ['aac-light-heavyweight-', 'Arcadion · Light-heavyweight'],
 ] as const;
 

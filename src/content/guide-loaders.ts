@@ -12,6 +12,7 @@ export interface GuideLoader {
  * the lightweight metadata index.
  */
 export const guideLoaders: readonly GuideLoader[] = [
+  { dutyId: 'aac-cruiserweight-m2', difficulty: 'normal', load: () => import('./guides/aac-cruiserweight-m2').then((m) => m.aacCruiserweightM2) },
   { dutyId: 'aac-light-heavyweight-m4', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m4').then((m) => m.aacLightHeavyweightM4) },
   { dutyId: 'aac-light-heavyweight-m3', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m3').then((m) => m.aacLightHeavyweightM3) },
   { dutyId: 'aac-light-heavyweight-m2', difficulty: 'normal', load: () => import('./guides/aac-light-heavyweight-m2').then((m) => m.aacLightHeavyweightM2) },

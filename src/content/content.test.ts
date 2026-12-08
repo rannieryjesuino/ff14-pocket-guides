@@ -19,6 +19,31 @@ import type { Guide } from './types';
 import type { PlayerEntity, Vec } from '../diagram/types';
 
 const guides = await loadAllGuides();
+describe('Cruiserweight M2 resolve geometry', () => {
+  const guide = guides.find((g) => g.dutyId === 'aac-cruiserweight-m2')!;
+  const diagram = (id: string) => guide.encounters[0]!.mechanics.find((m) => m.id === id)!.diagram!;
+  it('shows three jumping bombs and leaves the party outside their explosions', () => {
+    const d = diagram('winged-bombs');
+    const bombs = d.entities.filter((e) => e.kind === 'add');
+    const party = d.entities.filter((e) => e.kind === 'player');
+    expect(bombs).toHaveLength(3); expect(party).toHaveLength(8);
+    for (const b of bombs) {
+      const [x0,y0] = atStepVec(b.pos,0); const [x,y] = atStepVec(b.pos,1);
+      expect(x).toBeGreaterThan(x0); expect(y).toBe(y0);
+      for (const player of party) { const [px,py] = atStepVec(player.pos,1); expect(Math.hypot(px-x,py-y)).toBeGreaterThan(19); }
+    }
+  });
+  it('keeps all players outside central quicksand with distinct positions', () => {
+    const party = diagram('quicksand').entities.filter((e) => e.kind === 'player');
+    expect(party).toHaveLength(8);
+    const positions = party.map((p) => atStepVec(p.pos,1));
+    for (let i=0;i<positions.length;i++) {
+      expect(Math.hypot(...positions[i]!)).toBeGreaterThan(30);
+      for (let j=i+1;j<positions.length;j++) expect(Math.hypot(positions[i]![0]-positions[j]![0],positions[i]![1]-positions[j]![1])).toBeGreaterThanOrEqual(12);
+    }
+  });
+});
+
 describe('M4 Stampeding Thunder floor', () => {
   it('keeps the full party on the one intact column after destruction', () => {
     const g = guides.find((x) => x.dutyId === 'aac-light-heavyweight-m4')!;
@@ -280,6 +305,7 @@ describe('content validation', () => {
         'the-windward-wilds:normal',
         'the-ageless-necropolis:normal',
         'recollection:normal',
+        'aac-cruiserweight-m2:normal',
         'aac-light-heavyweight-m1:normal',
         'aac-light-heavyweight-m4:normal',
         'aac-light-heavyweight-m3:normal',
