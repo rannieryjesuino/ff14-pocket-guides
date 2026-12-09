@@ -3088,8 +3088,9 @@ details.strategy-note p {
 
 /* Decorative artwork pilot: keep the existing finder, rows, and dossier layout. */
 .console-home .console-toolbar {
-  background:linear-gradient(90deg,var(--bg) 32%,color-mix(in srgb,var(--bg) 55%,transparent)),
-    url('../assets/mothercrystal.webp') right 48% / min(550px,100%) auto no-repeat;
+  background:var(--bg-2);
+  margin-bottom:0;
+  padding:10px 24px 10px 20px;
 }
 .console-home .console-frame { position:relative; isolation:isolate; }
 .console-home .console-frame::after {
@@ -3148,6 +3149,7 @@ details.strategy-note p {
   background-color: rgba(9, 12, 22, .74);
 }
 @media (max-width:800px) {
+  .console-home .console-toolbar { padding-inline:16px; }
   .console-roulette-dossier { min-height:170px; background-position:center, center, 75% 51%; background-size:auto,auto,cover; }
   .duty-head--panoramic {
     --duty-banner-height: clamp(152px, 37vw, 208px);
